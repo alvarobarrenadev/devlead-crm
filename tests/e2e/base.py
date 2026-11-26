@@ -76,7 +76,7 @@ class E2ETestCase(StaticLiveServerTestCase):
     def url(self, path):
         return f"{self.live_server_url}{path}"
 
-    def browse(self, fn, viewport=None):
+    def browse(self, fn, viewport=None, **context_options):
         """Run ``fn(page)`` in the browser thread with an isolated context.
 
         Returns whatever ``fn`` returns. On failure a screenshot is stored in
@@ -85,7 +85,7 @@ class E2ETestCase(StaticLiveServerTestCase):
         test_id = self.id()
 
         def _run():
-            context = self.worker.new_context(viewport=viewport or self.viewport)
+            context = self.worker.new_context(viewport=viewport or self.viewport, **context_options)
             page = context.new_page()
             page.set_default_timeout(10_000)
             try:

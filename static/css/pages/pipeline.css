@@ -161,3 +161,10 @@
   flex: 1;
   min-width: 0;
 }
+
+/* Narrow screens and high zoom: the board already scrolls, so give columns room. */
+@media (max-width: 1024px) {
+  .kanban {
+    grid-template-columns: repeat(6, 240px);
+  }
+}

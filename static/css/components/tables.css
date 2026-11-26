@@ -137,3 +137,19 @@
 .pagination__current {
   padding: 0 var(--spacing-1);
 }
+
+/* Keep row actions reachable when a wide table scrolls (narrow screens, 200 % zoom). */
+.table td:has(> .actions),
+.table:has(.actions) thead th:last-child {
+  position: sticky;
+  right: 0;
+  box-shadow: -8px 0 8px -8px rgb(15 16 20 / 12%);
+}
+
+.table td:has(> .actions) {
+  background: inherit;
+}
+
+.table tbody tr {
+  background: var(--color-surface);
+}
