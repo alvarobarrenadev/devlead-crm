@@ -1,5 +1,5 @@
 # Tareas SPEC-005 — Clientes, cartera y búsqueda
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-005-01** — Crear modelo, constraints, servicio estado y tests de transiciones/valores.
   - Requisitos: CLI-01, CLI-02, CLI-03, CLI-04, CLI-05, CLI-06, PIP-01, PIP-02, PIP-03, PIP-04, PIP-05, PIP-06.
@@ -23,7 +23,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: CLI-01, CLI-07, COM-05, AUTH-12.
   - Aceptación: Registrar dependencias de cascada/historial y last_contact para 006/007.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-005-01 | `manage.py makemigrations clients` · `test_models` | `clients.0001_initial` con checks de estado, servicio, `closed_at`⇔estado, email-o-teléfono, valor ≥ 0 y nombres; índices previstos; PROTECT en responsable y empresa. Regla única `resolve_closed_at` + `apply_status` (PIP-02..06, CLI-06), con `timezone.now` parcheado. |

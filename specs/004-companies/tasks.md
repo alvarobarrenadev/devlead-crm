@@ -1,5 +1,5 @@
 # Tareas SPEC-004 — Gestión de empresas
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-004-01** — Crear modelo, migración y forms.
   - Requisitos: COM-01, COM-02, COM-03, COM-04.
@@ -17,7 +17,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: COM-01, COM-02, COM-04.
   - Aceptación: Tests Company, permisos y render; tareas dependientes pendientes.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-004-01 | `manage.py makemigrations companies` · `CompanyModelAndFormTests` | `companies.0001_initial`. Sin campo owner (COM-04); empresa vacía válida (COM-02); nombre obligatorio y recortado, no único; web solo http/https. |

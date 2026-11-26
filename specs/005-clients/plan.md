@@ -1,6 +1,6 @@
 # Plan técnico SPEC-005 — Clientes, cartera y búsqueda
 
-**Estado:** plan previo a implementación.
+**Estado:** ejecutado; los resultados están en [tasks.md](tasks.md).
 
 ## Dependencias
 SPEC-002, SPEC-003, SPEC-004. Leer [spec.md](spec.md), [architecture.md](../../docs/architecture.md), [data-model.md](../../docs/data-model.md) y [permissions.md](../../docs/permissions.md).

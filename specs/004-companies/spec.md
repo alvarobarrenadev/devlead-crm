@@ -1,5 +1,5 @@
 # SPEC-004 — Gestión de empresas
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-003.
 ## Historia de usuario
 Como administrador, quiero mantener empresas; como comercial, quiero consultar únicamente las que agrupan mis contactos.

@@ -1,5 +1,5 @@
 # SPEC-001 — Fundamentos y layout
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** Ninguna.
 ## Historia de usuario
 Como desarrollador, quiero un proyecto reproducible y una base visual compartida para construir las funciones sin dependencias innecesarias.

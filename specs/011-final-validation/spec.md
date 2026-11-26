@@ -1,5 +1,5 @@
 # SPEC-011 — Validación final y entrega
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-010.
 ## Historia de usuario
 Como evaluador del máster, quiero instalar y probar una aplicación completa, coherente con los requisitos y sin dependencias externas obligatorias.

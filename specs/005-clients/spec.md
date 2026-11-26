@@ -1,5 +1,5 @@
 # SPEC-005 — Clientes, cartera y búsqueda
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-002, SPEC-003, SPEC-004.
 ## Historia de usuario
 Como comercial, quiero gestionar mi cartera y buscar clientes; como administrador, quiero distribuirla sin filtrar datos entre comerciales.

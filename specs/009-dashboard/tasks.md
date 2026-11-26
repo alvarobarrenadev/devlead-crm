@@ -1,5 +1,5 @@
 # Tareas SPEC-009 — Dashboard
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-009-01** — Implementar consultas/KPI y gráficos, tests de fórmula y fechas.
   - Requisitos: MET-01, MET-02, MET-05, MET-06, MET-08.
@@ -14,7 +14,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: MET-01, MET-02, MET-06.
   - Aceptación: Tests métricas y seguridad pasan, revisión responsive.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-009-01 | `apps/dashboard/metrics.py`; `MetricFormulaTests`, `MonthlyAcquisitionTests` (fixture 16/12/2/50 %, `Decimal` con céntimos, denominador cero, seis meses naturales con ceros, cambio de año y límites de mes en Europe/Madrid) | OK |

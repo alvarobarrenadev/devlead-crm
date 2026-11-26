@@ -1,6 +1,6 @@
 # DevLead CRM — instrucciones para agentes
 
-Estado: especificación v1.1 (CSS nativo), 26/11/2026. Este repositorio contiene documentación y HTML de referencia; no hay aplicación implementada todavía.
+Estado: especificación v1.1 (CSS nativo) implementada por completo (SPEC-001 a SPEC-011), 26/11/2026. Este repositorio contiene la aplicación Django, su documentación y la evidencia de pruebas en `specs/*/tasks.md` y `docs/traceability.md`.
 
 ## Entrada y flujo obligatorio
 1. Lee `docs/constitution.md`, `docs/product.md`, `docs/implementation-roadmap.md` y la especificación activa. Consulta los documentos globales enlazados por ella. Antes de tocar una interfaz, lee `docs/design-system.md` / `docs/ui-specification.md` y las plantillas y CSS ya implementados.

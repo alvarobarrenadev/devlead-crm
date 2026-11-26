@@ -1,6 +1,6 @@
 # Plan técnico SPEC-003 — Gestión del equipo
 
-**Estado:** plan previo a implementación.
+**Estado:** ejecutado; los resultados están en [tasks.md](tasks.md).
 
 ## Dependencias
 SPEC-002. Leer [spec.md](spec.md), [architecture.md](../../docs/architecture.md), [data-model.md](../../docs/data-model.md) y [permissions.md](../../docs/permissions.md).

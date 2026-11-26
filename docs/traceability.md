@@ -1,5 +1,5 @@
 # Matriz de trazabilidad
-Estado inicial: criterios previstos, ninguna prueba ejecutada. Cada fila enlaza las tareas que citan directamente el requisito. Durante desarrollo añadir nombres reales de tests/resultados; no inventar cobertura.
+Estado: todas las filas verificadas con pruebas reales salvo SEC-10 (producción, no validada). Cada fila enlaza las tareas que citan directamente el requisito. Los cambios futuros deben añadir aquí los nombres reales de sus tests; no inventar cobertura.
 ## Requisitos del máster (PDF, página 7)
 | ID académico | Requisito | Trazabilidad |
 |---|---|---|

@@ -1,5 +1,5 @@
 # Tareas SPEC-007 — Seguimientos
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-007-01** — Crear modelo/migración/constraints y tests DB.
   - Requisitos: FOL-01, FOL-02, FOL-13, FOL-14, INT-12, CLI-10.
@@ -20,7 +20,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: FOL-01, FOL-14, FOL-15.
   - Aceptación: Tests y registros reales; no afirmar concurrencia PostgreSQL si no probado.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-007-01 | `manage.py makemigrations followups` → `0001_initial` (UniqueConstraint parcial `followups_one_pending_per_client`, checks de estado y `completed_at`, índice `(status, due_date)`); `FollowUpModelTests` | OK; `makemigrations --check --dry-run` → No changes detected |

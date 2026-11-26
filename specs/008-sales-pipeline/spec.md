@@ -1,5 +1,5 @@
 # SPEC-008 — Pipeline comercial
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-005, SPEC-007.
 ## Historia de usuario
 Como comercial, quiero ver el avance de oportunidades y cambiar su estado desde un tablero sin arrastrar tarjetas.

@@ -1,5 +1,5 @@
 # Tareas SPEC-003 — Gestión del equipo
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-003-01** — Crear alta/edición/reset de cuentas y forms; proteger todas vistas.
   - Requisitos: AUTH-03, AUTH-04, AUTH-05.
@@ -17,7 +17,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: AUTH-03, AUTH-10, AUTH-11.
   - Aceptación: Tests equipo pasan; diferidos identificados.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-003-01 | `test_team.TeamAccessTests`, `TeamCreateTests`, `TeamEditTests`, `TeamResetPasswordTests` | Comercial y `is_staff`/`is_superuser` sin rol admin → 403 en GET y POST de las 6 rutas; anónimo → login. Alta con rol válido, email normalizado, hash y validadores; duplicados case-insensitive de usuario/email rechazados; contraseña no se devuelve en la respuesta. |

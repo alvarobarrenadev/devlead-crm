@@ -153,7 +153,7 @@ El proyecto dispone de documentación funcional y técnica organizada en los sig
 
 ## Estado del proyecto
 
-En desarrollo. La fase de diseño, definición funcional y especificación técnica ha sido completada.
+Versión 1.0 completa para entrega local. Las 11 especificaciones están implementadas y verificadas con pruebas automatizadas (unitarias, de integración y end-to-end con Playwright). El despliegue en producción queda fuera de esta entrega.
 
 ## Autor
 

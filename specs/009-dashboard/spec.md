@@ -1,5 +1,5 @@
 # SPEC-009 — Dashboard
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-007, SPEC-008.
 ## Historia de usuario
 Como usuario, quiero conocer mi cartera y las tareas de hoy de un vistazo.

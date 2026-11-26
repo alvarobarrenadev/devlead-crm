@@ -1,6 +1,6 @@
 # Plan técnico SPEC-004 — Gestión de empresas
 
-**Estado:** plan previo a implementación.
+**Estado:** ejecutado; los resultados están en [tasks.md](tasks.md).
 
 ## Dependencias
 SPEC-003. Leer [spec.md](spec.md), [architecture.md](../../docs/architecture.md), [data-model.md](../../docs/data-model.md) y [permissions.md](../../docs/permissions.md).

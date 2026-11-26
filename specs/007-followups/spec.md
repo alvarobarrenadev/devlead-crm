@@ -1,5 +1,5 @@
 # SPEC-007 — Seguimientos
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-006.
 ## Historia de usuario
 Como comercial, quiero organizar mis próximos contactos sin duplicarlos, y conservar el historial al completar o cancelar.

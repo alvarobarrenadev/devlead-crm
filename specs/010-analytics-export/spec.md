@@ -1,5 +1,5 @@
 # SPEC-010 — Estadísticas y exportación
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-009.
 ## Historia de usuario
 Como usuario, quiero analizar resultados por periodo y exportar mi cartera filtrada, sin exponer datos ajenos.

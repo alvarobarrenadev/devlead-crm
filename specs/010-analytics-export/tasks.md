@@ -1,5 +1,5 @@
 # Tareas SPEC-010 — Estadísticas y exportación
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-010-01** — Implementar periodos y agregaciones con tests de límites y scope.
   - Requisitos: MET-02, MET-03, MET-04, MET-05, MET-06, MET-08.
@@ -17,7 +17,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: MET-03, CSV-01, CSV-03.
   - Aceptación: Tests y revisión de accesibilidad documentados.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-010-01 | `apps/dashboard/periods.py` (mes/trimestre/año naturales en Europe/Madrid, `[inicio, siguiente inicio)`) y `metrics.period_metrics`/`acquisition_in_period`/`performance_by_sales`; `PeriodTests`, `PeriodMetricTests` | OK |

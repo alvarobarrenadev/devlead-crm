@@ -1,5 +1,5 @@
 # SPEC-002 — Autenticación y perfil
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-001.
 ## Historia de usuario
 Como usuario activo, quiero acceder y actualizar mis datos de forma segura; como usuario inactivo, no debo conservar acceso.

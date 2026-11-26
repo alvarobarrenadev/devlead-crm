@@ -2,4 +2,4 @@
 
 @AGENTS.md
 
-Empieza por `docs/implementation-roadmap.md`. Los 33 archivos de `specs/` están preparados, pero ninguna tarea está implementada. No generes un plan paralelo que contradiga los existentes. Primero inspecciona las instrucciones y el diseño; comienza por SPEC-001 solo cuando el usuario solicite programar.
+Las 11 especificaciones de `specs/` (SPEC-001 a SPEC-011) están implementadas y verificadas; la evidencia está en cada `tasks.md` y en `docs/traceability.md`. Para cualquier cambio nuevo, lee primero las fuentes normativas de `docs/` y la spec afectada, no generes planes paralelos que las contradigan y mantén actualizadas las tareas y la trazabilidad.

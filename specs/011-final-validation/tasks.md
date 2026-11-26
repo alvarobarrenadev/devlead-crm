@@ -1,5 +1,5 @@
 # Tareas SPEC-011 — Validación final y entrega
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-011-01** — Crear seed_demo y tests de integridad/idempotencia.
   - Requisitos: VAL-01.
@@ -17,7 +17,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: VAL-05.
   - Aceptación: Sin pendientes ocultos, producción declarada opcional/no validada.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-011-01 | `apps/core/management/commands/seed_demo.py` + `apps/core/demo_data.py`; `SeedDemoTests` (7 tests) | OK. Correcciones del prototipo: cartera de David Roca (inactivo) pasa a Marta Sanz, sin owner de empresa, dominios `.example`, origen del seguimiento solo si existe la interacción que lo programó |

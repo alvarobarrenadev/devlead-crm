@@ -1,6 +1,6 @@
 # Plan técnico SPEC-009 — Dashboard
 
-**Estado:** plan previo a implementación.
+**Estado:** ejecutado; los resultados están en [tasks.md](tasks.md).
 
 ## Dependencias
 SPEC-007, SPEC-008. Leer [spec.md](spec.md), [architecture.md](../../docs/architecture.md), [data-model.md](../../docs/data-model.md) y [permissions.md](../../docs/permissions.md).

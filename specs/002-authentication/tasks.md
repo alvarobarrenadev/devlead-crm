@@ -1,5 +1,5 @@
 # Tareas SPEC-002 — Autenticación y perfil
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-002-01** — Escribir tests de autenticación, usuario inactivo y sesión previa; implementar backend y vistas.
   - Requisitos: AUTH-01, AUTH-02, AUTH-05, AUTH-06, AUTH-07.
@@ -17,7 +17,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: AUTH-02, AUTH-08, AUTH-09.
   - Aceptación: Comandos documentados y pruebas reales.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-002-01 | `manage.py test apps.accounts.tests.test_auth` | Login válido y con variante de mayúsculas/espacios; inválido e inactivo con error genérico «Usuario o contraseña incorrectos.»; sesión previa de cuenta desactivada redirige a login; `next` local respetado y externo ignorado; sin rutas de registro (AUTH-01); anónimo GET/POST → login con `next` (AUTH-07, con `LoginRequiredMiddleware`, denegación por defecto). |

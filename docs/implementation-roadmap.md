@@ -1,5 +1,5 @@
 # Roadmap de implementación
-Estado: documentación lista; todas las fases pendientes. El agente implementa secuencialmente cuando el usuario lo ordene. No hay código ni tests ejecutados.
+Estado: las 11 fases están implementadas y cerradas (26/11/2026). Evidencia de cada fase en su `tasks.md` y cobertura de requisitos en [traceability.md](traceability.md).
 ## Secuencia
 | Fase | Dependencia | Objetivo / gate |
 |---|---|---|

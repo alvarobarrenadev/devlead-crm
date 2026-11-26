@@ -1,5 +1,5 @@
 # SPEC-006 — Interacciones e historial
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-005.
 ## Historia de usuario
 Como comercial, quiero registrar y consultar interacciones con mi cliente, sin editar las de otros autores.

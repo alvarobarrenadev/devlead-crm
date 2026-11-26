@@ -1,5 +1,5 @@
 # SPEC-003 — Gestión del equipo
-**Estado:** especificada; no implementada.  
+**Estado:** implementada y verificada (ver [tasks.md](tasks.md)).  
 **Dependencias:** SPEC-002.
 ## Historia de usuario
 Como administrador, quiero crear y gestionar cuentas sin perder autoría ni dejar clientes sin responsable.

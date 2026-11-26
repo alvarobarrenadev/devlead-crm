@@ -1,5 +1,5 @@
 # Tareas SPEC-006 — Interacciones e historial
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-006-01** — Crear modelo, form, validaciones y tests.
   - Requisitos: INT-01, INT-02, INT-03, INT-04.
@@ -17,7 +17,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: INT-01, INT-06, INT-10.
   - Aceptación: Pruebas A/B/admin y fechas, integración 005 cerrada.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-006-01 | `makemigrations interactions` · `InteractionModelTests`, `InteractionCreateTests` | `interactions.0001_initial` (CASCADE cliente, PROTECT autor, checks de tipo/descripción, índice cliente+fecha). Cliente ajeno/inexistente no crea (INT-01); autor = usuario autenticado y no manipulable (INT-02); descripción en blanco y tipo inválido rechazados (INT-03); futuro rechazado, presente/pasado aceptados e interpretados en Europe/Madrid (INT-04). |

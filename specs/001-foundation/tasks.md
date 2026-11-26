@@ -1,5 +1,5 @@
 # Tareas SPEC-001 — Fundamentos y layout
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-001-01** — Verificar versión oficial e inicializar venv/manifiestos, instalar y fijar versiones Python.
   - Requisitos: FND-01.
@@ -17,7 +17,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: FND-01, FND-02, FND-03, FND-04, FND-05.
   - Aceptación: Check, migraciones, test y findstatic ejecutados; carga de estilos verificada en navegador.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-001-01 | `pip index versions Django` (26/11/2026) | Django 6.1.3 = última estable; Python 3.13.0 (venv). Fijados en `requirements.txt` (Django 6.1.3, asgiref 3.13.0, sqlparse 0.6.1, python-dotenv 1.2.4) y `requirements-dev.txt` (ruff 0.17.6, playwright 1.65.2, greenlet 3.5.6). Sin prereleases. |

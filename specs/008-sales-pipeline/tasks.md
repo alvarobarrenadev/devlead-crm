@@ -1,5 +1,5 @@
 # Tareas SPEC-008 — Pipeline comercial
-Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [plan.md](plan.md). Las tareas dependen de la anterior salvo que se indique. Registrar comandos/resultados reales en Evidencia.
+Estado: todas completadas y verificadas, en orden y según [spec.md](spec.md) y [plan.md](plan.md). Los comandos y resultados reales están en la tabla de Evidencia.
 
 - [x] **T-008-01** — Implementar endpoint status con servicio 005 y pruebas.
   - Requisitos: PIP-01, PIP-02, PIP-03, PIP-04, PIP-05, PIP-06, PIP-08.
@@ -14,7 +14,7 @@ Estado inicial: todas pendientes. Ejecutar en orden, leer [spec.md](spec.md) y [
   - Requisitos: PIP-08, PIP-09.
   - Aceptación: Pruebas de transiciones y scope pasan.
 
-## Evidencia de ejecución (rellenar durante implementación)
+## Evidencia de ejecución
 | Tarea | Comando/prueba | Resultado / bloqueo |
 |---|---|---|
 | T-008-01 | `StatusEndpointTests` (POST `/clients/<pk>/status/` → `apply_status`; inválido, ajeno 404, GET 405, CSRF 403, `next` local, repetición conserva `closed_at`) | OK |
