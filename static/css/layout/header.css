@@ -93,7 +93,14 @@
 }
 
 @media (max-width: 480px) {
+  /* Icon-only on small screens; the label stays available to assistive tech. */
   .header__actions .btn__label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }

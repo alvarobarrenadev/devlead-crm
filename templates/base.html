@@ -1,12 +1,23 @@
 {% extends "base_document.html" %}
-{% load static %}
+{% load static ui %}
 {% block document %}
 <a class="skip-link" href="#main-content">Saltar al contenido</a>
 <div class="app" data-app>
   <div class="app__backdrop" data-nav-close hidden></div>
   {% include "components/sidebar.html" %}
   <div class="app__main">
-    {% include "components/header.html" %}
+    <header class="header">
+      <div class="header__start">
+        <button type="button" class="header__menu" data-nav-open aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">{% icon "menu" %}</button>
+        <div class="header__titles">
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <ol>{% block breadcrumb %}<li>Inicio</li>{% endblock %}</ol>
+          </nav>
+          <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
+        </div>
+      </div>
+      <div class="header__actions">{% block header_actions %}{% endblock %}</div>
+    </header>
     <main class="app__content" id="main-content" tabindex="-1">
       {% block content %}{% endblock %}
     </main>
