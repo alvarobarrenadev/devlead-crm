@@ -1,7 +1,7 @@
 # Arquitectura técnica
 
 ## Stack
-Python 3.12 compatible; Django última estable (6.1.3 verificada el 26/11/2026: https://pypi.org/project/Django/ y https://www.djangoproject.com/weblog/2026/nov/03/security-releases/). Verificar https://www.djangoproject.com/download/ al inicializar, usar documentación de esa versión, fijar versión exacta y dependencias reproducibles. Si cambia compatibilidad de Python, informar y ajustar explícitamente. No versiones beta/RC. SQLite local, PostgreSQL opcional para producción. Django Auth, Forms, ORM, Templates; CSS nativo sin preprocesadores; Chart.js 4 o estable compatible, Lucide, Inter, JS vanilla; Ruff, Django TestCase, Playwright. Sin React, Astro, Vue, Svelte, Bootstrap, Tailwind, HTMX, DRF, Celery, Redis ni microservicios.
+Python 3.12+ compatible (verificado con 3.13.0); Django última estable (6.1.3 verificada el 26/11/2026: https://pypi.org/project/Django/ y https://www.djangoproject.com/weblog/2026/nov/03/security-releases/). Verificar https://www.djangoproject.com/download/ al inicializar, usar documentación de esa versión, fijar versión exacta y dependencias reproducibles. Si cambia compatibilidad de Python, informar y ajustar explícitamente. No versiones beta/RC. SQLite local, PostgreSQL opcional para producción. Django Auth, Forms, ORM, Templates; CSS nativo sin preprocesadores; Chart.js 4 o estable compatible, Lucide, Inter, JS vanilla; Ruff, Django TestCase, Playwright. Sin React, Astro, Vue, Svelte, Bootstrap, Tailwind, HTMX, DRF, Celery, Redis ni microservicios.
 
 ## Estructura prevista
 ```text
