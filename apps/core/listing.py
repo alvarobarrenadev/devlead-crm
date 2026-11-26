@@ -9,7 +9,8 @@ PAGE_SIZE = 8
 def resolve_sort(request, allowed, default):
     """Return ``(key, ordering)`` for the ``sort`` query parameter.
 
-    ``allowed`` maps public sort keys (e.g. ``"name"``) to model expressions.
+    ``allowed`` maps public sort keys (e.g. ``"name"``) to a field name or a tuple
+    of field names.
     Prefix ``-`` means descending. Unknown keys fall back to ``default``;
     nothing from the query string reaches ``order_by`` directly. Nulls go
     last in both directions and the primary key always breaks ties.
@@ -20,10 +21,13 @@ def resolve_sort(request, allowed, default):
         raw = default
         key = raw.removeprefix("-")
     descending = raw.startswith("-")
-    expression = F(allowed[key])
-    ordered = expression.desc(nulls_last=True) if descending else expression.asc(nulls_last=True)
-    tiebreak = "-pk" if descending else "pk"
-    return raw, [ordered, tiebreak]
+    fields = allowed[key] if isinstance(allowed[key], tuple) else (allowed[key],)
+    ordering = [
+        F(field).desc(nulls_last=True) if descending else F(field).asc(nulls_last=True)
+        for field in fields
+    ]
+    ordering.append("-pk" if descending else "pk")
+    return raw, ordering
 
 
 def paginate(request, queryset, per_page=PAGE_SIZE):

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% if client %}Editar cliente{% else %}Nuevo cliente{% endif %}{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:list' %}">Clientes</a></li><li>{% if client %}Editar{% else %}Nuevo{% endif %}</li>{% endblock %}
+{% block page_title %}{% if client %}Editar {{ client.full_name }}{% else %}Nuevo cliente{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <header class="panel__header">
+    <div>
+      <h2 class="panel__title">{% if client %}Datos del cliente{% else %}Nuevo cliente{% endif %}</h2>
+      <p class="panel__text">Indica al menos un email o un teléfono de contacto.{% if not user.is_admin %} El cliente quedará asignado a ti.{% endif %}</p>
+    </div>
+  </header>
+  {% if form.errors %}<div class="panel__body">{% include "components/form_errors.html" %}</div>{% endif %}
+  <div class="panel__body">
+    <h3 class="panel__subtitle">Datos personales</h3>
+    <div class="form-grid form-grid--3">
+      {% include "components/field.html" with field=form.first_name %}
+      {% include "components/field.html" with field=form.last_name %}
+      {% include "components/field.html" with field=form.position %}
+      {% include "components/field.html" with field=form.email %}
+      {% include "components/field.html" with field=form.phone %}
+      {% include "components/field.html" with field=form.company %}
+    </div>
+  </div>
+  <div class="panel__body">
+    <h3 class="panel__subtitle">Información comercial</h3>
+    <div class="form-grid form-grid--3">
+      {% if form.assigned_to %}{% include "components/field.html" with field=form.assigned_to %}{% endif %}
+      {% include "components/field.html" with field=form.status %}
+      {% include "components/field.html" with field=form.service %}
+      {% include "components/field.html" with field=form.estimated_value %}
+      {% include "components/field.html" with field=form.notes full=True %}
+    </div>
+  </div>
+  <footer class="panel__footer">
+    <a class="btn btn--secondary" href="{% if client %}{% url 'clients:detail' client.pk %}{% else %}{% url 'clients:list' %}{% endif %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">{% if client %}Guardar cambios{% else %}Crear cliente{% endif %}</button>
+  </footer>
+</form>
+{% endblock %}

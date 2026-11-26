@@ -12,9 +12,7 @@ from .models import normalize_account_email
 User = get_user_model()
 
 INVALID_LOGIN = "Usuario o contraseña incorrectos."
-STRENGTH_HINT = (
-    "Mínimo 8 caracteres. No puede ser solo numérica, habitual ni parecida a tus datos."
-)
+STRENGTH_HINT = "Mínimo 8 caracteres. No puede ser solo numérica, habitual ni parecida a tus datos."
 
 
 class LoginForm(AuthenticationForm):

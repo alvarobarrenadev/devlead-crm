@@ -24,4 +24,4 @@ def home(request):
     Redirects to the first screen that really exists in the current phase.
     It is replaced by the dashboard in SPEC-009 (no fake dashboard before then).
     """
-    return redirect("companies:list")
+    return redirect("clients:list")

@@ -91,3 +91,22 @@ def sort_header(context, field, label, current, css_class=""):
         "icon_name": icon_name,
         "css_class": css_class,
     }
+
+
+@register.filter
+def money(value):
+    """Format a Decimal as Spanish euros: 12500.5 -> "12.500,50 €" (no float conversion)."""
+    from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+
+    try:
+        amount = Decimal(value or 0).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    except (InvalidOperation, TypeError, ValueError):
+        return ""
+    sign = "-" if amount < 0 else ""
+    integer, cents = f"{abs(amount):.2f}".split(".")
+    groups = []
+    while len(integer) > 3:
+        groups.insert(0, integer[-3:])
+        integer = integer[:-3]
+    groups.insert(0, integer)
+    return f"{sign}{'.'.join(groups)},{cents} €"

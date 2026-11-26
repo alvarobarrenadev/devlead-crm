@@ -33,9 +33,11 @@
   color: var(--color-text);
 }
 
-.label__required {
-  color: var(--color-danger);
+/* Visual marker only; required state is exposed by the input's required attribute. */
+.label--required::after {
+  content: "*";
   margin-left: 2px;
+  color: var(--color-danger);
 }
 
 .input,

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}{{ client.full_name }}{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/clients.css' %}">{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:list' %}">Clientes</a></li><li>Ficha</li>{% endblock %}
+{% block page_title %}{{ client.full_name }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <section class="panel identity">
+    <div class="identity__main">
+      {% include "components/avatar.html" with name=client.full_name size="52" %}
+      <div>
+        <h2 class="identity__name">{{ client.full_name }} {% include "components/status_badge.html" with status=client.status label=client.get_status_display %}</h2>
+        <p class="identity__meta">
+          {% if client.position %}<span>{% icon "user" %}{{ client.position }}</span>{% endif %}
+          <span>{% icon "building-2" %}{{ client.company.name|default:"Sin empresa asociada" }}</span>
+        </p>
+      </div>
+    </div>
+    <div class="detail-header__actions">
+      <a class="btn btn--secondary" href="{% url 'clients:edit' client.pk %}">{% icon "pencil" %}Editar</a>
+      {% if user.is_admin %}<a class="btn btn--secondary" href="{% url 'clients:assign' client.pk %}">{% icon "users-round" %}Reasignar</a>{% endif %}
+      <a class="btn btn--danger-outline" href="{% url 'clients:delete' client.pk %}"
+         data-confirm data-confirm-title="¿Eliminar a {{ client.full_name }}?"
+         data-confirm-message="Se eliminarán también sus interacciones y seguimientos. Esta acción no se puede deshacer."
+         data-confirm-label="Eliminar">{% icon "trash-2" %}Eliminar</a>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Datos del cliente">
+    <div class="panel__body">
+      <h2 class="panel__subtitle">Información comercial</h2>
+      <dl class="info-grid info-grid--4">
+        <div><dt>Comercial responsable</dt><dd>{{ client.assigned_to.get_full_name }}</dd></div>
+        <div><dt>Servicio</dt><dd>{{ client.get_service_display }}</dd></div>
+        <div><dt>Valor estimado</dt><dd class="fw-600">{{ client.estimated_value|money }}</dd></div>
+        <div><dt>Estado comercial</dt><dd>{{ client.get_status_display }}{% if client.closed_at %} · cerrado el {{ client.closed_at|date:"d/m/Y" }}{% endif %}</dd></div>
+        <div><dt>Fecha de creación</dt><dd>{{ client.created_at|date:"d/m/Y" }}</dd></div>
+        <div><dt>Último contacto</dt><dd class="text-muted">Sin contactar</dd></div>
+      </dl>
+    </div>
+    <div class="panel__body">
+      <h2 class="panel__subtitle">Contacto</h2>
+      <dl class="info-grid info-grid--4">
+        <div><dt>Email</dt><dd>{% if client.email %}<a href="mailto:{{ client.email }}">{{ client.email }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>Teléfono</dt><dd>{{ client.phone|default:"—" }}</dd></div>
+        <div><dt>Cargo</dt><dd>{{ client.position|default:"—" }}</dd></div>
+        <div><dt>Empresa</dt><dd>{% if client.company %}<a href="{% url 'companies:detail' client.company.pk %}">{{ client.company.name }}</a>{% else %}Sin empresa asociada{% endif %}</dd></div>
+      </dl>
+    </div>
+    <div class="panel__body">
+      <h2 class="panel__subtitle">Observaciones</h2>
+      {% if client.notes %}<p class="client-notes">{{ client.notes|linebreaksbr }}</p>{% else %}<p class="text-muted text-sm">Sin observaciones.</p>{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

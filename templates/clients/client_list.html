@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Clientes{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/clients.css' %}">{% endblock %}
+{% block breadcrumb %}<li>Clientes</li>{% endblock %}
+{% block page_title %}Clientes{% endblock %}
+{% block header_actions %}<a class="btn btn--primary btn--header" href="{% url 'clients:create' %}">{% icon "plus" %}<span class="btn__label">Nuevo cliente</span></a>{% endblock %}
+{% block content %}
+<div class="stack">
+  {% if has_any %}
+  <form method="get" class="toolbar" role="search" aria-label="Filtrar clientes">
+    <div class="input-group">
+      {% icon "search" "input-group__icon" %}
+      <label class="visually-hidden" for="client-search">Buscar clientes</label>
+      <input class="input input--with-icon" type="search" id="client-search" name="q" value="{{ filters.query }}" placeholder="Buscar por nombre, email o empresa">
+    </div>
+    <label class="visually-hidden" for="client-status">Estado comercial</label>
+    <select class="select" id="client-status" name="status" data-autosubmit>
+      <option value="">Todos los estados</option>
+      {% for value, label in statuses %}<option value="{{ value }}"{% if value == filters.status %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    {% if user.is_admin %}
+    <label class="visually-hidden" for="client-owner">Comercial</label>
+    <select class="select" id="client-owner" name="owner" data-autosubmit>
+      <option value="">Todos los comerciales</option>
+      {% for owner in filters.owners %}<option value="{{ owner.pk }}"{% if owner == filters.owner %} selected{% endif %}>{{ owner.get_full_name }}{% if not owner.is_active %} (inactivo){% endif %}</option>{% endfor %}
+    </select>
+    {% endif %}
+    <input type="hidden" name="sort" value="{{ filters.sort }}">
+    <button type="submit" class="btn btn--secondary">Filtrar</button>
+    {% if filters.is_filtered %}<a class="btn btn--sm" href="{% url 'clients:list' %}">Limpiar filtros</a>{% endif %}
+  </form>
+  {% endif %}
+
+  <div class="table-wrap">
+    {% if page_obj.object_list %}
+    <table class="table clients-table">
+      <thead>
+        <tr>
+          {% sort_header "name" "Cliente" filters.sort %}
+          <th scope="col">Empresa</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Servicio</th>
+          {% sort_header "value" "Valor" filters.sort "num" %}
+          <th scope="col">Comercial</th>
+          {% sort_header "created" "Creado" filters.sort %}
+          <th scope="col">Últ. contacto</th>
+          <th scope="col"><span class="visually-hidden">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for client in page_obj %}
+        <tr>
+          <td>
+            <div class="table__person">
+              {% include "components/avatar.html" with name=client.full_name size="30" %}
+              <div>
+                <a class="table__primary" href="{% url 'clients:detail' client.pk %}">{{ client.full_name }}</a>
+                <div class="table__secondary">{{ client.email|default:client.phone }}</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ client.company.name|default:"—" }}</td>
+          <td>{% include "components/status_badge.html" with status=client.status label=client.get_status_display %}</td>
+          <td>{{ client.get_service_display }}</td>
+          <td class="num fw-600">{{ client.estimated_value|money }}</td>
+          <td>{{ client.assigned_to.get_full_name }}</td>
+          <td>{{ client.created_at|date:"d/m/Y" }}</td>
+          <td class="text-muted">Sin contactar</td>
+          <td>
+            <div class="actions">
+              <a class="icon-btn" href="{% url 'clients:detail' client.pk %}" aria-label="Ver {{ client.full_name }}" title="Ver">{% icon "eye" %}</a>
+              <a class="icon-btn" href="{% url 'clients:edit' client.pk %}" aria-label="Editar {{ client.full_name }}" title="Editar">{% icon "pencil" %}</a>
+              <a class="icon-btn icon-btn--danger" href="{% url 'clients:delete' client.pk %}" aria-label="Eliminar {{ client.full_name }}" title="Eliminar"
+                 data-confirm data-confirm-title="¿Eliminar a {{ client.full_name }}?"
+                 data-confirm-message="Se eliminarán también sus interacciones y seguimientos. Esta acción no se puede deshacer."
+                 data-confirm-label="Eliminar">{% icon "trash-2" %}</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% include "components/pagination.html" %}
+    {% elif filters.is_filtered %}
+    <div class="empty-state">
+      {% icon "search-x" "empty-state__icon" %}
+      <p class="empty-state__title">No hay resultados</p>
+      <p class="empty-state__text">Ningún cliente coincide con la búsqueda o los filtros aplicados.</p>
+      <a class="btn btn--secondary" href="{% url 'clients:list' %}">Limpiar filtros</a>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      {% icon "users" "empty-state__icon" %}
+      <p class="empty-state__title">Todavía no hay clientes</p>
+      <p class="empty-state__text">{% if user.is_admin %}Registra el primer cliente y asígnalo a un comercial.{% else %}Registra tu primer cliente para empezar a gestionar tu cartera.{% endif %}</p>
+      <a class="btn btn--primary" href="{% url 'clients:create' %}">{% icon "plus" %}Nuevo cliente</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'js/filters.js' %}" defer></script>{% endblock %}

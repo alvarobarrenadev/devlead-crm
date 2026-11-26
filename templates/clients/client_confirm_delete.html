@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Eliminar cliente{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:list' %}">Clientes</a></li><li>Eliminar</li>{% endblock %}
+{% block page_title %}Eliminar cliente{% endblock %}
+{% block content %}
+<section class="card confirm-page">
+  <form method="post" class="modal__body">
+    {% csrf_token %}
+    <h2 class="modal__title">¿Eliminar a {{ client.full_name }}?</h2>
+    <p class="modal__text">Se eliminarán también sus interacciones y seguimientos. La empresa y los usuarios se conservan. Esta acción no se puede deshacer.</p>
+    <div class="modal__actions">
+      <a class="btn btn--secondary" href="{% url 'clients:detail' client.pk %}">Cancelar</a>
+      <button type="submit" class="btn btn--danger">Eliminar</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+.clients-table {
+  min-width: 1040px;
+}
+
+.client-notes {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.clients-table td:nth-child(4),
+.clients-table td:nth-child(7) {
+  white-space: nowrap;
+}

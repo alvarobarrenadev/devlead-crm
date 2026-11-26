@@ -149,3 +149,15 @@
   margin-bottom: var(--spacing-2);
   color: var(--color-muted);
 }
+
+.grid-two-even {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-3-5);
+}
+
+@media (max-width: 480px) {
+  .grid-two-even {
+    grid-template-columns: 1fr;
+  }
+}

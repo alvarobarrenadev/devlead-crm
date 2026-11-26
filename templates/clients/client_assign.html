@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Reasignar cliente{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:list' %}">Clientes</a></li><li><a href="{% url 'clients:detail' client.pk %}">{{ client.full_name }}</a></li><li>Reasignar</li>{% endblock %}
+{% block page_title %}Reasignar a {{ client.full_name }}{% endblock %}
+{% block content %}
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <header class="panel__header">
+    <div>
+      <h2 class="panel__title">Comercial responsable</h2>
+      <p class="panel__text">Actualmente: {{ client.assigned_to.get_full_name }}. El responsable anterior perderá el acceso de inmediato; el historial y su autoría se conservan.</p>
+    </div>
+  </header>
+  <div class="panel__body">
+    {% include "components/form_errors.html" %}
+    <div class="form-grid form-grid--3">{% include "components/field.html" with field=form.assigned_to %}</div>
+  </div>
+  <footer class="panel__footer">
+    <a class="btn btn--secondary" href="{% url 'clients:detail' client.pk %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">Reasignar</button>
+  </footer>
+</form>
+{% endblock %}
