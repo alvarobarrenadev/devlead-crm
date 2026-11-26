@@ -4,62 +4,58 @@
 {% block breadcrumb %}<li>Cuenta</li>{% endblock %}
 {% block page_title %}Configuración y perfil{% endblock %}
 {% block content %}
-<div class="settings">
-  <section class="settings__section" aria-labelledby="profile-data-title">
-    <div>
-      <h2 class="settings__title" id="profile-data-title">Información personal</h2>
-      <p class="settings__text">Estos datos identifican tu cuenta dentro de la agencia. El usuario y el rol solo los gestiona un administrador.</p>
+<div class="panel-stack">
+  <section class="panel identity" aria-label="Tu cuenta">
+    <div class="identity__main">
+      {% include "components/avatar.html" with name=user.get_full_name size="52" %}
+      <div>
+        <h2 class="identity__name">{{ user.get_full_name }} <span class="role-badge">{{ user.get_role_display }}</span></h2>
+        <p class="identity__meta">
+          <span>{% icon "mail" %}{{ user.email }}</span>
+          <span>{% icon "user" %}Usuario: {{ user.username }}</span>
+        </p>
+      </div>
     </div>
-    <form method="post" action="{% url 'accounts:profile' %}" class="settings__body" novalidate>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--danger-outline">{% icon "log-out" %}Cerrar sesión</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="profile-data-title">
+    <header class="panel__header">
+      <div>
+        <h2 class="panel__title" id="profile-data-title">Información personal</h2>
+        <p class="panel__text">El usuario y el rol solo los puede cambiar un administrador.</p>
+      </div>
+      <button type="submit" form="profile-form" class="btn btn--primary">Guardar cambios</button>
+    </header>
+    <form method="post" action="{% url 'accounts:profile' %}" id="profile-form" class="panel__body" novalidate>
       {% csrf_token %}
       {% include "components/form_errors.html" with form=profile_form %}
-      <div class="form-grid">
+      <div class="form-grid form-grid--3">
         {% include "components/field.html" with field=profile_form.first_name %}
         {% include "components/field.html" with field=profile_form.last_name %}
-        {% include "components/field.html" with field=profile_form.email full=True %}
-        <div class="field">
-          <span class="label" id="username-label">Usuario</span>
-          <div class="readonly-value" aria-labelledby="username-label">{{ user.username }}</div>
-        </div>
-        <div class="field">
-          <span class="label" id="role-label">Rol actual</span>
-          <div class="readonly-value" aria-labelledby="role-label">{{ user.get_role_display }}</div>
-        </div>
-      </div>
-      <div class="settings__actions">
-        <button type="submit" class="btn btn--primary">Guardar cambios</button>
+        {% include "components/field.html" with field=profile_form.email %}
       </div>
     </form>
   </section>
 
-  <section class="settings__section" aria-labelledby="password-title">
-    <div>
-      <h2 class="settings__title" id="password-title">Contraseña</h2>
-      <p class="settings__text">Cambia tu contraseña de acceso. Tu sesión actual se mantendrá abierta tras el cambio.</p>
-    </div>
-    <form method="post" action="{% url 'accounts:password_change' %}" class="settings__body" novalidate>
+  <section class="panel" aria-labelledby="password-title">
+    <header class="panel__header">
+      <div>
+        <h2 class="panel__title" id="password-title">Contraseña</h2>
+        <p class="panel__text">Tu sesión actual seguirá abierta después del cambio.</p>
+      </div>
+      <button type="submit" form="password-form" class="btn btn--secondary">Actualizar contraseña</button>
+    </header>
+    <form method="post" action="{% url 'accounts:password_change' %}" id="password-form" class="panel__body" novalidate>
       {% csrf_token %}
       {% include "components/form_errors.html" with form=password_form %}
-      <div class="form-grid">
-        {% include "components/field.html" with field=password_form.old_password full=True %}
+      <div class="form-grid form-grid--3">
+        {% include "components/field.html" with field=password_form.old_password %}
         {% include "components/field.html" with field=password_form.new_password1 %}
         {% include "components/field.html" with field=password_form.new_password2 %}
-      </div>
-      <div class="settings__actions">
-        <button type="submit" class="btn btn--secondary">Actualizar contraseña</button>
-      </div>
-    </form>
-  </section>
-
-  <section class="settings__section settings__section--danger" aria-labelledby="logout-title">
-    <div>
-      <h2 class="settings__title" id="logout-title">Cerrar sesión</h2>
-      <p class="settings__text">Finaliza tu sesión en este dispositivo.</p>
-    </div>
-    <form method="post" action="{% url 'accounts:logout' %}" class="settings__body">
-      {% csrf_token %}
-      <div class="settings__actions">
-        <button type="submit" class="btn btn--danger-outline">{% icon "log-out" %}Cerrar sesión</button>
       </div>
     </form>
   </section>

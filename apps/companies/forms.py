@@ -20,7 +20,7 @@ class CompanyForm(forms.ModelForm):
         }
         widgets = {
             "website": forms.URLInput(attrs={"placeholder": "https://"}),
-            "description": forms.Textarea(attrs={"rows": 4}),
+            "description": forms.Textarea(attrs={"rows": 3}),
         }
         help_texts = {"website": "Solo direcciones http:// o https://."}
 

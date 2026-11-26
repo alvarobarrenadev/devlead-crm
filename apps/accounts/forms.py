@@ -12,6 +12,9 @@ from .models import normalize_account_email
 User = get_user_model()
 
 INVALID_LOGIN = "Usuario o contraseña incorrectos."
+STRENGTH_HINT = (
+    "Mínimo 8 caracteres. No puede ser solo numérica, habitual ni parecida a tus datos."
+)
 
 
 class LoginForm(AuthenticationForm):
@@ -77,6 +80,8 @@ class StyledPasswordChangeForm(PasswordChangeForm):
         self.fields["new_password1"].label = "Nueva contraseña"
         self.fields["new_password2"].label = "Confirmar nueva contraseña"
         self.fields["old_password"].widget.attrs.pop("autofocus", None)
+        self.fields["new_password1"].help_text = STRENGTH_HINT
+        self.fields["new_password2"].help_text = ""
 
 
 class UsernameMixin:
@@ -114,6 +119,8 @@ class TeamCreateForm(UsernameMixin, AccountIdentityMixin, BaseUserCreationForm):
         self.fields["password2"].label = "Confirmar contraseña"
         self.fields["password1"].widget.attrs["autocomplete"] = "new-password"
         self.fields["password2"].widget.attrs["autocomplete"] = "new-password"
+        self.fields["password1"].help_text = STRENGTH_HINT
+        self.fields["password2"].help_text = ""
         self.fields["role"].choices = User.Role.choices
         self.fields["username"].widget.attrs.pop("autofocus", None)
 
@@ -132,3 +139,5 @@ class TeamSetPasswordForm(SetPasswordForm):
         super().__init__(*args, **kwargs)
         self.fields["new_password1"].label = "Nueva contraseña"
         self.fields["new_password2"].label = "Confirmar nueva contraseña"
+        self.fields["new_password1"].help_text = STRENGTH_HINT
+        self.fields["new_password2"].help_text = ""
