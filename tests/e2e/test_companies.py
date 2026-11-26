@@ -17,7 +17,7 @@ class CompanyAdminFlowTests(E2ETestCase):
             page.get_by_label("Usuario").fill("laura")
             page.get_by_label("Contraseña", exact=True).fill(PASSWORD)
             page.get_by_role("button", name="Entrar").click()
-            expect(page.get_by_role("heading", name="Clientes", exact=True)).to_be_visible()
+            expect(page.get_by_role("heading", name="Dashboard", exact=True)).to_be_visible()
             page.get_by_role("link", name="Empresas", exact=True).click()
             expect(page.get_by_text("Todavía no hay empresas")).to_be_visible()
 

@@ -63,6 +63,7 @@ class ClientFlowsTests(E2ETestCase):
 
         def scenario(page):
             login(page, self.live_server_url, "ana")
+            page.get_by_role("link", name="Clientes", exact=True).click()
             expect(page.get_by_role("heading", name="Clientes", exact=True)).to_be_visible()
             expect(page.get_by_text("Secreto")).to_have_count(0)
             save_screenshot("client-list-1440.png", page.screenshot(full_page=True))
