@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% if action == "deactivate" %}Desactivar cuenta{% else %}Reactivar cuenta{% endif %}{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'accounts:team_list' %}">Equipo comercial</a></li><li>{% if action == "deactivate" %}Desactivar{% else %}Reactivar{% endif %}</li>{% endblock %}
+{% block page_title %}{% if action == "deactivate" %}Desactivar cuenta{% else %}Reactivar cuenta{% endif %}{% endblock %}
+{% block content %}
+<section class="card confirm-page">
+  <form method="post" class="modal__body">
+    {% csrf_token %}
+    {% if action == "deactivate" %}
+    <h2 class="modal__title">¿Desactivar a {{ member.get_full_name }}?</h2>
+    <p class="modal__text">La cuenta no podrá iniciar sesión y sus sesiones abiertas terminarán. Podrás reactivarla más adelante.</p>
+    {% else %}
+    <h2 class="modal__title">¿Reactivar a {{ member.get_full_name }}?</h2>
+    <p class="modal__text">La cuenta podrá volver a iniciar sesión con su contraseña actual.</p>
+    {% endif %}
+    <div class="modal__actions">
+      <a class="btn btn--secondary" href="{% url 'accounts:team_list' %}">Cancelar</a>
+      {% if action == "deactivate" %}
+      <button type="submit" class="btn btn--danger">Desactivar</button>
+      {% else %}
+      <button type="submit" class="btn btn--primary">Reactivar</button>
+      {% endif %}
+    </div>
+  </form>
+</section>
+{% endblock %}

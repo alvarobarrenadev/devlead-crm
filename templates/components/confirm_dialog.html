@@ -1,0 +1,13 @@
+{% load ui %}{# Progressive enhancement: links with data-confirm open this dialog; without JS they open the server confirmation page. #}
+<dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+  <form method="post" class="modal__body" data-confirm-form>
+    {% csrf_token %}
+    <h2 class="modal__title" id="confirm-dialog-title"></h2>
+    <p class="modal__text" id="confirm-dialog-message"></p>
+    <div class="modal__warning alert alert--warning" data-confirm-warning hidden>{% icon "triangle-alert" %}<p></p></div>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--secondary" data-dialog-cancel>Cancelar</button>
+      <button type="submit" class="btn btn--danger" data-confirm-submit></button>
+    </div>
+  </form>
+</dialog>

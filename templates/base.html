@@ -24,8 +24,10 @@
   </div>
 </div>
 {% include "components/messages.html" %}
+{% include "components/confirm_dialog.html" %}
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'js/app.js' %}" defer></script>
+<script src="{% static 'js/confirm.js' %}" defer></script>
 {% block page_scripts %}{% endblock %}
 {% endblock %}
