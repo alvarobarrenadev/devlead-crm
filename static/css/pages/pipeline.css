@@ -1,6 +1,7 @@
 /* Pipeline board: six fixed columns that fill the width and scroll internally when narrow. */
 
 .kanban {
+  position: relative; /* keeps visually-hidden labels inside the scroller */
   display: grid;
   grid-template-columns: repeat(6, minmax(172px, 1fr));
   gap: var(--spacing-3);
