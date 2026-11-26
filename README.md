@@ -164,3 +164,31 @@ Desarrollador web.
 
 - Portfolio: [alvarobarrena.com](https://www.alvarobarrena.com/)
 - GitHub: [@alvarobarrenadev](https://github.com/alvarobarrenadev)
+## Instalación y ejecución
+
+Requisitos: Python 3.12 o superior (verificado con 3.13.0). No hace falta Node ni ningún paso de compilación del frontend.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt          # o requirements-dev.txt para lint y pruebas
+cp .env.example .env                     # y sustituye DJANGO_SECRET_KEY por una clave propia
+python manage.py migrate
+DEVLEAD_DEMO_PASSWORD='Demo-Local-2026!' python manage.py seed_demo   # opcional, solo en local
+python manage.py runserver
+```
+
+La clave se puede generar con `python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"`.
+
+`seed_demo` carga 4 usuarios, 7 empresas, 16 clientes, 28 interacciones y 15 seguimientos con fechas relativas al día actual. Solo se ejecuta con `DEBUG` activo y no duplica datos si se lanza de nuevo. Usuarios: `laura` (administradora), `carlos` y `marta` (comerciales) y `david` (comercial inactivo); la contraseña es la indicada en `DEVLEAD_DEMO_PASSWORD`.
+
+Pruebas y calidad (con `requirements-dev.txt`):
+
+```bash
+python manage.py test apps                      # pruebas unitarias y de integración
+playwright install chromium                     # solo la primera vez
+python manage.py test tests.e2e --tag e2e       # pruebas end-to-end con Playwright
+ruff check . && ruff format --check .
+```
+
+La aplicación se ha validado en local con SQLite. El despliegue en producción no forma parte de esta entrega.
