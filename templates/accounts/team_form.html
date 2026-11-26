@@ -33,12 +33,13 @@
           <div class="readonly-value" aria-labelledby="role-label">{{ member.get_role_display }}</div>
         </div>
       {% endif %}
-      {% if form.password1 %}
-        <div></div>
-        {% include "components/field.html" with field=form.password1 %}
-        {% include "components/field.html" with field=form.password2 %}
-      {% endif %}
     </div>
+    {% if form.password1 %}
+    <div class="form-grid form-grid--3">
+      {% include "components/field.html" with field=form.password1 %}
+      {% include "components/field.html" with field=form.password2 %}
+    </div>
+    {% endif %}
   </div>
   <footer class="panel__footer">
     <a class="btn btn--secondary" href="{% url 'accounts:team_list' %}">Cancelar</a>
