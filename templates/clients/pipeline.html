@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Pipeline comercial{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/pipeline.css' %}"><link rel="stylesheet" href="{% static 'css/pages/followups.css' %}">{% endblock %}
+{% block breadcrumb %}<li>Comercial</li>{% endblock %}
+{% block page_title %}Pipeline comercial{% endblock %}
+{% block header_actions %}<a class="btn btn--primary btn--header" href="{% url 'clients:create' %}">{% icon "plus" %}<span class="btn__label">Nuevo cliente</span></a>{% endblock %}
+{% block content %}
+<div class="stack">
+  {% if has_any %}
+  <form method="get" class="toolbar" role="search" aria-label="Filtrar pipeline">
+    <div class="input-group">
+      {% icon "search" "input-group__icon" %}
+      <label class="visually-hidden" for="pipeline-search">Buscar clientes</label>
+      <input class="input input--with-icon" type="search" id="pipeline-search" name="q" value="{{ filters.query }}" placeholder="Buscar por nombre, email o empresa">
+    </div>
+    {% if user.is_admin %}
+    <label class="visually-hidden" for="pipeline-owner">Comercial</label>
+    <select class="select" id="pipeline-owner" name="owner" data-autosubmit>
+      <option value="">Todos los comerciales</option>
+      {% for owner in filters.owners %}<option value="{{ owner.pk }}"{% if owner == filters.owner %} selected{% endif %}>{{ owner.get_full_name }}{% if not owner.is_active %} (inactivo){% endif %}</option>{% endfor %}
+    </select>
+    {% endif %}
+    <button type="submit" class="btn btn--secondary">Filtrar</button>
+    {% if filters.is_filtered %}<a class="btn btn--sm" href="{% url 'clients:pipeline' %}">Limpiar filtros</a>{% endif %}
+  </form>
+  {% endif %}
+
+  <div class="kanban" role="list" aria-label="Columnas del pipeline">
+    {% for column in columns %}
+    <section class="kanban__column kanban__column--{{ column.key }}" role="listitem" aria-labelledby="col-{{ column.key }}">
+      <header class="kanban__header">
+        <h2 class="kanban__title" id="col-{{ column.key }}"><span class="kanban__dot" aria-hidden="true"></span><span class="kanban__label">{{ column.label }}</span></h2>
+        <p class="kanban__total"><span class="kanban__count">{{ column.count }} cliente{{ column.count|pluralize }}</span><span>{{ column.total|money }}</span></p>
+      </header>
+      <div class="kanban__cards">
+        {% for client in column.cards %}
+        <article class="kanban-card">
+          <a class="kanban-card__name" href="{% url 'clients:detail' client.pk %}">{{ client.full_name }}</a>
+          <p class="kanban-card__company">{{ client.company.name|default:"Sin empresa" }}</p>
+          <p class="kanban-card__service">{{ client.get_service_display }}</p>
+          <div class="kanban-card__meta">
+            <span class="kanban-card__value">{{ client.estimated_value|money }}</span>
+            {% if user.is_admin %}<span class="kanban-card__owner" title="{{ client.assigned_to.get_full_name }}">{% include "components/avatar.html" with name=client.assigned_to.get_full_name size="28" %}<span class="visually-hidden">Responsable: {{ client.assigned_to.get_full_name }}</span></span>{% endif %}
+          </div>
+          {% if client.pending_followup %}
+          <p class="kanban-card__next kanban-card__next--{{ client.pending_followup.category }}">{% icon "calendar-clock" %}Próx.: {{ client.pending_followup.due_date|date:"d/m/Y" }}<span class="visually-hidden"> ({{ client.pending_followup.category_label }})</span></p>
+          {% endif %}
+          <form method="post" action="{% url 'clients:status' client.pk %}" class="kanban-card__form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <label class="visually-hidden" for="status-{{ client.pk }}">Estado de {{ client.full_name }}</label>
+            <select class="select select--sm" id="status-{{ client.pk }}" name="status" data-autosubmit>
+              {% for value, label in statuses %}<option value="{{ value }}"{% if value == client.status %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn btn--sm btn--secondary" data-nojs>Cambiar</button>
+          </form>
+        </article>
+        {% empty %}
+        <p class="kanban__empty">Sin oportunidades</p>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'js/filters.js' %}" defer></script>{% endblock %}

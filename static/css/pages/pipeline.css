@@ -1,0 +1,162 @@
+/* Pipeline board: six fixed columns that fill the width and scroll internally when narrow. */
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(172px, 1fr));
+  gap: var(--spacing-3);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-2);
+}
+
+.kanban__column {
+  --col-color: var(--status-new);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-divider);
+  border-radius: var(--radius-lg);
+}
+
+.kanban__column--contacted { --col-color: var(--status-contacted); }
+.kanban__column--negotiation { --col-color: var(--status-negotiation); }
+.kanban__column--proposal_sent { --col-color: var(--status-proposal); }
+.kanban__column--won { --col-color: var(--status-won); }
+.kanban__column--lost { --col-color: var(--status-lost); }
+
+.kanban__header {
+  padding: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kanban__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  font-size: var(--text-control);
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.kanban__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kanban__dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--col-color);
+}
+
+.kanban__total span:last-child {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.kanban__total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.kanban__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: var(--spacing-2-5);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.kanban__empty {
+  margin: 0;
+  padding: var(--spacing-3-5) 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.kanban-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.kanban-card__name {
+  font-size: var(--text-control);
+  font-weight: 600;
+  color: var(--color-heading);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.kanban-card__name:hover {
+  color: var(--color-primary);
+}
+
+.kanban-card__company,
+.kanban-card__service {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.kanban-card__service {
+  color: var(--color-text);
+}
+
+.kanban-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-2);
+}
+
+.kanban-card__value {
+  font-size: var(--text-control);
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.kanban-card__next {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  margin: var(--spacing-1-5) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.kanban-card__next--overdue {
+  color: var(--color-danger-strong);
+  font-weight: 700;
+}
+
+.kanban-card__next--today {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.kanban-card__form {
+  display: flex;
+  gap: var(--spacing-1-5);
+  margin-top: var(--spacing-2);
+}
+
+.kanban-card__form .select {
+  flex: 1;
+  min-width: 0;
+}

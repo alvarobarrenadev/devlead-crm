@@ -1,4 +1,5 @@
-/* Submit filter forms when a select changes (the submit button remains for no-JS use). */
+/* Submit forms when a select changes. Buttons marked data-nojs are only the fallback
+   for browsers without JavaScript, so they are hidden once this runs. */
 (function () {
   "use strict";
   document.querySelectorAll("select[data-autosubmit]").forEach((select) => {
@@ -8,5 +9,8 @@
       if (page) page.remove();
       if (form) form.requestSubmit();
     });
+  });
+  document.querySelectorAll("[data-nojs]").forEach((button) => {
+    button.hidden = true;
   });
 })();
