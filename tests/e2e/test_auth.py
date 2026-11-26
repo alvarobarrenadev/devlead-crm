@@ -1,4 +1,3 @@
-import os
 import re
 
 from playwright.sync_api import expect
@@ -6,13 +5,7 @@ from playwright.sync_api import expect
 from apps.core.tests.factories import PASSWORD, make_sales
 
 from .base import E2ETestCase
-
-
-def save_screenshot(name, data):
-    directory = os.environ.get("E2E_SCREENSHOTS")
-    if directory:
-        with open(os.path.join(directory, name), "wb") as handle:
-            handle.write(data)
+from .helpers import save_screenshot
 
 
 class LoginLogoutFlowTests(E2ETestCase):

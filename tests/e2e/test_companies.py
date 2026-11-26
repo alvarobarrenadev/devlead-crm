@@ -4,7 +4,7 @@ from apps.companies.models import Company
 from apps.core.tests.factories import PASSWORD, make_admin
 
 from .base import E2ETestCase
-from .test_auth import save_screenshot
+from .helpers import save_screenshot
 
 
 class CompanyAdminFlowTests(E2ETestCase):
@@ -17,7 +17,8 @@ class CompanyAdminFlowTests(E2ETestCase):
             page.get_by_label("Usuario").fill("laura")
             page.get_by_label("Contraseña", exact=True).fill(PASSWORD)
             page.get_by_role("button", name="Entrar").click()
-            expect(page.get_by_role("heading", name="Empresas", exact=True)).to_be_visible()
+            expect(page.get_by_role("heading", name="Clientes", exact=True)).to_be_visible()
+            page.get_by_role("link", name="Empresas", exact=True).click()
             expect(page.get_by_text("Todavía no hay empresas")).to_be_visible()
 
             page.goto(self.url("/profile/"))

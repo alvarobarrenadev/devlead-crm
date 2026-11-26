@@ -4,7 +4,7 @@ from playwright.sync_api import expect
 from apps.core.tests.factories import PASSWORD, make_admin
 
 from .base import E2ETestCase
-from .test_auth import save_screenshot
+from .helpers import save_screenshot
 
 User = get_user_model()
 
