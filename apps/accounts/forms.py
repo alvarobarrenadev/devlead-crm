@@ -7,11 +7,13 @@ from django.contrib.auth.forms import (
     SetPasswordForm,
 )
 
+from . import throttle
 from .models import normalize_account_email
 
 User = get_user_model()
 
 INVALID_LOGIN = "Usuario o contraseña incorrectos."
+THROTTLED_LOGIN = "Demasiados intentos fallidos. Espera unos minutos y vuelve a intentarlo."
 STRENGTH_HINT = "Mínimo 8 caracteres. No puede ser solo numérica, habitual ni parecida a tus datos."
 
 
@@ -30,6 +32,20 @@ class LoginForm(AuthenticationForm):
 
     def clean_username(self):
         return self.cleaned_data["username"].strip()
+
+    def clean(self):
+        username = self.cleaned_data.get("username")
+        if not username:
+            return super().clean()
+        if throttle.is_blocked(username):
+            raise forms.ValidationError(THROTTLED_LOGIN, code="throttled")
+        try:
+            cleaned_data = super().clean()
+        except forms.ValidationError:
+            throttle.register_failure(username)
+            raise
+        throttle.reset(username)
+        return cleaned_data
 
 
 class AccountIdentityMixin:
