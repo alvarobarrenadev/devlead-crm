@@ -26,3 +26,19 @@ def make_company(name="Vortex Labs", **extra):
     from apps.companies.models import Company
 
     return Company.objects.create(name=name, **extra)
+
+
+def make_client(owner, first_name="Elena", last_name="Ruiz", **extra):
+    """Create a client through the model directly, keeping DB invariants coherent."""
+    from django.utils import timezone
+
+    from apps.clients.models import Client
+
+    extra.setdefault("email", f"{first_name.lower()}.{last_name.lower()}@example.com")
+    extra.setdefault("service", "web")
+    status = extra.setdefault("status", "new")
+    if status in ("won", "lost"):
+        extra.setdefault("closed_at", timezone.now())
+    return Client.objects.create(
+        first_name=first_name, last_name=last_name, assigned_to=owner, **extra
+    )
