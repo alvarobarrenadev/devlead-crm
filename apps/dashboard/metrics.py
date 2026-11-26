@@ -136,3 +136,118 @@ def pending_by_category(followups, limit=5, today=None):
         key: {"items": list(qs.order_by("due_date", "pk")[:limit]), "count": qs.count()}
         for key, qs in groups.items()
     }
+
+
+def period_metrics(clients, period):
+    """MET-03: new clients by created_at; won/lost/won value/rate by closed_at.
+
+    Closures count by the *current* status, so reopening a deal removes it (MET-06).
+    """
+    in_period = Q(created_at__gte=period.start, created_at__lt=period.end)
+    closed_in = Q(closed_at__gte=period.start, closed_at__lt=period.end)
+    won = closed_in & Q(status=Client.Status.WON)
+    lost = closed_in & Q(status=Client.Status.LOST)
+    data = clients.aggregate(
+        new=Count("pk", filter=in_period),
+        won=Count("pk", filter=won),
+        lost=Count("pk", filter=lost),
+        won_value=_money_sum(won),
+    )
+    data["close_rate"] = close_rate(data["won"], data["lost"])
+    data["has_closed"] = bool(data["won"] or data["lost"])
+    return data
+
+
+def acquisition_in_period(clients, period):
+    """MET-05: new clients per day (month) or per month (quarter/year), zeros included."""
+    from django.db.models.functions import TruncDay
+
+    local_tz = timezone.get_current_timezone()
+    trunc = TruncDay if period.granularity == "day" else TruncMonth
+    rows = (
+        clients.filter(created_at__gte=period.start, created_at__lt=period.end)
+        .annotate(bucket=trunc("created_at", tzinfo=local_tz))
+        .order_by()
+        .values_list("bucket")
+        .annotate(n=Count("pk"))
+    )
+    counts = {timezone.localtime(bucket, local_tz).date(): n for bucket, n in rows}
+    return [
+        {
+            "bucket": bucket,
+            "label": period.bucket_label(bucket),
+            "long_label": period.bucket_long_label(bucket),
+            "count": counts.get(bucket, 0),
+        }
+        for bucket in period.buckets()
+    ]
+
+
+def service_distribution(clients):
+    """MET-04: current snapshot by service (services with no clients are omitted)."""
+    counts = dict(clients.order_by().values_list("service").annotate(n=Count("pk")))
+    total = sum(counts.values())
+    return [
+        {
+            "key": value,
+            "label": label,
+            "count": counts[value],
+            "pct": round(counts[value] * 100 / total),
+        }
+        for value, label in Client.Service.choices
+        if counts.get(value)
+    ]
+
+
+def status_values(clients):
+    """Current count and estimated value per status (MET-04), six rows always."""
+    rows = {
+        status: (n, value)
+        for status, n, value in clients.order_by()
+        .values_list("status")
+        .annotate(n=Count("pk"), value=_money_sum())
+    }
+    total = sum(n for n, _ in rows.values())
+    return [
+        {
+            "key": key,
+            "label": label,
+            "count": rows.get(key, (0, ZERO))[0],
+            "value": rows.get(key, (0, ZERO))[1],
+            "pct": round(rows.get(key, (0, ZERO))[0] * 100 / total) if total else 0,
+        }
+        for key, label in Client.Status.choices
+    ]
+
+
+def performance_by_sales(period):
+    """MET-06 (admin only): attribution by *current* assignment, period closures.
+
+    Lists active sales users and inactive ones that still hold clients.
+    """
+    from django.contrib.auth import get_user_model
+
+    user_model = get_user_model()
+    rel = "assigned_clients"
+    closed_in = Q(**{f"{rel}__closed_at__gte": period.start, f"{rel}__closed_at__lt": period.end})
+    won = closed_in & Q(**{f"{rel}__status": Client.Status.WON})
+    lost = closed_in & Q(**{f"{rel}__status": Client.Status.LOST})
+    rows = (
+        user_model.objects.filter(role=user_model.Role.SALES)
+        .annotate(
+            portfolio=Count(rel),
+            active=Count(rel, filter=Q(**{f"{rel}__status__in": Client.ACTIVE_STATUSES})),
+            won=Count(rel, filter=won),
+            lost=Count(rel, filter=lost),
+            won_value=Coalesce(
+                Sum(f"{rel}__estimated_value", filter=won),
+                Value(ZERO),
+                output_field=DecimalField(max_digits=12, decimal_places=2),
+            ),
+        )
+        .order_by("-won_value", "first_name", "last_name", "pk")
+    )
+    result = [row for row in rows if row.is_active or row.portfolio]
+    for row in result:
+        row.close_rate = close_rate(row.won, row.lost)
+    return result

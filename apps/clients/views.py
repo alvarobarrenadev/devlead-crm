@@ -12,6 +12,7 @@ from apps.accounts.permissions import admin_required
 from apps.core.listing import paginate
 from apps.followups.models import FollowUp
 
+from .export import export_response
 from .filters import filter_clients
 from .forms import ClientForm, ReassignForm
 from .models import Client
@@ -31,6 +32,13 @@ def client_list(request):
             "has_any": visible_clients(request.user).exists(),
         },
     )
+
+
+@require_http_methods(["GET"])
+def client_export(request):
+    """Every authorised client matching the list filters and order, unpaginated (CSV-01)."""
+    clients, _ = filter_clients(request)
+    return export_response(clients)
 
 
 def pipeline(request):

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Estadísticas{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}"><link rel="stylesheet" href="{% static 'css/pages/followups.css' %}">{% endblock %}
+{% block breadcrumb %}<li>Comercial</li>{% endblock %}
+{% block page_title %}Estadísticas{% endblock %}
+{% block header_actions %}<a class="btn btn--secondary btn--header" href="{% url 'clients:export' %}">{% icon "download" %}<span class="btn__label">Exportar clientes CSV</span></a>{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="analytics-bar">
+    <nav class="segmented" aria-label="Periodo">
+      {% for key, label in periods %}
+      <a class="segmented__item" href="?period={{ key }}"{% if key == period.key %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <p class="analytics-bar__range">{{ period.label }} · del {{ period.first_day|date:"d/m/Y" }} al {{ period.last_day|date:"d/m/Y" }}</p>
+  </div>
+
+  <section class="analytics-kpis" aria-labelledby="period-kpis-title">
+    <h2 class="section-label" id="period-kpis-title">Resultados del periodo</h2>
+    <div class="grid-kpi5">
+      <div class="kpi"><div class="kpi__label">Clientes captados</div><div class="kpi__value">{{ metrics.new }}</div><div class="kpi__context">Por fecha de alta</div></div>
+      <div class="kpi"><div class="kpi__label">Oportunidades ganadas</div><div class="kpi__value">{{ metrics.won }}</div><div class="kpi__context">Por fecha de cierre</div></div>
+      <div class="kpi"><div class="kpi__label">Oportunidades perdidas</div><div class="kpi__value">{{ metrics.lost }}</div><div class="kpi__context">Por fecha de cierre</div></div>
+      <div class="kpi"><div class="kpi__label">Tasa de cierre</div><div class="kpi__value">{{ metrics.close_rate|floatformat:"-1" }} %</div><div class="kpi__context">{% if metrics.has_closed %}{{ metrics.won }} de {{ metrics.won|add:metrics.lost }} cerradas{% else %}Sin oportunidades cerradas en el periodo{% endif %}</div></div>
+      <div class="kpi"><div class="kpi__label">Valor ganado</div><div class="kpi__value">{{ metrics.won_value|money }}</div><div class="kpi__context">Presupuesto estimado, no ingresos</div></div>
+    </div>
+  </section>
+
+  <div class="grid-two">
+    <section class="panel" aria-labelledby="evolution-title">
+      <header class="panel__header">
+        <div>
+          <h2 class="panel__title" id="evolution-title">Clientes captados {% if period.granularity == "day" %}por día{% else %}por mes{% endif %}</h2>
+          <p class="panel__text">{{ period.label }}, incluidos los intervalos sin altas.</p>
+        </div>
+      </header>
+      <div class="panel__body">
+        <div class="chart" data-chart="bar" data-chart-source="acquisition-data">
+          <canvas class="chart__canvas" aria-hidden="true"></canvas>
+          <table class="chart__fallback table">
+            <caption class="visually-hidden">Clientes captados en {{ period.label }}</caption>
+            <thead><tr><th scope="col">{% if period.granularity == "day" %}Día{% else %}Mes{% endif %}</th><th scope="col" class="num">Clientes</th></tr></thead>
+            <tbody>{% for row in acquisition %}<tr><td>{{ row.long_label }}</td><td class="num">{{ row.count }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </div>
+        {{ acquisition_chart|json_script:"acquisition-data" }}
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="services-title">
+      <header class="panel__header">
+        <div>
+          <h2 class="panel__title" id="services-title">Distribución por servicio</h2>
+          <p class="panel__text">Datos actuales, no dependen del periodo.</p>
+        </div>
+      </header>
+      <div class="panel__body">
+        {% if services %}
+        <ul class="status-bars" role="list">
+          {% for row in services %}
+          <li class="status-bars__item status-bars__item--service">
+            <div class="status-bars__head"><span>{{ row.label }}</span><span>{{ row.count }}</span></div>
+            <div class="status-bars__track" aria-hidden="true"><div class="status-bars__fill" style="width: {{ row.pct }}%"></div></div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}<p class="text-muted text-sm">Todavía no hay clientes.</p>{% endif %}
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="status-title">
+    <header class="panel__header">
+      <div>
+        <h2 class="panel__title" id="status-title">Cartera actual por estado comercial</h2>
+        <p class="panel__text">Valor activo actual: {{ snapshot.active_value|money }} en {{ snapshot.active }} oportunidad{{ snapshot.active|pluralize:"es" }}. Importes estimados; no es un histórico del pipeline.</p>
+      </div>
+    </header>
+    <div class="panel__body">
+      <ul class="status-bars status-bars--grid" role="list">
+        {% for row in statuses %}
+        <li class="status-bars__item status-bars__item--{{ row.key }}">
+          <div class="status-bars__head"><span>{{ row.label }}</span><span>{{ row.count }} · {{ row.value|money }}</span></div>
+          <div class="status-bars__track" aria-hidden="true"><div class="status-bars__fill" style="width: {{ row.pct }}%"></div></div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {% if performance is not None %}
+  <section class="panel" aria-labelledby="performance-title">
+    <header class="panel__header">
+      <div>
+        <h2 class="panel__title" id="performance-title">Rendimiento por comercial</h2>
+        <p class="panel__text">Cartera según la asignación actual; cierres del periodo seleccionado.</p>
+      </div>
+    </header>
+    {% if performance %}
+    <div class="table-wrap table-wrap--flush">
+      <table class="table performance-table">
+        <thead>
+          <tr>
+            <th scope="col">Comercial</th>
+            <th scope="col" class="num">Cartera</th>
+            <th scope="col" class="num">Activas</th>
+            <th scope="col" class="num">Ganadas</th>
+            <th scope="col" class="num">Perdidas</th>
+            <th scope="col" class="num">Tasa de cierre</th>
+            <th scope="col" class="num">Valor ganado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for member in performance %}
+          <tr>
+            <td><div class="table__person">{% include "components/avatar.html" with name=member.get_full_name size="30" %}<span class="table__primary">{{ member.get_full_name }}</span>{% if not member.is_active %} <span class="text-muted text-sm">(inactivo)</span>{% endif %}</div></td>
+            <td class="num">{{ member.portfolio }}</td>
+            <td class="num">{{ member.active }}</td>
+            <td class="num">{{ member.won }}</td>
+            <td class="num">{{ member.lost }}</td>
+            <td class="num">{{ member.close_rate|floatformat:"-1" }} %</td>
+            <td class="num">{{ member.won_value|money }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="panel__body"><p class="text-muted text-sm">No hay comerciales activos.</p></div>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+{% block page_scripts %}
+<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}" defer></script>
+<script src="{% static 'js/charts.js' %}" defer></script>
+{% endblock %}

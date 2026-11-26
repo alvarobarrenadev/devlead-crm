@@ -4,7 +4,7 @@
 {% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/clients.css' %}">{% endblock %}
 {% block breadcrumb %}<li>Clientes</li>{% endblock %}
 {% block page_title %}Clientes{% endblock %}
-{% block header_actions %}<a class="btn btn--primary btn--header" href="{% url 'clients:create' %}">{% icon "plus" %}<span class="btn__label">Nuevo cliente</span></a>{% endblock %}
+{% block header_actions %}<a class="btn btn--secondary btn--header" href="{% url 'clients:export' %}{% querystring page=None %}">{% icon "download" %}<span class="btn__label">Exportar CSV</span></a><a class="btn btn--primary btn--header" href="{% url 'clients:create' %}">{% icon "plus" %}<span class="btn__label">Nuevo cliente</span></a>{% endblock %}
 {% block content %}
 <div class="stack">
   {% if has_any %}

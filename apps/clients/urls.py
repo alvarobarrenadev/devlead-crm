@@ -8,6 +8,7 @@ urlpatterns = [
     path("", views.client_list, name="list"),
     path("new/", views.client_create, name="create"),
     path("pipeline/", views.pipeline, name="pipeline"),
+    path("export/", views.client_export, name="export"),
     path("<int:pk>/status/", views.client_status, name="status"),
     path("<int:pk>/", views.client_detail, name="detail"),
     path("<int:pk>/edit/", views.client_edit, name="edit"),

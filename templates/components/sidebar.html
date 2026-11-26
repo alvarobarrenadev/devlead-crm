@@ -16,6 +16,7 @@
     <a class="nav-link" href="{% url 'companies:list' %}" title="Empresas"{% if ns == "companies" %} aria-current="page"{% endif %}>{% icon "building-2" %}<span class="nav-link__label">Empresas</span></a>
     <a class="nav-link" href="{% url 'clients:pipeline' %}" title="Pipeline comercial"{% if ns == "clients" and url_name == "pipeline" %} aria-current="page"{% endif %}>{% icon "kanban-square" %}<span class="nav-link__label">Pipeline comercial</span></a>
     <a class="nav-link" href="{% url 'followups:list' %}" title="Seguimientos"{% if ns == "followups" %} aria-current="page"{% endif %}>{% icon "clock" %}<span class="nav-link__label">Seguimientos</span></a>
+    <a class="nav-link" href="{% url 'dashboard:analytics' %}" title="Estadísticas"{% if ns == "dashboard" and url_name == "analytics" %} aria-current="page"{% endif %}>{% icon "chart-column" %}<span class="nav-link__label">Estadísticas</span></a>
     {% if user.is_admin %}
     <div class="section-label sidebar__section">Administración</div>
     <a class="nav-link" href="{% url 'accounts:team_list' %}" title="Equipo comercial"{% if ns == "accounts" and url_name|slice:":5" == "team_" %} aria-current="page"{% endif %}>{% icon "shield-check" %}<span class="nav-link__label">Equipo comercial</span></a>
