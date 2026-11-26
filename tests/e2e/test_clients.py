@@ -1,9 +1,18 @@
+from datetime import timedelta
 from decimal import Decimal
 
+from django.utils import timezone
 from playwright.sync_api import expect
 
 from apps.clients.models import Client
-from apps.core.tests.factories import make_admin, make_client, make_company, make_sales
+from apps.core.tests.factories import (
+    make_admin,
+    make_client,
+    make_company,
+    make_followup,
+    make_interaction,
+    make_sales,
+)
 
 from .base import E2ETestCase
 from .helpers import login, logout, save_screenshot
@@ -39,7 +48,7 @@ class ClientFlowsTests(E2ETestCase):
             save_screenshot("client-detail-1440.png", page.screenshot(full_page=True))
 
             page.get_by_role("link", name="Estudio Norte").first.click()
-            expect(page.get_by_role("link", name="Elena Ruiz")).to_be_visible()
+            expect(page.get_by_role("link", name="Elena Ruiz", exact=True)).to_be_visible()
             save_screenshot("company-detail-clients-1440.png", page.screenshot(full_page=True))
 
         self.browse(scenario)
@@ -76,6 +85,18 @@ class ClientFlowsTests(E2ETestCase):
 
     def test_e2e_07_reassignment_moves_access(self):
         target = make_client(self.ana, "Elena", "Ruiz")
+        source = make_interaction(
+            target,
+            self.ana,
+            type="call",
+            description="Llamada inicial de Ana.",
+            occurred_at=timezone.now() - timedelta(days=1),
+        )
+        make_followup(
+            target,
+            due_date=timezone.localdate() + timedelta(days=3),
+            source_interaction=source,
+        )
 
         def scenario(page):
             login(page, self.live_server_url, "laura")
@@ -92,6 +113,17 @@ class ClientFlowsTests(E2ETestCase):
             logout_page = page.goto(self.url("/clients/"))
             assert logout_page.status == 200
             expect(page.get_by_text("Elena Ruiz")).to_have_count(0)
+            page.goto(self.url("/followups/"))
+            expect(page.get_by_text("Elena Ruiz")).to_have_count(0)
+            logout(page)
+
+            # The new owner inherits the full history and the pending follow-up.
+            login(page, self.live_server_url, "bruno")
+            page.goto(self.url(f"/clients/{target.pk}/"))
+            expect(page.get_by_text("Llamada inicial de Ana.")).to_be_visible()
+            expect(page.get_by_text("Próximo seguimiento:")).to_be_visible()
+            page.goto(self.url("/followups/"))
+            expect(page.get_by_role("link", name="Elena Ruiz", exact=True)).to_be_visible()
 
         self.browse(scenario)
 
