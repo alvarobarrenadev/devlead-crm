@@ -39,7 +39,7 @@ El proyecto se desarrolla como parte del Máster en Desarrollo Full Stack de Con
 ### Base de datos
 
 - SQLite para el entorno de desarrollo.
-- PostgreSQL para un futuro entorno de producción.
+- PostgreSQL en producción (Render).
 
 ### Calidad y herramientas de desarrollo
 
@@ -153,7 +153,7 @@ El proyecto dispone de documentación funcional y técnica organizada en los sig
 
 ## Estado del proyecto
 
-Versión 1.0 completa para entrega local. Las 11 especificaciones están implementadas y verificadas con pruebas automatizadas (unitarias, de integración y end-to-end con Playwright). El despliegue en producción queda fuera de esta entrega.
+Versión 1.0 completa para entrega local. Las 11 especificaciones están implementadas y verificadas con pruebas automatizadas (unitarias, de integración y end-to-end con Playwright). La aplicación está preparada para desplegarse en Render con PostgreSQL, Gunicorn y WhiteNoise.
 
 ## Autor
 
@@ -190,4 +190,8 @@ python manage.py test tests.e2e --tag e2e       # pruebas end-to-end con Playwri
 ruff check . && ruff format --check .
 ```
 
-La aplicación se ha validado en local con SQLite. El despliegue en producción no forma parte de esta entrega.
+La aplicación se ha validado en local con SQLite y PostgreSQL.
+
+## Despliegue
+
+El repositorio incluye la configuración para [Render](https://render.com) (`render.yaml` y `build.sh`): aplicación web con Gunicorn, PostgreSQL gestionado, estáticos con WhiteNoise, HTTPS y límite de intentos de login. La guía paso a paso está en [`docs/deploy-render.md`](docs/deploy-render.md).

@@ -1,5 +1,5 @@
 # Matriz de trazabilidad
-Estado: todas las filas verificadas con pruebas reales salvo SEC-10 (producción, no validada). Cada fila enlaza las tareas que citan directamente el requisito. Los cambios futuros deben añadir aquí los nombres reales de sus tests; no inventar cobertura.
+Estado: todas las filas verificadas con pruebas reales. SEC-10 está preparado y validado en local con PostgreSQL y Gunicorn; el despliegue real en Render lo ejecuta el propietario de la cuenta. Cada fila enlaza las tareas que citan directamente el requisito. Los cambios futuros deben añadir aquí los nombres reales de sus tests; no inventar cobertura.
 ## Requisitos del máster (PDF, página 7)
 | ID académico | Requisito | Trazabilidad |
 |---|---|---|
@@ -120,7 +120,7 @@ Estado: todas las filas verificadas con pruebas reales salvo SEC-10 (producción
 | SEC-07 | CSV injection y scope | 010/011 | Hecho — `test_csv_03_*`, `test_csv_01_manipulated_owner_filter_and_reassignment`, E2E-09 |
 | SEC-08 | Secretos y datos demo | 001/011 | Hecho — `SECRET_KEY` solo por entorno, `.env` ignorado, historial revisado; seed con `.example` y contraseña por entorno |
 | SEC-09 | Constraints y transacciones | 005–007, 011 | Hecho — constraints y servicios atómicos (`test_fol_01_*`, `test_fol_14_*`, checks de 005) |
-| SEC-10 | Hardening y PostgreSQL | Solo si se autoriza despliegue; pendiente condicionado | No validado — sin despliegue autorizado |
+| SEC-10 | Hardening y PostgreSQL | Despliegue en Render aprobado (26/11/2026), [deployment.md](deployment.md) | Preparado — `test_sec_10_*` (rate limit de login), `test_bootstrap_admin`, `check --deploy --fail-level WARNING` sin avisos, suite (302) y E2E (23) en PostgreSQL 18 local, build + Gunicorn verificados con `curl`. Pendiente: verificación en el servicio real de Render |
 | SEC-11 | Recursos públicos y dependencias | 001/011 | Hecho — Chart.js, Lucide e Inter locales con licencia (`static/vendor/README.md`), dependencias fijadas |
 
 E2E-01..10 se detallan en [testing-strategy.md](testing-strategy.md), con cierre global en SPEC-011.

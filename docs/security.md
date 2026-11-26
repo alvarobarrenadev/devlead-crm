@@ -11,7 +11,7 @@
 | SEC-07 | CSV injection neutralizada (ver CSV-03), quoting estándar; ninguna información no autorizada en descarga. |
 | SEC-08 | Secrets via entorno, .env ignorado, claves no versionadas, datos demo ficticios, errores sin PII/secrets. |
 | SEC-09 | Integridad y concurrencia: constraints y transacciones; gestionar conflictos, no permitir duplicados pendientes ni inactivos asignados. |
-| SEC-10 | Producción opcional: DEBUG=False, ALLOWED_HOSTS explícito, HTTPS, cookies Secure, HSTS tras verificar HTTPS, CSRF_TRUSTED_ORIGINS solo necesarios, clickjacking middleware, rate limiting de login, check --deploy, PostgreSQL y backups. |
+| SEC-10 | Producción opcional: DEBUG=False, ALLOWED_HOSTS explícito, HTTPS, cookies Secure, HSTS tras verificar HTTPS, CSRF_TRUSTED_ORIGINS solo necesarios, clickjacking middleware, rate limiting de login, check --deploy, PostgreSQL y backups. Implementación para Render en [deployment.md](deployment.md). |
 | SEC-11 | No servir design/ ni docs/ como archivos estáticos públicos; no dependencia runtime remota no fijada; actualizar parches antes de publicar. |
 
 ## Amenazas y validación
