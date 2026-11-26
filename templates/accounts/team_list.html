@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Equipo comercial{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/team.css' %}">{% endblock %}
+{% block breadcrumb %}<li>Administración</li>{% endblock %}
+{% block page_title %}Equipo comercial{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="toolbar">
+    <p class="text-muted text-sm toolbar__spacer">Gestiona las cuentas del equipo. Las cuentas no se eliminan: se desactivan para conservar la autoría.</p>
+    <a class="btn btn--primary" href="{% url 'accounts:team_create' %}">{% icon "plus" %}Nuevo usuario</a>
+  </div>
+  <div class="table-wrap">
+    <table class="table team-table">
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Usuario</th>
+          <th scope="col">Rol</th>
+          <th scope="col">Estado</th>
+          <th scope="col"><span class="visually-hidden">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for member in members %}
+        <tr>
+          <td>
+            <div class="table__person">
+              {% include "components/avatar.html" with name=member.get_full_name size="30" %}
+              <div>
+                <div class="table__primary">{{ member.get_full_name }}{% if member.pk == user.pk %} <span class="text-muted text-xs">(tú)</span>{% endif %}</div>
+                <div class="table__secondary">{{ member.email }}</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ member.username }}</td>
+          <td>{{ member.get_role_display }}</td>
+          <td>{% if member.is_active %}<span class="pill pill--active">Activo</span>{% else %}<span class="pill pill--inactive">Inactivo</span>{% endif %}</td>
+          <td>
+            <div class="actions">
+              <a class="icon-btn" href="{% url 'accounts:team_edit' member.pk %}" title="Editar" aria-label="Editar a {{ member.get_full_name }}">{% icon "pencil" %}</a>
+              <a class="icon-btn" href="{% url 'accounts:team_reset_password' member.pk %}" title="Restablecer contraseña" aria-label="Restablecer la contraseña de {{ member.get_full_name }}">{% icon "key-round" %}</a>
+              {% if member.is_active %}
+                {% if member.pk != user.pk and member.role == "admin" %}
+                <a class="icon-btn icon-btn--danger" href="{% url 'accounts:team_deactivate' member.pk %}" title="Desactivar" aria-label="Desactivar a {{ member.get_full_name }}"
+                   data-confirm data-confirm-action="{% url 'accounts:team_deactivate' member.pk %}"
+                   data-confirm-title="¿Desactivar a {{ member.get_full_name }}?"
+                   data-confirm-message="La cuenta no podrá iniciar sesión y sus sesiones abiertas terminarán. Podrás reactivarla más adelante."
+                   data-confirm-label="Desactivar">{% icon "user-x" %}</a>
+                {% endif %}
+              {% else %}
+                <a class="icon-btn icon-btn--success" href="{% url 'accounts:team_activate' member.pk %}" title="Reactivar" aria-label="Reactivar a {{ member.get_full_name }}"
+                   data-confirm data-confirm-action="{% url 'accounts:team_activate' member.pk %}"
+                   data-confirm-title="¿Reactivar a {{ member.get_full_name }}?"
+                   data-confirm-message="La cuenta podrá volver a iniciar sesión con su contraseña actual."
+                   data-confirm-label="Reactivar" data-confirm-variant="btn--primary">{% icon "user-check" %}</a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

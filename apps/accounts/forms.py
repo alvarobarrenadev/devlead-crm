@@ -1,6 +1,11 @@
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    BaseUserCreationForm,
+    PasswordChangeForm,
+    SetPasswordForm,
+)
 
 from .models import normalize_account_email
 
@@ -72,3 +77,58 @@ class StyledPasswordChangeForm(PasswordChangeForm):
         self.fields["new_password1"].label = "Nueva contraseña"
         self.fields["new_password2"].label = "Confirmar nueva contraseña"
         self.fields["old_password"].widget.attrs.pop("autofocus", None)
+
+
+class UsernameMixin:
+    def clean_username(self):
+        username = (self.cleaned_data.get("username") or "").strip()
+        duplicates = User.objects.filter(username__iexact=username)
+        if self.instance.pk:
+            duplicates = duplicates.exclude(pk=self.instance.pk)
+        if duplicates.exists():
+            raise forms.ValidationError("Ya existe un usuario con ese nombre de usuario.")
+        return username
+
+
+TEAM_LABELS = {
+    "username": "Usuario",
+    "first_name": "Nombre",
+    "last_name": "Apellidos",
+    "email": "Email",
+    "role": "Rol",
+}
+
+
+class TeamCreateForm(UsernameMixin, AccountIdentityMixin, BaseUserCreationForm):
+    """Admin creates an account with its initial role and a validated password."""
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email", "username", "role"]
+        labels = TEAM_LABELS
+        help_texts = {"username": "Se usa para iniciar sesión. No distingue mayúsculas."}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password1"].label = "Contraseña inicial"
+        self.fields["password2"].label = "Confirmar contraseña"
+        self.fields["password1"].widget.attrs["autocomplete"] = "new-password"
+        self.fields["password2"].widget.attrs["autocomplete"] = "new-password"
+        self.fields["role"].choices = User.Role.choices
+        self.fields["username"].widget.attrs.pop("autofocus", None)
+
+
+class TeamUpdateForm(UsernameMixin, AccountIdentityMixin, forms.ModelForm):
+    """Role, staff flags and active state are intentionally not editable here."""
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email", "username"]
+        labels = TEAM_LABELS
+
+
+class TeamSetPasswordForm(SetPasswordForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["new_password1"].label = "Nueva contraseña"
+        self.fields["new_password2"].label = "Confirmar nueva contraseña"
