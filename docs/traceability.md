@@ -34,34 +34,34 @@ Estado inicial: criterios previstos, ninguna prueba ejecutada. Cada fila enlaza 
 | CLI-06 | [T-005-01](../specs/005-clients/tasks.md) | Alta por defecto new sin closed_at; alta won con closed_at. | Hecho — `test_cli_06_*` |
 | CLI-07 | [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Comercial no puede reasignar mediante formulario o POST directo. | Hecho — `test_cli_07_*`, E2E-07 |
 | CLI-08 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | Tras A -> B, A recibe 404, desaparece de listas y métricas. | Parcial — cliente/listas (`test_cli_08_*`, E2E-07); interacciones 006, seguimientos 007, métricas/CSV 010 |
-| CLI-09 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | B ve interacciones de A pero no puede editarlas/eliminarlas. | Pendiente 006 — historial de otro autor |
-| CLI-10 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md), [T-007-01](../specs/007-followups/tasks.md) | No quedan huérfanos; empresa y usuarios se conservan. | Parcial — borrado conserva empresa/usuario; cascadas en 006/007 |
+| CLI-09 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | B ve interacciones de A pero no puede editarlas/eliminarlas. | Hecho — `test_cli_08_cli_09_int_06_int_08_*`, E2E interacciones |
+| CLI-10 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md), [T-007-01](../specs/007-followups/tasks.md) | No quedan huérfanos; empresa y usuarios se conservan. | Parcial — cascada de interacciones (`test_cli_10_*`); seguimientos en 007 |
 | CLI-11 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md) | GET no borra; POST autorizado y confirmado borra. | Hecho — `test_cli_11_*` |
-| CLI-12 | [T-005-03](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-03](../specs/006-interactions/tasks.md) | Cliente nuevo muestra Sin contactar. | Parcial — «Sin contactar» al crear; derivación en 006 |
+| CLI-12 | [T-005-03](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-03](../specs/006-interactions/tasks.md) | Cliente nuevo muestra Sin contactar. | Hecho — `test_cli_12_*`, `test_int_11_*` |
 | CLI-13 | [T-005-04](../specs/005-clients/tasks.md) | Búsqueda parcial y nombre completo coinciden solo dentro de scope; combinaciones se intersectan. | Hecho — `test_cli_13_*`, E2E-03 |
-| CLI-14 | [T-005-04](../specs/005-clients/tasks.md) | 9 registros muestran 8+1; filtros persisten y orden estable; query inválida usa default seguro. | Parcial — 8/pág, orden nombre/valor/creación; último contacto en 006 |
+| CLI-14 | [T-005-04](../specs/005-clients/tasks.md) | 9 registros muestran 8+1; filtros persisten y orden estable; query inválida usa default seguro. | Hecho — `ClientListingTests`, `test_cli_14_sort_by_last_contact_*` |
 | COM-01 | [T-004-01](../specs/004-companies/tasks.md), [T-004-02](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Comercial 403 en acciones de gestión. | Hecho — `test_com_01_*`, `CompanyCrudTests` |
 | COM-02 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Empresa vacía válida y visible a admin. | Hecho — `test_com_02_*` |
 | COM-03 | [T-004-01](../specs/004-companies/tasks.md) | Cambiar asociación no cambia otros clientes. | Hecho — `test_com_03_*` |
 | COM-04 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | No campo owner en modelo/formulario/listado. | Hecho — `test_com_04_*` |
 | COM-05 | [T-005-05](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Empresa ajena da 404; selector mínimo de CLI-02 es excepción explícita. | Hecho — `test_com_05_*`, E2E-08 |
-| COM-06 | [T-005-05](../specs/005-clients/tasks.md) | A ve su contacto, no contacto ni actividad de B. | Parcial — contactos autorizados (`test_com_06_*`); actividad en 006 |
+| COM-06 | [T-005-05](../specs/005-clients/tasks.md) | A ve su contacto, no contacto ni actividad de B. | Hecho — `test_com_06_*` (contactos y actividad) |
 | COM-07 | [T-004-02](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | PROTECT y error amable; eliminar después de desvincular permitido. | Hecho — `test_com_07_*` |
 | COM-08 | [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Empresa compartida: total de A excluye valor de B. | Hecho — `test_com_06_and_com_08_*` |
 | COM-09 | [T-004-03](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Orden y recuentos respetan scope, filtros y desempate PK. | Hecho — `CompanyListingTests`, `test_com_09_*` |
-| INT-01 | [T-006-01](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | POST con cliente ajeno o inexistente no crea registro. | Pendiente |
-| INT-02 | [T-006-01](../specs/006-interactions/tasks.md) | Manipular autor/cliente no altera relaciones. | Pendiente |
-| INT-03 | [T-006-01](../specs/006-interactions/tasks.md) | Whitespace y tipo inválido rechazados. | Pendiente |
-| INT-04 | [T-006-01](../specs/006-interactions/tasks.md) | Futuro rechazado; pasado y presente aceptados con zona correcta. | Pendiente |
-| INT-05 | [T-006-03](../specs/006-interactions/tasks.md) | Registro retroactivo aparece en posición cronológica. | Pendiente |
-| INT-06 | [T-006-02](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | Interacción de otro autor visible pero escritura 403; cliente ajeno 404. | Pendiente |
-| INT-07 | [T-006-02](../specs/006-interactions/tasks.md) | Admin modifica interacción de otro autor sin cambiar autor. | Pendiente |
-| INT-08 | [T-006-02](../specs/006-interactions/tasks.md) | A sigue figurando como autor tras A -> B. | Pendiente |
-| INT-09 | [T-006-03](../specs/006-interactions/tasks.md) | Solo nota no modifica último contacto. | Pendiente |
-| INT-10 | [T-006-03](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | Editar/eliminar última interacción recalcula y no usa created_at. | Pendiente |
-| INT-11 | [T-006-03](../specs/006-interactions/tasks.md) | Cliente sin contacto o solo notas muestra etiqueta. | Pendiente |
+| INT-01 | [T-006-01](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | POST con cliente ajeno o inexistente no crea registro. | Hecho — `test_int_01_*` |
+| INT-02 | [T-006-01](../specs/006-interactions/tasks.md) | Manipular autor/cliente no altera relaciones. | Hecho — `test_int_02_*`, `test_int_06_author_*` |
+| INT-03 | [T-006-01](../specs/006-interactions/tasks.md) | Whitespace y tipo inválido rechazados. | Hecho — `test_int_03_*` |
+| INT-04 | [T-006-01](../specs/006-interactions/tasks.md) | Futuro rechazado; pasado y presente aceptados con zona correcta. | Hecho — `test_int_04_*` |
+| INT-05 | [T-006-03](../specs/006-interactions/tasks.md) | Registro retroactivo aparece en posición cronológica. | Hecho — `test_int_05_*` |
+| INT-06 | [T-006-02](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | Interacción de otro autor visible pero escritura 403; cliente ajeno 404. | Hecho — `test_cli_08_cli_09_int_06_int_08_*` |
+| INT-07 | [T-006-02](../specs/006-interactions/tasks.md) | Admin modifica interacción de otro autor sin cambiar autor. | Hecho — `test_int_07_*` |
+| INT-08 | [T-006-02](../specs/006-interactions/tasks.md) | A sigue figurando como autor tras A -> B. | Hecho — `test_cli_08_cli_09_int_06_int_08_*` |
+| INT-09 | [T-006-03](../specs/006-interactions/tasks.md) | Solo nota no modifica último contacto. | Hecho — `test_int_09_*` |
+| INT-10 | [T-006-03](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | Editar/eliminar última interacción recalcula y no usa created_at. | Hecho — `test_int_09_int_10_*`, `test_int_10_*` |
+| INT-11 | [T-006-03](../specs/006-interactions/tasks.md) | Cliente sin contacto o solo notas muestra etiqueta. | Hecho — `test_int_11_*` |
 | INT-12 | [T-006-04](../specs/006-interactions/tasks.md), [T-007-01](../specs/007-followups/tasks.md), [T-007-05](../specs/007-followups/tasks.md) | SET_NULL preserva fecha/estado; editar descripción no reprograma. | Pendiente |
-| INT-13 | [T-006-03](../specs/006-interactions/tasks.md) | Registrar llamada deja status anterior. | Pendiente |
+| INT-13 | [T-006-03](../specs/006-interactions/tasks.md) | Registrar llamada deja status anterior. | Hecho — `test_int_13_*` |
 | FOL-01 | [T-007-01](../specs/007-followups/tasks.md), [T-007-06](../specs/007-followups/tasks.md) | Segundo pendiente viola constraint; petición duplicada sin confirmación no genera duplicado. | Pendiente |
 | FOL-02 | [T-007-01](../specs/007-followups/tasks.md) | Crear pendiente tras cerrar anterior conserva histórico. | Pendiente |
 | FOL-03 | [T-007-02](../specs/007-followups/tasks.md), [T-007-05](../specs/007-followups/tasks.md) | Alta con/sin origen funciona; origen del mismo cliente únicamente. | Pendiente |
