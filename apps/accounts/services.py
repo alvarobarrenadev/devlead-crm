@@ -10,11 +10,6 @@ class TeamRuleError(Exception):
     """A business rule prevents the requested account change."""
 
 
-SALES_DEACTIVATION_PENDING = (
-    "La desactivación de comerciales estará disponible cuando se gestione la cartera de clientes."
-)
-
-
 @transaction.atomic
 def deactivate_user(*, actor, target):
     """Deactivate ``target`` keeping at least one active admin.
@@ -36,7 +31,14 @@ def deactivate_user(*, actor, target):
         if len([admin for admin in admins if admin.pk != target.pk]) == 0:
             raise TeamRuleError("Debe quedar al menos un administrador activo.")
     else:
-        raise TeamRuleError(SALES_DEACTIVATION_PENDING)
+        from apps.clients.models import Client
+
+        assigned = Client.objects.filter(assigned_to=target).count()
+        if assigned:
+            raise TeamRuleError(
+                f"{target.get_full_name()} tiene {assigned} cliente(s) asignado(s), incluidos "
+                "los cerrados. Reasígnalos antes de desactivar la cuenta."
+            )
 
     target.is_active = False
     target.save(update_fields=["is_active"])

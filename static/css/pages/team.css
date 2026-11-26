@@ -1,3 +1,22 @@
 .team-table {
   min-width: 760px;
 }
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.assign-table {
+  min-width: 640px;
+}
+
+.assign-table td:first-child,
+.assign-table th:first-child {
+  width: 44px;
+}
+
+.assign-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}

@@ -33,6 +33,7 @@
           {% sort_header "name" "Empresa" sort %}
           <th scope="col">Sector</th>
           <th scope="col">Sitio web</th>
+          {% sort_header "clients" "Clientes" sort "center" %}
           <th scope="col"><span class="visually-hidden">Acciones</span></th>
         </tr>
       </thead>
@@ -47,6 +48,7 @@
           </td>
           <td>{{ company.sector|default:"—" }}</td>
           <td>{% if company.website %}<a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">{{ company.website|cut:"https://"|cut:"http://" }}</a>{% else %}—{% endif %}</td>
+          <td class="center">{{ company.client_count }}</td>
           <td>
             <div class="actions">
               <a class="icon-btn" href="{% url 'companies:detail' company.pk %}" aria-label="Ver {{ company.name }}" title="Ver">{% icon "eye" %}</a>

@@ -2,6 +2,7 @@
 
 from django.contrib import messages
 from django.contrib.auth import get_user_model, update_session_auth_hash
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
@@ -14,8 +15,39 @@ User = get_user_model()
 
 @admin_required
 def team_list(request):
-    members = User.objects.order_by("-is_active", "role", "first_name", "last_name", "pk")
+    active = ("new", "contacted", "negotiation", "proposal_sent")
+    members = User.objects.annotate(
+        client_count=Count("assigned_clients"),
+        active_count=Count("assigned_clients", filter=Q(assigned_clients__status__in=active)),
+        won_count=Count("assigned_clients", filter=Q(assigned_clients__status="won")),
+    ).order_by("-is_active", "role", "first_name", "last_name", "pk")
     return render(request, "accounts/team_list.html", {"members": members})
+
+
+@admin_required
+@require_http_methods(["GET", "POST"])
+def team_assign(request, pk):
+    from apps.clients.forms import AssignClientsForm
+    from apps.clients.services import ClientRuleError, reassign_clients
+
+    member = get_object_or_404(User, pk=pk, role=User.Role.SALES, is_active=True)
+    form = AssignClientsForm(request.POST or None, member=member)
+    if request.method == "POST" and form.is_valid():
+        try:
+            moved = reassign_clients(
+                actor=request.user, clients=form.cleaned_data["clients"], new_owner=member
+            )
+        except ClientRuleError as error:
+            form.add_error(None, str(error))
+        else:
+            messages.success(request, f"{moved} cliente(s) asignado(s) a {member.get_full_name()}.")
+            return redirect("accounts:team_list")
+    own_clients = member.assigned_clients.select_related("company").order_by("first_name", "pk")
+    return render(
+        request,
+        "accounts/team_assign.html",
+        {"form": form, "member": member, "own_clients": own_clients},
+    )
 
 
 @admin_required

@@ -264,8 +264,11 @@ class TeamActivationTests(TestCase):
         response = other_client.get(reverse("accounts:team_list"))
         self.assertEqual(response.status_code, 302)
 
-    def test_auth_12_sales_deactivation_blocked_until_portfolio_check_exists(self):
+    def test_auth_12_sales_with_clients_cannot_be_deactivated(self):
+        from apps.core.tests.factories import make_client
+
         sales = make_sales("carlos")
+        make_client(sales)
         response = self.deactivate(sales)
         self.assertRedirects(response, reverse("accounts:team_list"), fetch_redirect_response=False)
         sales.refresh_from_db()

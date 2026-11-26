@@ -6,12 +6,12 @@
 {% block page_title %}{{ company.name }}{% endblock %}
 {% block content %}
 <div class="stack">
-  <section class="card card--roomy detail-header">
-    <div class="detail-header__identity">
+  <section class="panel identity">
+    <div class="identity__main">
       {% include "components/avatar.html" with name=company.name size="52" %}
       <div>
-        <h2 class="detail-header__name">{{ company.name }}</h2>
-        <p class="text-muted">{{ company.sector|default:"Sin sector" }}</p>
+        <h2 class="identity__name">{{ company.name }}</h2>
+        <p class="identity__meta"><span>{% icon "briefcase" %}{{ company.sector|default:"Sin sector" }}</span></p>
       </div>
     </div>
     {% if user.is_admin %}
@@ -25,15 +25,48 @@
     {% endif %}
   </section>
 
-  <section class="card card--roomy" aria-labelledby="company-info-title">
-    <h2 class="section-label" id="company-info-title">Información</h2>
-    <dl class="info-grid">
-      <div><dt>Sitio web</dt><dd>{% if company.website %}<a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">{{ company.website }}</a>{% else %}—{% endif %}</dd></div>
-      <div><dt>Email corporativo</dt><dd>{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% else %}—{% endif %}</dd></div>
-      <div><dt>Teléfono</dt><dd>{{ company.phone|default:"—" }}</dd></div>
-      <div><dt>Dirección</dt><dd>{{ company.address|default:"—" }}</dd></div>
-      <div class="info-grid__full"><dt>Descripción</dt><dd>{{ company.description|default:"Sin descripción."|linebreaksbr }}</dd></div>
-    </dl>
+  <div class="grid-three">
+    <div class="kpi"><div class="kpi__label">{% if user.is_admin %}Clientes asociados{% else %}Tus clientes en la empresa{% endif %}</div><div class="kpi__value">{{ client_count }}</div></div>
+    <div class="kpi"><div class="kpi__label">Valor de oportunidades</div><div class="kpi__value">{{ total_value|money }}</div><div class="kpi__context">Presupuesto estimado, no ingresos.</div></div>
+    <div class="kpi"><div class="kpi__label">Alta en el CRM</div><div class="kpi__value kpi__value--text">{{ company.created_at|date:"d/m/Y" }}</div></div>
+  </div>
+
+  <section class="panel" aria-label="Información de la empresa">
+    <div class="panel__body">
+      <h2 class="panel__subtitle">Información</h2>
+      <dl class="info-grid info-grid--4">
+        <div><dt>Sitio web</dt><dd>{% if company.website %}<a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">{{ company.website }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>Email corporativo</dt><dd>{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>Teléfono</dt><dd>{{ company.phone|default:"—" }}</dd></div>
+        <div><dt>Dirección</dt><dd>{{ company.address|default:"—" }}</dd></div>
+        <div class="info-grid__full"><dt>Descripción</dt><dd>{{ company.description|default:"Sin descripción."|linebreaksbr }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="company-clients-title">
+    <header class="panel__header"><h2 class="panel__title" id="company-clients-title">Clientes de {{ company.name }}</h2></header>
+    {% if clients %}
+    <ul class="entity-list" role="list">
+      {% for client in clients %}
+      <li class="entity-list__item">
+        <div class="table__person">
+          {% include "components/avatar.html" with name=client.full_name size="28" %}
+          <div>
+            <a class="table__primary" href="{% url 'clients:detail' client.pk %}">{{ client.full_name }}</a>
+            <div class="table__secondary">{{ client.position|default:client.email }}{% if user.is_admin %} · {{ client.assigned_to.get_full_name }}{% endif %}</div>
+          </div>
+        </div>
+        <div class="entity-list__end">
+          <span class="fw-600 text-sm">{{ client.estimated_value|money }}</span>
+          {% include "components/status_badge.html" with status=client.status label=client.get_status_display %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="panel__body"><p class="text-muted text-sm">No hay clientes asociados a esta empresa.</p></div>
+    {% endif %}
   </section>
 </div>
 {% endblock %}

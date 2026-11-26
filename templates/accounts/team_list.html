@@ -18,6 +18,9 @@
           <th scope="col">Usuario</th>
           <th scope="col">Rol</th>
           <th scope="col">Estado</th>
+          <th scope="col" class="num">Clientes</th>
+          <th scope="col" class="num">Activas</th>
+          <th scope="col" class="num">Ganadas</th>
           <th scope="col"><span class="visually-hidden">Acciones</span></th>
         </tr>
       </thead>
@@ -36,16 +39,27 @@
           <td>{{ member.username }}</td>
           <td>{{ member.get_role_display }}</td>
           <td>{% if member.is_active %}<span class="pill pill--active">Activo</span>{% else %}<span class="pill pill--inactive">Inactivo</span>{% endif %}</td>
+          {% if member.role == "sales" %}
+          <td class="num">{{ member.client_count }}</td>
+          <td class="num">{{ member.active_count }}</td>
+          <td class="num">{{ member.won_count }}</td>
+          {% else %}
+          <td class="num text-muted">—</td><td class="num text-muted">—</td><td class="num text-muted">—</td>
+          {% endif %}
           <td>
             <div class="actions">
+              {% if member.role == "sales" and member.is_active %}
+              <a class="icon-btn" href="{% url 'accounts:team_assign' member.pk %}" title="Asignar clientes" aria-label="Asignar clientes a {{ member.get_full_name }}">{% icon "users-round" %}</a>
+              {% endif %}
               <a class="icon-btn" href="{% url 'accounts:team_edit' member.pk %}" title="Editar" aria-label="Editar a {{ member.get_full_name }}">{% icon "pencil" %}</a>
               <a class="icon-btn" href="{% url 'accounts:team_reset_password' member.pk %}" title="Restablecer contraseña" aria-label="Restablecer la contraseña de {{ member.get_full_name }}">{% icon "key-round" %}</a>
               {% if member.is_active %}
-                {% if member.pk != user.pk and member.role == "admin" %}
+                {% if member.pk != user.pk %}
                 <a class="icon-btn icon-btn--danger" href="{% url 'accounts:team_deactivate' member.pk %}" title="Desactivar" aria-label="Desactivar a {{ member.get_full_name }}"
                    data-confirm data-confirm-action="{% url 'accounts:team_deactivate' member.pk %}"
                    data-confirm-title="¿Desactivar a {{ member.get_full_name }}?"
                    data-confirm-message="La cuenta no podrá iniciar sesión y sus sesiones abiertas terminarán. Podrás reactivarla más adelante."
+                   {% if member.role == "sales" and member.client_count %}data-confirm-warning="Tiene {{ member.client_count }} cliente(s) asignado(s), incluidos los cerrados. No se podrá desactivar hasta reasignarlos todos."{% endif %}
                    data-confirm-label="Desactivar">{% icon "user-x" %}</a>
                 {% endif %}
               {% else %}

@@ -20,6 +20,7 @@ urlpatterns += [
         team_views.team_reset_password,
         name="team_reset_password",
     ),
+    path("team/<int:pk>/assign/", team_views.team_assign, name="team_assign"),
     path("team/<int:pk>/activate/", team_views.team_activate, name="team_activate"),
     path("team/<int:pk>/deactivate/", team_views.team_deactivate, name="team_deactivate"),
 ]

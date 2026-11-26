@@ -1,16 +1,18 @@
 from django.contrib import messages
-from django.db.models import ProtectedError, Q
+from django.db.models import CharField, ProtectedError, Value
+from django.db.models.functions import Concat
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from apps.accounts.permissions import admin_required
+from apps.core.db import CaseFold
 from apps.core.listing import paginate, resolve_sort
 
 from .forms import CompanyForm
 from .models import Company
-from .selectors import visible_companies
+from .selectors import visible_companies, with_client_stats
 
-SORTS = {"name": "name"}
+SORTS = {"name": "name", "clients": "client_count"}
 DEFAULT_SORT = "name"
 
 
@@ -20,10 +22,13 @@ def company_list(request):
     query = request.GET.get("q", "").strip()
     sector = request.GET.get("sector", "").strip()
     if query:
-        companies = companies.filter(Q(name__icontains=query) | Q(sector__icontains=query))
+        companies = companies.annotate(
+            search_text=CaseFold(Concat("name", Value(" | "), "sector", output_field=CharField()))
+        ).filter(search_text__contains=query.lower())
     if sector:
         companies = companies.filter(sector=sector)
     sort, ordering = resolve_sort(request, SORTS, DEFAULT_SORT)
+    companies = with_client_stats(companies, request.user)
     page_obj = paginate(request, companies.order_by(*ordering))
     sectors = (
         scope.exclude(sector="").order_by("sector").values_list("sector", flat=True).distinct()
@@ -44,8 +49,26 @@ def company_list(request):
 
 
 def company_detail(request, pk):
+    from apps.clients.scopes import visible_clients
+
     company = get_object_or_404(visible_companies(request.user), pk=pk)
-    return render(request, "companies/company_detail.html", {"company": company})
+    clients = (
+        visible_clients(request.user)
+        .filter(company=company)
+        .select_related("assigned_to")
+        .order_by("first_name", "last_name", "pk")
+    )
+    stats = with_client_stats(Company.objects.filter(pk=company.pk), request.user).get()
+    return render(
+        request,
+        "companies/company_detail.html",
+        {
+            "company": company,
+            "clients": clients,
+            "client_count": stats.client_count,
+            "total_value": stats.total_value,
+        },
+    )
 
 
 @admin_required

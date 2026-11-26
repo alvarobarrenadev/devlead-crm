@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Asignar clientes{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/team.css' %}">{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'accounts:team_list' %}">Equipo comercial</a></li><li>Asignar clientes</li>{% endblock %}
+{% block page_title %}Asignar clientes a {{ member.get_full_name }}{% endblock %}
+{% block content %}
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <header class="panel__header">
+    <div class="identity__main">
+      {% include "components/avatar.html" with name=member.get_full_name size="32" %}
+      <div>
+        <h2 class="panel__title">{{ member.get_full_name }} · {{ own_clients|length }} cliente(s) en cartera</h2>
+        <p class="panel__text">Marca los clientes de otros comerciales que pasarán a {{ member.first_name }}. Ningún cliente queda sin responsable.</p>
+      </div>
+    </div>
+  </header>
+  {% if form.errors %}<div class="panel__body">{% include "components/form_errors.html" %}{% for error in form.clients.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
+  {% if form.fields.clients.queryset %}
+  <div class="table-scroll">
+    <table class="table assign-table">
+      <thead><tr><th scope="col"><span class="visually-hidden">Seleccionar</span></th><th scope="col">Cliente</th><th scope="col">Empresa</th><th scope="col">Estado</th><th scope="col">Responsable actual</th></tr></thead>
+      <tbody>
+        {% for client in form.fields.clients.queryset %}
+        <tr>
+          <td><input type="checkbox" name="clients" value="{{ client.pk }}" id="assign-{{ client.pk }}"{% if client.pk|stringformat:"s" in form.data.clients %} checked{% endif %}></td>
+          <td><label for="assign-{{ client.pk }}" class="table__primary">{{ client.full_name }}</label></td>
+          <td>{{ client.company.name|default:"—" }}</td>
+          <td>{% include "components/status_badge.html" with status=client.status label=client.get_status_display %}</td>
+          <td>{{ client.assigned_to.get_full_name }}{% if not client.assigned_to.is_active %} (inactivo){% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">{% icon "users" "empty-state__icon" %}<p class="empty-state__title">No hay clientes de otros comerciales</p></div>
+  {% endif %}
+  <footer class="panel__footer">
+    <a class="btn btn--secondary" href="{% url 'accounts:team_list' %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">Asignar seleccionados</button>
+  </footer>
+</form>
+{% endblock %}
