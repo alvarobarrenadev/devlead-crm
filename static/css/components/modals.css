@@ -42,7 +42,6 @@
 /* Server-rendered confirmation page (no-JS fallback) */
 .confirm-page {
   width: 100%;
-  max-width: 480px;
 }
 
 .confirm-page .modal__body {

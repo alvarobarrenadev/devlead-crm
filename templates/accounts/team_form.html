@@ -1,24 +1,31 @@
 {% extends "base.html" %}
 {% load static ui %}
 {% block title %}{% if member %}Editar usuario{% else %}Nuevo usuario{% endif %}{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/team.css' %}">{% endblock %}
 {% block breadcrumb %}<li><a href="{% url 'accounts:team_list' %}">Equipo comercial</a></li><li>{% if member %}Editar{% else %}Nuevo{% endif %}</li>{% endblock %}
 {% block page_title %}{% if member %}Editar a {{ member.get_full_name }}{% else %}Nuevo usuario{% endif %}{% endblock %}
 {% block content %}
-<section class="card card--roomy form-page">
-  <form method="post" class="form" novalidate>
-    {% csrf_token %}
-    {% include "components/form_errors.html" %}
-    <div class="form-section">
-      <h2 class="section-label">Datos personales</h2>
+<form method="post" class="settings" novalidate>
+  {% csrf_token %}
+  {% if form.errors %}<div class="settings__alert">{% include "components/form_errors.html" %}</div>{% endif %}
+  <section class="settings__section" aria-labelledby="member-data-title">
+    <div>
+      <h2 class="settings__title" id="member-data-title">Datos personales</h2>
+      <p class="settings__text">Nombre y email de la persona. El email debe ser único en la agencia.</p>
+    </div>
+    <div class="settings__body">
       <div class="form-grid">
         {% include "components/field.html" with field=form.first_name %}
         {% include "components/field.html" with field=form.last_name %}
         {% include "components/field.html" with field=form.email full=True %}
       </div>
     </div>
-    <div class="form-section">
-      <h2 class="section-label">Acceso</h2>
+  </section>
+  <section class="settings__section" aria-labelledby="member-access-title">
+    <div>
+      <h2 class="settings__title" id="member-access-title">Acceso</h2>
+      <p class="settings__text">{% if member %}El rol se asigna al crear la cuenta y no se puede cambiar.{% else %}Usuario de inicio de sesión, rol y contraseña inicial. Comunica la contraseña por un canal seguro.{% endif %}</p>
+    </div>
+    <div class="settings__body">
       <div class="form-grid">
         {% include "components/field.html" with field=form.username %}
         {% if form.role %}
@@ -27,7 +34,6 @@
           <div class="field">
             <span class="label" id="role-label">Rol</span>
             <div class="readonly-value" aria-labelledby="role-label">{{ member.get_role_display }}</div>
-            <div class="field-help">El rol se asigna al crear la cuenta y no se puede cambiar.</div>
           </div>
         {% endif %}
         {% if form.password1 %}
@@ -36,10 +42,10 @@
         {% endif %}
       </div>
     </div>
-    <div class="form-actions">
-      <a class="btn btn--secondary" href="{% url 'accounts:team_list' %}">Cancelar</a>
-      <button type="submit" class="btn btn--primary">{% if member %}Guardar cambios{% else %}Crear usuario{% endif %}</button>
-    </div>
-  </form>
-</section>
+  </section>
+  <div class="settings__footer">
+    <a class="btn btn--secondary" href="{% url 'accounts:team_list' %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">{% if member %}Guardar cambios{% else %}Crear usuario{% endif %}</button>
+  </div>
+</form>
 {% endblock %}

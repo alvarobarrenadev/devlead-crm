@@ -179,3 +179,77 @@
   margin: var(--spacing-1) 0 0;
   padding-left: var(--spacing-4);
 }
+
+/* Settings-style layout: each section is a row with its intro on the left and the
+   fields on the right; sections stack vertically and use the full content width. */
+.settings {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.settings__section {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  gap: var(--spacing-6) var(--spacing-8);
+  padding: var(--spacing-6);
+}
+
+.settings__alert {
+  padding: var(--spacing-5) var(--spacing-6) 0;
+}
+
+.settings__section + .settings__section {
+  border-top: 1px solid var(--color-divider);
+}
+
+.settings__title {
+  font-size: var(--text-section);
+  font-weight: 700;
+}
+
+.settings__text {
+  margin-top: var(--spacing-1);
+  font-size: var(--text-table);
+  color: var(--color-muted);
+}
+
+.settings__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3-5);
+  min-width: 0;
+}
+
+.settings__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-2-5);
+}
+
+.settings__footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-2-5);
+  padding: var(--spacing-4) var(--spacing-6);
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface-alt);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.settings__section--danger .settings__title {
+  color: var(--color-danger-strong);
+}
+
+@media (max-width: 900px) {
+  .settings__section {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
+    padding: var(--spacing-5);
+  }
+  .settings__footer {
+    padding: var(--spacing-4) var(--spacing-5);
+  }
+}
