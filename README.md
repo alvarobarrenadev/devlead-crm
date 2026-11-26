@@ -128,7 +128,7 @@ La interfaz de DevLead CRM está inspirada en productos SaaS modernos como Attio
 
 El sistema de diseño cuenta con una identidad visual propia, componentes reutilizables, variables CSS nativas, una paleta cromática consistente e interfaces adaptadas a diferentes tamaños de pantalla.
 
-El prototipo visual original se encuentra en el directorio `design/`.
+El sistema de diseño está documentado en `docs/design-system.md`.
 
 ## Metodología de desarrollo
 
@@ -150,7 +150,6 @@ El proyecto dispone de documentación funcional y técnica organizada en los sig
 |---|---|
 | `docs/` | Arquitectura, producto, modelos de datos, reglas de negocio, seguridad y sistema de diseño |
 | `specs/` | Especificaciones funcionales, planes técnicos y tareas de implementación |
-| `design/` | Referencia visual del producto |
 
 ## Estado del proyecto
 

@@ -1,6 +1,6 @@
 # Contrato de interfaz y navegación
 
-Referencia visual: `../design/` (HTML originales). Enlaces y rutas propuestas en inglés, etiquetas españolas. Las reglas y permisos mandan sobre el prototipo. Todas las páginas de datos: estados vacío, sin resultados, error de validación, mensaje de éxito, confirmación destructiva, accesibilidad y responsive de design-system.md. GET solo lectura; formularios POST con CSRF y redirect seguro. Conservar filtros en paginación/ordenación; limpiar página al cambiar filtro.
+Referencia visual: [design-system.md](design-system.md) y la interfaz implementada (el prototipo HTML original se retiró del repositorio tras la implementación). Enlaces y rutas propuestas en inglés, etiquetas españolas. Las reglas y permisos mandan sobre el prototipo. Todas las páginas de datos: estados vacío, sin resultados, error de validación, mensaje de éxito, confirmación destructiva, accesibilidad y responsive de design-system.md. GET solo lectura; formularios POST con CSRF y redirect seguro. Conservar filtros en paginación/ordenación; limpiar página al cambiar filtro.
 
 | Pantalla / ruta propuesta | Datos y acciones | Estados / permisos |
 |---|---|---|

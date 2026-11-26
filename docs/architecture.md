@@ -22,7 +22,7 @@ static/css/
   pages/ (login.css, dashboard.css, clients.css, companies.css, followups.css, analytics.css, etc. según necesidad)
 static/js/ static/vendor/ static/fonts/ static/images/
 tests/e2e/
-design/ docs/ specs/
+docs/ specs/
 manage.py requirements.txt requirements-dev.txt pyproject.toml
 .env.example .gitignore
 ```
