@@ -40,15 +40,15 @@ Estado inicial: criterios previstos, ninguna prueba ejecutada. Cada fila enlaza 
 | CLI-12 | [T-005-03](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-03](../specs/006-interactions/tasks.md) | Cliente nuevo muestra Sin contactar. | Pendiente |
 | CLI-13 | [T-005-04](../specs/005-clients/tasks.md) | Búsqueda parcial y nombre completo coinciden solo dentro de scope; combinaciones se intersectan. | Pendiente |
 | CLI-14 | [T-005-04](../specs/005-clients/tasks.md) | 9 registros muestran 8+1; filtros persisten y orden estable; query inválida usa default seguro. | Pendiente |
-| COM-01 | [T-004-01](../specs/004-companies/tasks.md), [T-004-02](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Comercial 403 en acciones de gestión. | Pendiente |
-| COM-02 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Empresa vacía válida y visible a admin. | Pendiente |
-| COM-03 | [T-004-01](../specs/004-companies/tasks.md) | Cambiar asociación no cambia otros clientes. | Pendiente |
-| COM-04 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | No campo owner en modelo/formulario/listado. | Pendiente |
+| COM-01 | [T-004-01](../specs/004-companies/tasks.md), [T-004-02](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Comercial 403 en acciones de gestión. | Hecho — `test_com_01_*`, `CompanyCrudTests` |
+| COM-02 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Empresa vacía válida y visible a admin. | Hecho — `test_com_02_*` |
+| COM-03 | [T-004-01](../specs/004-companies/tasks.md) | Cambiar asociación no cambia otros clientes. | Parcial — modelo Company sin relación múltiple; FK única de Client en 005 |
+| COM-04 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | No campo owner en modelo/formulario/listado. | Hecho — `test_com_04_*` |
 | COM-05 | [T-005-05](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Empresa ajena da 404; selector mínimo de CLI-02 es excepción explícita. | Pendiente |
 | COM-06 | [T-005-05](../specs/005-clients/tasks.md) | A ve su contacto, no contacto ni actividad de B. | Pendiente |
-| COM-07 | [T-004-02](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | PROTECT y error amable; eliminar después de desvincular permitido. | Pendiente |
+| COM-07 | [T-004-02](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | PROTECT y error amable; eliminar después de desvincular permitido. | Parcial — borrado POST y mensaje PROTECT preparados; PROTECT real en 005 |
 | COM-08 | [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Empresa compartida: total de A excluye valor de B. | Pendiente |
-| COM-09 | [T-004-03](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Orden y recuentos respetan scope, filtros y desempate PK. | Pendiente |
+| COM-09 | [T-004-03](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Orden y recuentos respetan scope, filtros y desempate PK. | Parcial — búsqueda/sector/orden nombre/8 por página (`CompanyListingTests`); orden por clientes en 005 |
 | INT-01 | [T-006-01](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | POST con cliente ajeno o inexistente no crea registro. | Pendiente |
 | INT-02 | [T-006-01](../specs/006-interactions/tasks.md) | Manipular autor/cliente no altera relaciones. | Pendiente |
 | INT-03 | [T-006-01](../specs/006-interactions/tasks.md) | Whitespace y tipo inválido rechazados. | Pendiente |
