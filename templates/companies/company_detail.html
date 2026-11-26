@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}{{ company.name }}{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/companies.css' %}">{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'companies:list' %}">Empresas</a></li><li>Ficha</li>{% endblock %}
+{% block page_title %}{{ company.name }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <section class="card card--roomy detail-header">
+    <div class="detail-header__identity">
+      {% include "components/avatar.html" with name=company.name size="52" %}
+      <div>
+        <h2 class="detail-header__name">{{ company.name }}</h2>
+        <p class="text-muted">{{ company.sector|default:"Sin sector" }}</p>
+      </div>
+    </div>
+    {% if user.is_admin %}
+    <div class="detail-header__actions">
+      <a class="btn btn--secondary" href="{% url 'companies:edit' company.pk %}">{% icon "pencil" %}Editar</a>
+      <a class="btn btn--danger-outline" href="{% url 'companies:delete' company.pk %}"
+         data-confirm data-confirm-title="¿Eliminar {{ company.name }}?"
+         data-confirm-message="La empresa se eliminará definitivamente. Solo es posible si no tiene clientes asociados."
+         data-confirm-label="Eliminar">{% icon "trash-2" %}Eliminar</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card card--roomy" aria-labelledby="company-info-title">
+    <h2 class="section-label" id="company-info-title">Información</h2>
+    <dl class="info-grid">
+      <div><dt>Sitio web</dt><dd>{% if company.website %}<a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">{{ company.website }}</a>{% else %}—{% endif %}</dd></div>
+      <div><dt>Email corporativo</dt><dd>{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% else %}—{% endif %}</dd></div>
+      <div><dt>Teléfono</dt><dd>{{ company.phone|default:"—" }}</dd></div>
+      <div><dt>Dirección</dt><dd>{{ company.address|default:"—" }}</dd></div>
+      <div class="info-grid__full"><dt>Descripción</dt><dd>{{ company.description|default:"Sin descripción."|linebreaksbr }}</dd></div>
+    </dl>
+  </section>
+</div>
+{% endblock %}

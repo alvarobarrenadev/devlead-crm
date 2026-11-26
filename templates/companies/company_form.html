@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% if company %}Editar empresa{% else %}Nueva empresa{% endif %}{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'companies:list' %}">Empresas</a></li><li>{% if company %}Editar{% else %}Nueva{% endif %}</li>{% endblock %}
+{% block page_title %}{% if company %}Editar {{ company.name }}{% else %}Nueva empresa{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="settings" novalidate>
+  {% csrf_token %}
+  {% if form.errors %}<div class="settings__alert">{% include "components/form_errors.html" %}</div>{% endif %}
+  <section class="settings__section" aria-labelledby="company-data-title">
+    <div>
+      <h2 class="settings__title" id="company-data-title">Datos de la empresa</h2>
+      <p class="settings__text">Nombre, sector y una breve descripción de la actividad. La empresa no tiene un comercial responsable propio.</p>
+    </div>
+    <div class="settings__body">
+      <div class="form-grid">
+        {% include "components/field.html" with field=form.name %}
+        {% include "components/field.html" with field=form.sector %}
+        {% include "components/field.html" with field=form.description full=True %}
+      </div>
+    </div>
+  </section>
+  <section class="settings__section" aria-labelledby="company-contact-title">
+    <div>
+      <h2 class="settings__title" id="company-contact-title">Contacto</h2>
+      <p class="settings__text">Datos generales de contacto de la empresa. Todos son opcionales.</p>
+    </div>
+    <div class="settings__body">
+      <div class="form-grid">
+        {% include "components/field.html" with field=form.website %}
+        {% include "components/field.html" with field=form.email %}
+        {% include "components/field.html" with field=form.phone %}
+        {% include "components/field.html" with field=form.address %}
+      </div>
+    </div>
+  </section>
+  <div class="settings__footer">
+    <a class="btn btn--secondary" href="{% if company %}{% url 'companies:detail' company.pk %}{% else %}{% url 'companies:list' %}{% endif %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">{% if company %}Guardar cambios{% else %}Crear empresa{% endif %}</button>
+  </div>
+</form>
+{% endblock %}

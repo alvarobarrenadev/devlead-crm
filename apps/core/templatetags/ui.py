@@ -70,3 +70,24 @@ def widget(bound_field, extra_class=""):
     if described_by:
         attrs["aria-describedby"] = " ".join(described_by)
     return bound_field.as_widget(attrs=attrs)
+
+
+@register.inclusion_tag("components/sort_header.html", takes_context=True)
+def sort_header(context, field, label, current, css_class=""):
+    """Sortable column header with aria-sort; toggles asc/desc and resets the page."""
+    if current == field:
+        state, next_sort, icon_name = "ascending", f"-{field}", "arrow-up"
+    elif current == f"-{field}":
+        state, next_sort, icon_name = "descending", field, "arrow-down"
+    else:
+        state, next_sort, icon_name = "none", field, "arrow-up-down"
+    params = context["request"].GET.copy()
+    params["sort"] = next_sort
+    params.pop("page", None)
+    return {
+        "label": label,
+        "state": state,
+        "href": f"?{params.urlencode()}",
+        "icon_name": icon_name,
+        "css_class": css_class,
+    }

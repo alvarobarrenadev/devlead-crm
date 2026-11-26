@@ -5,6 +5,7 @@ from django.urls import include, path
 urlpatterns = [
     path("", include("apps.accounts.urls")),
     path("", include("apps.core.urls")),
+    path("companies/", include("apps.companies.urls")),
 ]
 
 handler403 = "apps.core.views.permission_denied"

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Empresas{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/companies.css' %}">{% endblock %}
+{% block breadcrumb %}<li>Empresas</li>{% endblock %}
+{% block page_title %}Empresas{% endblock %}
+{% block header_actions %}{% if user.is_admin %}<a class="btn btn--primary btn--header" href="{% url 'companies:create' %}">{% icon "plus" %}<span class="btn__label">Nueva empresa</span></a>{% endif %}{% endblock %}
+{% block content %}
+<div class="stack">
+  {% if has_any %}
+  <form method="get" class="toolbar" role="search" aria-label="Filtrar empresas">
+    <div class="input-group">
+      {% icon "search" "input-group__icon" %}
+      <label class="visually-hidden" for="company-search">Buscar empresas</label>
+      <input class="input input--with-icon" type="search" id="company-search" name="q" value="{{ query }}" placeholder="Buscar por nombre o sector">
+    </div>
+    <label class="visually-hidden" for="company-sector">Sector</label>
+    <select class="select" id="company-sector" name="sector" data-autosubmit>
+      <option value="">Todos los sectores</option>
+      {% for value in sectors %}<option value="{{ value }}"{% if value == sector %} selected{% endif %}>{{ value }}</option>{% endfor %}
+    </select>
+    {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+    <button type="submit" class="btn btn--secondary">Filtrar</button>
+    {% if is_filtered %}<a class="btn btn--sm" href="{% url 'companies:list' %}">Limpiar filtros</a>{% endif %}
+  </form>
+  {% endif %}
+
+  <div class="table-wrap">
+    {% if page_obj.object_list %}
+    <table class="table companies-table">
+      <thead>
+        <tr>
+          {% sort_header "name" "Empresa" sort %}
+          <th scope="col">Sector</th>
+          <th scope="col">Sitio web</th>
+          <th scope="col"><span class="visually-hidden">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for company in page_obj %}
+        <tr>
+          <td>
+            <div class="table__person">
+              {% include "components/avatar.html" with name=company.name size="30" %}
+              <a class="table__primary" href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
+            </div>
+          </td>
+          <td>{{ company.sector|default:"—" }}</td>
+          <td>{% if company.website %}<a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">{{ company.website|cut:"https://"|cut:"http://" }}</a>{% else %}—{% endif %}</td>
+          <td>
+            <div class="actions">
+              <a class="icon-btn" href="{% url 'companies:detail' company.pk %}" aria-label="Ver {{ company.name }}" title="Ver">{% icon "eye" %}</a>
+              {% if user.is_admin %}
+              <a class="icon-btn" href="{% url 'companies:edit' company.pk %}" aria-label="Editar {{ company.name }}" title="Editar">{% icon "pencil" %}</a>
+              <a class="icon-btn icon-btn--danger" href="{% url 'companies:delete' company.pk %}" aria-label="Eliminar {{ company.name }}" title="Eliminar"
+                 data-confirm data-confirm-title="¿Eliminar {{ company.name }}?"
+                 data-confirm-message="La empresa se eliminará definitivamente. Solo es posible si no tiene clientes asociados."
+                 data-confirm-label="Eliminar">{% icon "trash-2" %}</a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% include "components/pagination.html" %}
+    {% elif is_filtered %}
+    <div class="empty-state">
+      {% icon "search-x" "empty-state__icon" %}
+      <p class="empty-state__title">No hay resultados</p>
+      <p class="empty-state__text">Ninguna empresa coincide con la búsqueda o los filtros aplicados.</p>
+      <a class="btn btn--secondary" href="{% url 'companies:list' %}">Limpiar filtros</a>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      {% icon "building-2" "empty-state__icon" %}
+      {% if user.is_admin %}
+      <p class="empty-state__title">Todavía no hay empresas</p>
+      <p class="empty-state__text">Registra la primera empresa para agrupar a sus contactos.</p>
+      <a class="btn btn--primary" href="{% url 'companies:create' %}">{% icon "plus" %}Nueva empresa</a>
+      {% else %}
+      <p class="empty-state__title">Todavía no hay empresas vinculadas</p>
+      <p class="empty-state__text">Aquí aparecerán las empresas de los clientes que tengas asignados.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'js/filters.js' %}" defer></script>{% endblock %}

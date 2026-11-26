@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Eliminar empresa{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'companies:list' %}">Empresas</a></li><li>Eliminar</li>{% endblock %}
+{% block page_title %}Eliminar empresa{% endblock %}
+{% block content %}
+<section class="card confirm-page">
+  <form method="post" class="modal__body">
+    {% csrf_token %}
+    <h2 class="modal__title">¿Eliminar {{ company.name }}?</h2>
+    <p class="modal__text">La empresa se eliminará definitivamente. Solo es posible si no tiene clientes asociados.</p>
+    <div class="modal__actions">
+      <a class="btn btn--secondary" href="{% url 'companies:detail' company.pk %}">Cancelar</a>
+      <button type="submit" class="btn btn--danger">Eliminar</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -131,3 +131,7 @@
   opacity: 0.45;
   pointer-events: none;
 }
+
+.pagination__current {
+  padding: 0 var(--spacing-1);
+}

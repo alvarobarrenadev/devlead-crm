@@ -20,3 +20,9 @@ def make_admin(username="admin", **extra):
 
 def make_sales(username="ana", **extra):
     return make_user(username, role="sales", **extra)
+
+
+def make_company(name="Vortex Labs", **extra):
+    from apps.companies.models import Company
+
+    return Company.objects.create(name=name, **extra)
