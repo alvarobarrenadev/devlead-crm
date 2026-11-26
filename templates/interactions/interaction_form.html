@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% if interaction %}Editar interacción{% else %}Registrar interacción{% endif %}{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:list' %}">Clientes</a></li>{% if interaction %}<li><a href="{% url 'clients:detail' interaction.client_id %}">{{ interaction.client.full_name }}</a></li>{% endif %}<li>{% if interaction %}Editar interacción{% else %}Registrar interacción{% endif %}</li>{% endblock %}
+{% block page_title %}{% if interaction %}Editar interacción{% else %}Registrar interacción{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <header class="panel__header">
+    <div>
+      <h2 class="panel__title">{% if interaction %}{{ interaction.client.full_name }}{% else %}Nueva interacción{% endif %}</h2>
+      <p class="panel__text">{% if interaction %}Registrada por {{ interaction.created_by.get_full_name }}. El cliente y el autor no se pueden cambiar.{% else %}Llamadas, correos, reuniones y videollamadas cuentan como contacto; las notas internas no.{% endif %}</p>
+    </div>
+  </header>
+  <div class="panel__body">
+    {% include "components/form_errors.html" %}
+    <div class="form-grid form-grid--3">
+      {% if form.client %}{% include "components/field.html" with field=form.client %}{% endif %}
+      {% include "components/field.html" with field=form.type %}
+      {% include "components/field.html" with field=form.occurred_at %}
+      {% include "components/field.html" with field=form.description full=True %}
+    </div>
+  </div>
+  <footer class="panel__footer">
+    <a class="btn btn--secondary" href="{% if interaction %}{% url 'clients:detail' interaction.client_id %}{% elif form.initial.client %}{% url 'clients:detail' form.initial.client %}{% else %}{% url 'clients:list' %}{% endif %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">{% if interaction %}Guardar cambios{% else %}Registrar interacción{% endif %}</button>
+  </footer>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Eliminar interacción{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:detail' interaction.client_id %}">{{ interaction.client.full_name }}</a></li><li>Eliminar interacción</li>{% endblock %}
+{% block page_title %}Eliminar interacción{% endblock %}
+{% block content %}
+<section class="card confirm-page">
+  <form method="post" class="modal__body">
+    {% csrf_token %}
+    <h2 class="modal__title">¿Eliminar esta interacción?</h2>
+    <p class="modal__text">{{ interaction.get_type_display }} del {{ interaction.occurred_at|date:"d/m/Y H:i" }}. El último contacto del cliente se recalculará. Esta acción no se puede deshacer.</p>
+    <div class="modal__actions">
+      <a class="btn btn--secondary" href="{% url 'clients:detail' interaction.client_id %}">Cancelar</a>
+      <button type="submit" class="btn btn--danger">Eliminar</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -42,3 +42,18 @@ def make_client(owner, first_name="Elena", last_name="Ruiz", **extra):
     return Client.objects.create(
         first_name=first_name, last_name=last_name, assigned_to=owner, **extra
     )
+
+
+def make_interaction(client, author, type="call", occurred_at=None, **extra):
+    from django.utils import timezone
+
+    from apps.interactions.models import Interaction
+
+    extra.setdefault("description", "Conversación de seguimiento.")
+    return Interaction.objects.create(
+        client=client,
+        created_by=author,
+        type=type,
+        occurred_at=occurred_at or timezone.now(),
+        **extra,
+    )
