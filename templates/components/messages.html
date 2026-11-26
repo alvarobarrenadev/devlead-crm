@@ -1,0 +1,13 @@
+{% load ui %}{% if messages %}
+<ul class="toasts" data-toasts>
+  {% for message in messages %}
+  <li class="toast{% if message.level_tag and message.level_tag != 'success' %} toast--{{ message.level_tag }}{% endif %}"
+      role="{% if message.level_tag == 'error' or message.level_tag == 'warning' %}alert{% else %}status{% endif %}"
+      {% if message.level_tag == 'success' %}data-autohide{% endif %}>
+    {% if message.level_tag == 'success' %}{% icon "circle-check" %}{% elif message.level_tag == 'error' %}{% icon "circle-alert" %}{% else %}{% icon "info" %}{% endif %}
+    <span>{{ message }}</span>
+    <button type="button" class="toast__close" data-toast-close aria-label="Cerrar aviso">{% icon "x" %}</button>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

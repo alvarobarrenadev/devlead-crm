@@ -1,0 +1,20 @@
+{% extends "base_document.html" %}
+{% load static %}
+{% block document %}
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<div class="app" data-app>
+  <div class="app__backdrop" data-nav-close hidden></div>
+  {% include "components/sidebar.html" %}
+  <div class="app__main">
+    {% include "components/header.html" %}
+    <main class="app__content" id="main-content" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% include "components/messages.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block page_scripts %}{% endblock %}
+{% endblock %}

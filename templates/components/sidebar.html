@@ -1,0 +1,27 @@
+{% load ui %}
+{% with ns=request.resolver_match.namespace %}
+<aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <div class="sidebar__top">
+    <span class="brand">
+      {% include "components/logo.html" %}
+      <span class="brand__name">DevLead</span>
+    </span>
+    <button type="button" class="sidebar__toggle" data-sidebar-toggle aria-expanded="true" aria-label="Contraer menú lateral">{% icon "chevron-left" %}</button>
+    <button type="button" class="sidebar__close" data-nav-close aria-label="Cerrar menú">{% icon "x" %}</button>
+  </div>
+  <nav class="sidebar__nav">
+    {# Navigation entries are added by each phase only once their view really exists. #}
+  </nav>
+  {% if user.is_authenticated %}
+  <div class="sidebar__footer">
+    <div class="user-card">
+      {% include "components/avatar.html" with name=user.get_full_name size="32" %}
+      <div class="user-card__meta">
+        <div class="user-card__name">{{ user.get_full_name }}</div>
+        <div class="user-card__role">{{ user.get_role_display }}</div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</aside>
+{% endwith %}

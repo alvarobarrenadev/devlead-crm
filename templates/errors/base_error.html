@@ -1,0 +1,12 @@
+{% extends "base_document.html" %}
+{% block body_class %}error-body{% endblock %}
+{% block document %}
+<main class="error-page">
+  <div class="error-page__inner">
+    <p class="error-page__code" aria-hidden="true">{% block code %}{% endblock %}</p>
+    <h1 class="error-page__title">{% block heading %}{% endblock %}</h1>
+    <p class="error-page__text">{% block message %}{% endblock %}</p>
+    <a class="btn btn--primary" href="/">Volver al inicio</a>
+  </div>
+</main>
+{% endblock %}

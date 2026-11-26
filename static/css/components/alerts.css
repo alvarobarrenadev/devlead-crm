@@ -1,0 +1,104 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2-5) var(--spacing-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-table);
+}
+
+.alert .icon {
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.alert--error {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-strong);
+}
+
+.alert--warning {
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning-strong);
+}
+
+.alert--success {
+  background: var(--color-success-soft);
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}
+
+.alert--info {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-deep);
+}
+
+/* Flash messages rendered as toasts */
+.toasts {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) 18px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-control);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-success);
+  animation: dl-toast 0.2s ease;
+}
+
+.toast .icon {
+  font-size: 16px;
+}
+
+.toast--error {
+  background: var(--color-danger-strong);
+}
+
+.toast--warning {
+  background: var(--color-warning-strong);
+}
+
+.toast--info {
+  background: var(--color-primary-deep);
+}
+
+.toast__close {
+  margin-left: var(--spacing-2);
+  padding: 2px;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+.toast__close:hover {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .toasts {
+    left: var(--spacing-4);
+    right: var(--spacing-4);
+    bottom: var(--spacing-4);
+  }
+}

@@ -1,0 +1,101 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  padding: 3px var(--spacing-2-5);
+  border-radius: var(--radius-badge);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--badge-color, var(--status-new));
+  background: var(--badge-bg, var(--status-new-bg));
+}
+
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--new {
+  --badge-color: var(--status-new);
+  --badge-bg: var(--status-new-bg);
+}
+
+.badge--contacted {
+  --badge-color: var(--status-contacted);
+  --badge-bg: var(--status-contacted-bg);
+}
+
+.badge--negotiation {
+  --badge-color: var(--status-negotiation);
+  --badge-bg: var(--status-negotiation-bg);
+}
+
+.badge--proposal_sent {
+  --badge-color: var(--status-proposal);
+  --badge-bg: var(--status-proposal-bg);
+}
+
+.badge--won {
+  --badge-color: var(--status-won);
+  --badge-bg: var(--status-won-bg);
+}
+
+.badge--lost {
+  --badge-color: var(--status-lost);
+  --badge-bg: var(--status-lost-bg);
+}
+
+/* Account state pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill--active {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.pill--inactive {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.pill--neutral {
+  background: var(--color-divider);
+  color: var(--color-text);
+}
+
+/* Follow-up due date labels */
+.due {
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.due--overdue {
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.due--today {
+  font-weight: 700;
+  color: var(--color-warning-strong);
+}
+
+.due--upcoming {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.due--completed {
+  font-weight: 600;
+  color: var(--color-success);
+}

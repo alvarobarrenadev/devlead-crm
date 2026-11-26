@@ -1,0 +1,133 @@
+.table-wrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.table {
+  width: 100%;
+  font-size: var(--text-table);
+}
+
+.table th {
+  padding: 10px 14px;
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--color-surface-alt);
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table .center {
+  text-align: center;
+}
+
+.table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: inherit;
+}
+
+.table__sort:hover {
+  color: var(--color-heading);
+}
+
+.table__sort .icon {
+  font-size: 12px;
+}
+
+.table__person {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2-5);
+  min-width: 0;
+}
+
+.table__primary {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.table__secondary {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.table--plain th {
+  padding: var(--spacing-2);
+  background: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.table--plain td {
+  padding: var(--spacing-2);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-2-5);
+  padding: var(--spacing-3) 14px;
+  border-top: 1px solid var(--color-divider);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.pagination__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+}
+
+.pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 var(--spacing-2);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-badge);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.pagination__link:hover {
+  background: var(--color-divider);
+  color: var(--color-heading);
+}
+
+.pagination__link[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}

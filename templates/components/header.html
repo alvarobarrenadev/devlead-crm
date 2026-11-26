@@ -1,0 +1,13 @@
+{% load ui %}
+<header class="header">
+  <div class="header__start">
+    <button type="button" class="header__menu" data-nav-open aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">{% icon "menu" %}</button>
+    <div class="header__titles">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <ol>{% block breadcrumb %}<li>Inicio</li>{% endblock %}</ol>
+      </nav>
+      <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
+    </div>
+  </div>
+  <div class="header__actions">{% block header_actions %}{% endblock %}</div>
+</header>

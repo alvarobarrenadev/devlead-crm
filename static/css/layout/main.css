@@ -1,0 +1,151 @@
+/* Application shell */
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-7) var(--spacing-8);
+}
+
+.app__backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgb(15 16 20 / 0.4);
+  z-index: 55;
+}
+
+/* Page structure helpers */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.grid-kpi5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-3-5);
+}
+
+.grid-kpi4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-3-5);
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--spacing-4);
+}
+
+.grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-4);
+}
+
+.grid-detail {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--spacing-4);
+  align-items: start;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2-5);
+}
+
+.toolbar__spacer {
+  flex: 1;
+}
+
+@media (max-width: 1280px) {
+  .grid-kpi5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-kpi4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .app__content {
+    padding: 18px;
+  }
+  .app.is-nav-open .app__backdrop {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid-two,
+  .grid-three,
+  .grid-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-kpi5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-kpi5,
+  .grid-kpi4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2-5);
+  }
+}
+
+/* Standalone error pages (403/404/500) */
+.error-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing-6);
+}
+
+.error-page__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+  text-align: center;
+}
+
+.error-page__code {
+  font-size: 3.25rem; /* 52 */
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-primary-light);
+}
+
+.error-page__title {
+  font-size: 1.125rem; /* 18 */
+  font-weight: 700;
+}
+
+.error-page__text {
+  width: 100%;
+  margin-bottom: var(--spacing-2);
+  color: var(--color-muted);
+}

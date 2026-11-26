@@ -1,0 +1,33 @@
+.avatar {
+  --avatar-size: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  border: 1px solid var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+  font-size: calc(var(--avatar-size) * 0.38);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.avatar--28 {
+  --avatar-size: 28px;
+}
+
+.avatar--30 {
+  --avatar-size: 30px;
+}
+
+.avatar--32 {
+  --avatar-size: 32px;
+}
+
+.avatar--52 {
+  --avatar-size: 52px;
+}
