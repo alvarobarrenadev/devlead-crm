@@ -10,7 +10,7 @@ from apps.core.listing import paginate
 from .filters import filter_clients
 from .forms import ClientForm, ReassignForm
 from .models import Client
-from .scopes import visible_clients
+from .scopes import visible_clients, with_last_contact
 from .services import ClientRuleError, reassign_clients, save_client
 
 
@@ -30,9 +30,21 @@ def client_list(request):
 
 def client_detail(request, pk):
     client = get_object_or_404(
-        visible_clients(request.user).select_related("company", "assigned_to"), pk=pk
+        with_last_contact(visible_clients(request.user)).select_related("company", "assigned_to"),
+        pk=pk,
     )
-    return render(request, "clients/client_detail.html", {"client": client})
+    # The current owner (and admins) read the full history, whoever wrote it (CLI-09).
+    interactions = list(
+        client.interactions.select_related("created_by").order_by("-occurred_at", "-pk")
+    )
+    for interaction in interactions:
+        interaction.client = client
+        interaction.editable = interaction.can_be_modified_by(request.user)
+    return render(
+        request,
+        "clients/client_detail.html",
+        {"client": client, "interactions": interactions},
+    )
 
 
 def _save(request, form, client):

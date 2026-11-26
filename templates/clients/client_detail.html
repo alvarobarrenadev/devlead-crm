@@ -18,6 +18,7 @@
       </div>
     </div>
     <div class="detail-header__actions">
+      <a class="btn btn--primary" href="{% url 'interactions:create' %}?client={{ client.pk }}">{% icon "message-square-plus" %}Registrar interacción</a>
       <a class="btn btn--secondary" href="{% url 'clients:edit' client.pk %}">{% icon "pencil" %}Editar</a>
       {% if user.is_admin %}<a class="btn btn--secondary" href="{% url 'clients:assign' client.pk %}">{% icon "users-round" %}Reasignar</a>{% endif %}
       <a class="btn btn--danger-outline" href="{% url 'clients:delete' client.pk %}"
@@ -36,7 +37,7 @@
         <div><dt>Valor estimado</dt><dd class="fw-600">{{ client.estimated_value|money }}</dd></div>
         <div><dt>Estado comercial</dt><dd>{{ client.get_status_display }}{% if client.closed_at %} · cerrado el {{ client.closed_at|date:"d/m/Y" }}{% endif %}</dd></div>
         <div><dt>Fecha de creación</dt><dd>{{ client.created_at|date:"d/m/Y" }}</dd></div>
-        <div><dt>Último contacto</dt><dd class="text-muted">Sin contactar</dd></div>
+        <div><dt>Último contacto</dt><dd>{% if client.last_contact %}{{ client.last_contact|date:"d/m/Y H:i" }}{% else %}<span class="text-muted">Sin contactar</span>{% endif %}</dd></div>
       </dl>
     </div>
     <div class="panel__body">
@@ -51,6 +52,23 @@
     <div class="panel__body">
       <h2 class="panel__subtitle">Observaciones</h2>
       {% if client.notes %}<p class="client-notes">{{ client.notes|linebreaksbr }}</p>{% else %}<p class="text-muted text-sm">Sin observaciones.</p>{% endif %}
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="history-title">
+    <header class="panel__header">
+      <div>
+        <h2 class="panel__title" id="history-title">Historial de interacciones</h2>
+        <p class="panel__text">{{ interactions|length }} registro(s), del más reciente al más antiguo.</p>
+      </div>
+      <a class="btn btn--sm" href="{% url 'interactions:create' %}?client={{ client.pk }}">{% icon "plus" %}Añadir</a>
+    </header>
+    <div class="panel__body">
+      {% if interactions %}
+        {% include "components/timeline.html" with interactions=interactions %}
+      {% else %}
+        <p class="text-muted text-sm">Todavía no hay interacciones registradas con este cliente.</p>
+      {% endif %}
     </div>
   </section>
 </div>

@@ -14,7 +14,7 @@ from apps.core.db import CaseFold
 from apps.core.listing import resolve_sort
 
 from .models import Client
-from .scopes import visible_clients
+from .scopes import visible_clients, with_last_contact
 
 User = get_user_model()
 
@@ -22,6 +22,7 @@ SORTS = {
     "name": ("first_name", "last_name"),
     "value": "estimated_value",
     "created": "created_at",
+    "last_contact": "last_contact",
 }
 DEFAULT_SORT = "-created"
 
@@ -48,7 +49,7 @@ def owner_options(user):
 
 def filter_clients(request, *, allow_status=True, sorts=None, default_sort=DEFAULT_SORT):
     user = request.user
-    clients = visible_clients(user).select_related("company", "assigned_to")
+    clients = with_last_contact(visible_clients(user)).select_related("company", "assigned_to")
     filters = ClientFilters(owners=list(owner_options(user)))
 
     filters.query = request.GET.get("q", "").strip()

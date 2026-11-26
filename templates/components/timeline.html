@@ -1,0 +1,27 @@
+{% load ui %}{# Expects: interactions (each with .editable), show_client (bool) #}
+<ol class="timeline" role="list">
+  {% for interaction in interactions %}
+  <li class="timeline__item">
+    <span class="timeline__icon" aria-hidden="true">{% icon interaction.icon %}</span>
+    <div class="timeline__content">
+      <div class="timeline__head">
+        <div>
+          <span class="timeline__type">{{ interaction.get_type_display }}</span>
+          {% if show_client %}<span class="timeline__meta"> · <a href="{% url 'clients:detail' interaction.client_id %}">{{ interaction.client.full_name }}</a></span>{% endif %}
+          <div class="timeline__meta"><time datetime="{{ interaction.occurred_at|date:'c' }}">{{ interaction.occurred_at|date:"d/m/Y H:i" }}</time> · {{ interaction.created_by.get_full_name }}</div>
+        </div>
+        {% if interaction.editable %}
+        <div class="actions">
+          <a class="icon-btn" href="{% url 'interactions:edit' interaction.pk %}" aria-label="Editar interacción del {{ interaction.occurred_at|date:'d/m/Y H:i' }}" title="Editar">{% icon "pencil" %}</a>
+          <a class="icon-btn icon-btn--danger" href="{% url 'interactions:delete' interaction.pk %}" aria-label="Eliminar interacción del {{ interaction.occurred_at|date:'d/m/Y H:i' }}" title="Eliminar"
+             data-confirm data-confirm-title="¿Eliminar esta interacción?"
+             data-confirm-message="El último contacto del cliente se recalculará. Esta acción no se puede deshacer."
+             data-confirm-label="Eliminar">{% icon "trash-2" %}</a>
+        </div>
+        {% endif %}
+      </div>
+      <p class="timeline__text">{{ interaction.description|linebreaksbr }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>

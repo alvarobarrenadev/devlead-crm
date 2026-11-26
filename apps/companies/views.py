@@ -49,7 +49,7 @@ def company_list(request):
 
 
 def company_detail(request, pk):
-    from apps.clients.scopes import visible_clients
+    from apps.clients.scopes import visible_clients, visible_interactions
 
     company = get_object_or_404(visible_companies(request.user), pk=pk)
     clients = (
@@ -59,6 +59,12 @@ def company_detail(request, pk):
         .order_by("first_name", "last_name", "pk")
     )
     stats = with_client_stats(Company.objects.filter(pk=company.pk), request.user).get()
+    activity = list(
+        visible_interactions(request.user)
+        .filter(client__company=company)
+        .select_related("client", "created_by")
+        .order_by("-occurred_at", "-pk")[:10]
+    )
     return render(
         request,
         "companies/company_detail.html",
@@ -67,6 +73,7 @@ def company_detail(request, pk):
             "clients": clients,
             "client_count": stats.client_count,
             "total_value": stats.total_value,
+            "activity": activity,
         },
     )
 

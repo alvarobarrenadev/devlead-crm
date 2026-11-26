@@ -68,5 +68,21 @@
     <div class="panel__body"><p class="text-muted text-sm">No hay clientes asociados a esta empresa.</p></div>
     {% endif %}
   </section>
+
+  <section class="panel" aria-labelledby="company-activity-title">
+    <header class="panel__header">
+      <div>
+        <h2 class="panel__title" id="company-activity-title">Actividad reciente</h2>
+        <p class="panel__text">Últimas interacciones con {% if user.is_admin %}los contactos{% else %}tus contactos{% endif %} de la empresa.</p>
+      </div>
+    </header>
+    <div class="panel__body">
+      {% if activity %}
+        {% include "components/timeline.html" with interactions=activity show_client=True %}
+      {% else %}
+        <p class="text-muted text-sm">Sin actividad registrada.</p>
+      {% endif %}
+    </div>
+  </section>
 </div>
 {% endblock %}
