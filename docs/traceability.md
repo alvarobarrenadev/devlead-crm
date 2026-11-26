@@ -1,0 +1,126 @@
+# Matriz de trazabilidad
+Estado inicial: criterios previstos, ninguna prueba ejecutada. Cada fila enlaza las tareas que citan directamente el requisito. Durante desarrollo añadir nombres reales de tests/resultados; no inventar cobertura.
+## Requisitos del máster (PDF, página 7)
+| ID académico | Requisito | Trazabilidad |
+|---|---|---|
+| MASTER-01 | CRUD de clientes | SPEC-005, CLI-01..12 |
+| MASTER-02 | CRUD de interacciones | SPEC-006, INT-01..13 |
+| MASTER-03 | Relación comerciales/clientes | SPEC-003/005/007, CLI-01/07/08/09, AUTH-12 |
+| MASTER-04 | Buscador nombre/email/empresa | SPEC-005, CLI-13/14 |
+| MASTER-05 | Extra estadísticas | SPEC-009/010, MET-01..08 |
+| MASTER-06 | Extra Excel o CSV (CSV elegido) | SPEC-010, CSV-01..03 |
+
+## Requisitos funcionales y técnicos
+| ID | Tareas previstas | Criterio verificable | Estado |
+|---|---|---|---|
+| AUTH-01 | [T-002-01](../specs/002-authentication/tasks.md), [T-002-04](../specs/002-authentication/tasks.md) | GET/POST a ruta de registro no disponible; anónimo no crea usuarios. | Pendiente |
+| AUTH-02 | [T-002-01](../specs/002-authentication/tasks.md), [T-002-04](../specs/002-authentication/tasks.md), [T-002-05](../specs/002-authentication/tasks.md) | Credenciales válidas (incluida variante de mayúsculas) autentican; inválidas no. | Pendiente |
+| AUTH-03 | [T-003-01](../specs/003-team-management/tasks.md), [T-003-04](../specs/003-team-management/tasks.md), [T-003-05](../specs/003-team-management/tasks.md) | Comercial recibe 403 en GET y POST; admin crea cuenta con rol válido. | Pendiente |
+| AUTH-04 | [T-002-02](../specs/002-authentication/tasks.md), [T-003-01](../specs/003-team-management/tasks.md) | Variantes de mayúsculas y campos vacíos son rechazados; constraint evita duplicados directos. | Pendiente |
+| AUTH-05 | [T-002-01](../specs/002-authentication/tasks.md), [T-002-03](../specs/002-authentication/tasks.md), [T-003-01](../specs/003-team-management/tasks.md) | check_password funciona, BD no contiene texto plano; contraseña débil rechazada. | Pendiente |
+| AUTH-06 | [T-002-01](../specs/002-authentication/tasks.md) | Desactivar cuenta sin cartera; siguiente petición de sesión previa redirige a login. | Pendiente |
+| AUTH-07 | [T-002-01](../specs/002-authentication/tasks.md), [T-002-04](../specs/002-authentication/tasks.md) | GET y POST protegidos redirigen a login sin filtrar datos. | Pendiente |
+| AUTH-08 | [T-002-02](../specs/002-authentication/tasks.md), [T-002-03](../specs/002-authentication/tasks.md), [T-002-05](../specs/002-authentication/tasks.md) | POST manipulado no modifica rol ni usuario ajeno; cambio válido mantiene sesión. | Pendiente |
+| AUTH-09 | [T-002-03](../specs/002-authentication/tasks.md), [T-002-05](../specs/002-authentication/tasks.md) | GET no cierra sesión; POST válido la cierra; CSRF ausente devuelve 403. | Pendiente |
+| AUTH-10 | [T-003-02](../specs/003-team-management/tasks.md), [T-003-05](../specs/003-team-management/tasks.md) | POST de auto-desactivación rechazado. | Pendiente |
+| AUTH-11 | [T-003-02](../specs/003-team-management/tasks.md), [T-003-05](../specs/003-team-management/tasks.md) | Operación rechazada; permanece al menos uno. | Pendiente |
+| AUTH-12 | [T-003-03](../specs/003-team-management/tasks.md), [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Con cualquier cliente se rechaza; tras reasignar todos se permite. | Pendiente |
+| AUTH-13 | [T-003-02](../specs/003-team-management/tasks.md), [T-003-04](../specs/003-team-management/tasks.md) | No ruta de borrado/rol; reset invalida sesiones previas de la cuenta y autoría se conserva. | Pendiente |
+| CLI-01 | [T-005-01](../specs/005-clients/tasks.md), [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Admin elige comercial activo; manipular assigned_to como sales no cambia propietario; inactivo/admin rechazado. | Pendiente |
+| CLI-02 | [T-005-01](../specs/005-clients/tasks.md) | Alta sin empresa y alta con empresa existente funcionan; ID inexistente rechazado. | Pendiente |
+| CLI-03 | [T-005-01](../specs/005-clients/tasks.md) | 0 y 12,34 válidos; negativo, exceso de precisión o rango rechazados. | Pendiente |
+| CLI-04 | [T-005-01](../specs/005-clients/tasks.md) | Ambos medios vacíos o email inválido rechazan; solo teléfono válido acepta. | Pendiente |
+| CLI-05 | [T-005-01](../specs/005-clients/tasks.md) | Dos clientes distintos pueden compartir email. | Pendiente |
+| CLI-06 | [T-005-01](../specs/005-clients/tasks.md) | Alta por defecto new sin closed_at; alta won con closed_at. | Pendiente |
+| CLI-07 | [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Comercial no puede reasignar mediante formulario o POST directo. | Pendiente |
+| CLI-08 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | Tras A -> B, A recibe 404, desaparece de listas y métricas. | Pendiente |
+| CLI-09 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | B ve interacciones de A pero no puede editarlas/eliminarlas. | Pendiente |
+| CLI-10 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md), [T-007-01](../specs/007-followups/tasks.md) | No quedan huérfanos; empresa y usuarios se conservan. | Pendiente |
+| CLI-11 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md) | GET no borra; POST autorizado y confirmado borra. | Pendiente |
+| CLI-12 | [T-005-03](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-03](../specs/006-interactions/tasks.md) | Cliente nuevo muestra Sin contactar. | Pendiente |
+| CLI-13 | [T-005-04](../specs/005-clients/tasks.md) | Búsqueda parcial y nombre completo coinciden solo dentro de scope; combinaciones se intersectan. | Pendiente |
+| CLI-14 | [T-005-04](../specs/005-clients/tasks.md) | 9 registros muestran 8+1; filtros persisten y orden estable; query inválida usa default seguro. | Pendiente |
+| COM-01 | [T-004-01](../specs/004-companies/tasks.md), [T-004-02](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Comercial 403 en acciones de gestión. | Pendiente |
+| COM-02 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Empresa vacía válida y visible a admin. | Pendiente |
+| COM-03 | [T-004-01](../specs/004-companies/tasks.md) | Cambiar asociación no cambia otros clientes. | Pendiente |
+| COM-04 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | No campo owner en modelo/formulario/listado. | Pendiente |
+| COM-05 | [T-005-05](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Empresa ajena da 404; selector mínimo de CLI-02 es excepción explícita. | Pendiente |
+| COM-06 | [T-005-05](../specs/005-clients/tasks.md) | A ve su contacto, no contacto ni actividad de B. | Pendiente |
+| COM-07 | [T-004-02](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | PROTECT y error amable; eliminar después de desvincular permitido. | Pendiente |
+| COM-08 | [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Empresa compartida: total de A excluye valor de B. | Pendiente |
+| COM-09 | [T-004-03](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Orden y recuentos respetan scope, filtros y desempate PK. | Pendiente |
+| INT-01 | [T-006-01](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | POST con cliente ajeno o inexistente no crea registro. | Pendiente |
+| INT-02 | [T-006-01](../specs/006-interactions/tasks.md) | Manipular autor/cliente no altera relaciones. | Pendiente |
+| INT-03 | [T-006-01](../specs/006-interactions/tasks.md) | Whitespace y tipo inválido rechazados. | Pendiente |
+| INT-04 | [T-006-01](../specs/006-interactions/tasks.md) | Futuro rechazado; pasado y presente aceptados con zona correcta. | Pendiente |
+| INT-05 | [T-006-03](../specs/006-interactions/tasks.md) | Registro retroactivo aparece en posición cronológica. | Pendiente |
+| INT-06 | [T-006-02](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | Interacción de otro autor visible pero escritura 403; cliente ajeno 404. | Pendiente |
+| INT-07 | [T-006-02](../specs/006-interactions/tasks.md) | Admin modifica interacción de otro autor sin cambiar autor. | Pendiente |
+| INT-08 | [T-006-02](../specs/006-interactions/tasks.md) | A sigue figurando como autor tras A -> B. | Pendiente |
+| INT-09 | [T-006-03](../specs/006-interactions/tasks.md) | Solo nota no modifica último contacto. | Pendiente |
+| INT-10 | [T-006-03](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | Editar/eliminar última interacción recalcula y no usa created_at. | Pendiente |
+| INT-11 | [T-006-03](../specs/006-interactions/tasks.md) | Cliente sin contacto o solo notas muestra etiqueta. | Pendiente |
+| INT-12 | [T-006-04](../specs/006-interactions/tasks.md), [T-007-01](../specs/007-followups/tasks.md), [T-007-05](../specs/007-followups/tasks.md) | SET_NULL preserva fecha/estado; editar descripción no reprograma. | Pendiente |
+| INT-13 | [T-006-03](../specs/006-interactions/tasks.md) | Registrar llamada deja status anterior. | Pendiente |
+| FOL-01 | [T-007-01](../specs/007-followups/tasks.md), [T-007-06](../specs/007-followups/tasks.md) | Segundo pendiente viola constraint; petición duplicada sin confirmación no genera duplicado. | Pendiente |
+| FOL-02 | [T-007-01](../specs/007-followups/tasks.md) | Crear pendiente tras cerrar anterior conserva histórico. | Pendiente |
+| FOL-03 | [T-007-02](../specs/007-followups/tasks.md), [T-007-05](../specs/007-followups/tasks.md) | Alta con/sin origen funciona; origen del mismo cliente únicamente. | Pendiente |
+| FOL-04 | [T-007-02](../specs/007-followups/tasks.md) | Ayer rechaza; hoy acepta; datos históricos vencen por paso del tiempo. | Pendiente |
+| FOL-05 | [T-007-02](../specs/007-followups/tasks.md), [T-007-05](../specs/007-followups/tasks.md) | Sin confirmar no muta ni crea interacción parcial; confirmación obsoleta se rechaza. | Pendiente |
+| FOL-06 | [T-007-02](../specs/007-followups/tasks.md) | Mismo PK y fecha nueva, origen coherente. | Pendiente |
+| FOL-07 | [T-007-03](../specs/007-followups/tasks.md) | POST válido cambia status y timestamp; repetición no cambia timestamp. | Pendiente |
+| FOL-08 | [T-007-03](../specs/007-followups/tasks.md) | Estado cancelled, completed_at nulo y registro histórico accesible. | Pendiente |
+| FOL-09 | [T-007-03](../specs/007-followups/tasks.md) | POST directo no cambia estado ni fecha final. | Pendiente |
+| FOL-10 | [T-007-04](../specs/007-followups/tasks.md) | Tras reasignación solo B accede; no campo owner duplicado. | Pendiente |
+| FOL-11 | [T-007-03](../specs/007-followups/tasks.md) | Número de interacciones permanece igual. | Pendiente |
+| FOL-12 | [T-007-03](../specs/007-followups/tasks.md) | Pasar a won/lost conserva pendiente. | Pendiente |
+| FOL-13 | [T-007-01](../specs/007-followups/tasks.md) | Cascada sin huérfanos. | Pendiente |
+| FOL-14 | [T-007-01](../specs/007-followups/tasks.md), [T-007-02](../specs/007-followups/tasks.md), [T-007-05](../specs/007-followups/tasks.md), [T-007-06](../specs/007-followups/tasks.md) | Fecha inválida o conflicto deja ambos modelos sin cambios. | Pendiente |
+| FOL-15 | [T-007-04](../specs/007-followups/tasks.md), [T-007-06](../specs/007-followups/tasks.md) | Fecha local congelada prueba límites; cancelado solo filtro/historial; orden pendientes fecha asc/PK. | Pendiente |
+| PIP-01 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Choice inválido rechazado en formulario y DB. | Pendiente |
+| PIP-02 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Saltar, retroceder y reabrir permitidos con autorización. | Pendiente |
+| PIP-03 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | new -> won fija timestamp. | Pendiente |
+| PIP-04 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | won -> negotiation deja nulo. | Pendiente |
+| PIP-05 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Cambio de resultado fija nuevo timestamp. | Pendiente |
+| PIP-06 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Editar notas de won no altera cierre; POST repetido conserva fecha. | Pendiente |
+| PIP-07 | [T-008-02](../specs/008-sales-pipeline/tasks.md), [T-008-03](../specs/008-sales-pipeline/tasks.md) | Totales no incluyen otros responsables ni filas fuera de filtros. | Pendiente |
+| PIP-08 | [T-008-01](../specs/008-sales-pipeline/tasks.md), [T-008-03](../specs/008-sales-pipeline/tasks.md), [T-008-04](../specs/008-sales-pipeline/tasks.md) | No drag and drop; POST de cliente ajeno 404. | Pendiente |
+| PIP-09 | [T-008-02](../specs/008-sales-pipeline/tasks.md), [T-008-03](../specs/008-sales-pipeline/tasks.md), [T-008-04](../specs/008-sales-pipeline/tasks.md) | Pendiente hoy visible; completado no se muestra. | Pendiente |
+| MET-01 | [T-009-01](../specs/009-dashboard/tasks.md), [T-009-03](../specs/009-dashboard/tasks.md), [T-009-04](../specs/009-dashboard/tasks.md) | Fixture con 2 ganados, 2 perdidos, 12 activos produce 16 total, 12 activos, 2 ganados, 50%. | Pendiente |
+| MET-02 | [T-009-01](../specs/009-dashboard/tasks.md), [T-009-04](../specs/009-dashboard/tasks.md), [T-010-01](../specs/010-analytics-export/tasks.md) | 2/4=50%, cero denominador no falla; activos excluidos. | Pendiente |
+| MET-03 | [T-010-01](../specs/010-analytics-export/tasks.md), [T-010-02](../specs/010-analytics-export/tasks.md), [T-010-05](../specs/010-analytics-export/tasks.md) | Límites inicio inclusivo, siguiente inicio exclusivo; cambiar periodo cambia resultados. | Pendiente |
+| MET-04 | [T-010-01](../specs/010-analytics-export/tasks.md), [T-010-02](../specs/010-analytics-export/tasks.md) | Cambiar periodo no altera snapshot; no inferir historial. | Pendiente |
+| MET-05 | [T-009-01](../specs/009-dashboard/tasks.md), [T-009-03](../specs/009-dashboard/tasks.md), [T-010-01](../specs/010-analytics-export/tasks.md), [T-010-02](../specs/010-analytics-export/tasks.md) | Sin registros muestra ceros; cambio año y trimestre correcto. | Pendiente |
+| MET-06 | [T-009-01](../specs/009-dashboard/tasks.md), [T-009-02](../specs/009-dashboard/tasks.md), [T-009-04](../specs/009-dashboard/tasks.md), [T-010-01](../specs/010-analytics-export/tasks.md), [T-010-02](../specs/010-analytics-export/tasks.md), [T-010-04](../specs/010-analytics-export/tasks.md) | A no ve filas de B ni métricas globales; reabrir elimina cierre de conteo. | Pendiente |
+| MET-07 | [T-009-02](../specs/009-dashboard/tasks.md), [T-009-03](../specs/009-dashboard/tasks.md) | Incluye hoy, vencidos, próximos; enlace abre categoría correcta. | Pendiente |
+| MET-08 | [T-009-01](../specs/009-dashboard/tasks.md), [T-009-03](../specs/009-dashboard/tasks.md), [T-010-01](../specs/010-analytics-export/tasks.md), [T-010-02](../specs/010-analytics-export/tasks.md) | Etiqueta/aclaración visible; Decimal y céntimos preservados. | Pendiente |
+| CSV-01 | [T-010-03](../specs/010-analytics-export/tasks.md), [T-010-04](../specs/010-analytics-export/tasks.md), [T-010-05](../specs/010-analytics-export/tasks.md) | 9 resultados paginados exportan 9; comercial excluye ajenos. | Pendiente |
+| CSV-02 | [T-010-03](../specs/010-analytics-export/tasks.md) | Parseo verifica columnas, acentos, comillas, saltos, nombre y BOM. | Pendiente |
+| CSV-03 | [T-010-03](../specs/010-analytics-export/tasks.md), [T-010-05](../specs/010-analytics-export/tasks.md) | Valores que empiezan con =,+,-,@, tab, CR/LF o espacios seguidos de fórmula no ejecutan fórmula; texto legítimo se conserva. | Pendiente |
+| FND-01 | [T-001-01](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | Instalación limpia reproducible; versión verificada y registrada. | Pendiente |
+| FND-02 | [T-001-02](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | check correcto y migraciones iniciales desde BD vacía, AUTH_USER_MODEL correcto. | Pendiente |
+| FND-03 | [T-001-03](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | Layout y estilos CSS servidos directamente sin compilación; navegación de prototipo solo enlaces a vistas realmente disponibles, sin datos simulados. | Pendiente |
+| FND-04 | [T-001-04](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | CSS y recursos vendor localizables mediante staticfiles y servidos sin 404; lint pasa y comando E2E documentado; sin CDN, compilación ni runtime excluido. | Pendiente |
+| FND-05 | [T-001-02](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | es-es, Europe/Madrid, USE_TZ; secrets y bases locales no versionados; errores no sensibles. | Pendiente |
+| VAL-01 | [T-011-01](../specs/011-final-validation/tasks.md) | Dos ejecuciones no duplican, fechas relativas válidas y sin clientes asignados a inactivos. | Pendiente |
+| VAL-02 | [T-011-02](../specs/011-final-validation/tasks.md) | Todos los criterios documentados y tests reales aprobados, sin huérfanos ni fugas. | Pendiente |
+| VAL-03 | [T-011-03](../specs/011-final-validation/tasks.md) | Sin overflow global ni errores críticos; resultados y bloqueos reales registrados. | Pendiente |
+| VAL-04 | [T-011-04](../specs/011-final-validation/tasks.md) | Clon limpio/instalación reproducible, comandos reales, no secretos; CSS y recursos locales cargan sin compilación; no promesa de despliegue. | Pendiente |
+| VAL-05 | [T-011-05](../specs/011-final-validation/tasks.md) | Cada requisito enlazado a test/evidencia, excepciones explícitas y no marcar sin verificar. | Pendiente |
+
+## Seguridad transversal
+| ID | Prueba prevista | Fases |
+|---|---|---|
+| SEC-01 | IDOR GET/POST, selectores, scope métricas y CSV | 005–010, 011 |
+| SEC-02 | CSRF real y ausencia de GET mutador | 002–008, 011 |
+| SEC-03 | Datos XSS escapados y JSON seguro | 004–010, 011 |
+| SEC-04 | Campos y sort manipulados, ORM | 003–010, 011 |
+| SEC-05 | Hash, reset, sesiones inactivas | 002/003/005, 011 |
+| SEC-06 | next y redirect externo rechazados | 002/008, 011 |
+| SEC-07 | CSV injection y scope | 010/011 |
+| SEC-08 | Secretos y datos demo | 001/011 |
+| SEC-09 | Constraints y transacciones | 005–007, 011 |
+| SEC-10 | Hardening y PostgreSQL | Solo si se autoriza despliegue; pendiente condicionado |
+| SEC-11 | Recursos públicos y dependencias | 001/011 |
+
+E2E-01..10 se detallan en [testing-strategy.md](testing-strategy.md), con cierre global en SPEC-011.

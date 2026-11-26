@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></link>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#4F46E5;text-decoration:none}
+a:hover{color:#4338CA}
+input,select,textarea,button{font-family:'Inter',sans-serif}
+::placeholder{color:#6B7280}
+@keyframes dl-spin{to{transform:rotate(360deg)}}
+@keyframes dl-toast{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dl-fade{from{opacity:0}to{opacity:1}}
+@keyframes dl-shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+.dl-shimmer{background:linear-gradient(90deg,#EEF0F3 25%,#F6F7F9 37%,#EEF0F3 63%);background-size:400px 100%;animation:dl-shimmer 1.4s infinite linear}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #4F46E5;outline-offset:1px}
+@media (max-width:1280px){
+  .dl-kpi5{grid-template-columns:repeat(3,1fr)!important}
+  .dl-kpi4{grid-template-columns:repeat(2,1fr)!important}
+}
+@media (max-width:1024px){
+  .dl-sidebar{position:fixed!important;top:0;left:0;height:100vh;z-index:60;transform:translateX(-100%);transition:transform .22s ease;box-shadow:2px 0 24px rgba(0,0,0,.18)}
+  .dl-sidebar.open{transform:translateX(0)}
+  .dl-menu-btn{display:inline-flex!important}
+  .dl-collapse-btn{display:none!important}
+  .dl-content-pad{padding:18px!important}
+  .dl-header{padding:0 16px!important}
+}
+@media (max-width:900px){
+  .dl-two-col{grid-template-columns:1fr!important}
+  .dl-three-col{grid-template-columns:1fr!important}
+}
+@media (max-width:768px){
+  .dl-kpi5{grid-template-columns:repeat(2,1fr)!important}
+  .dl-form-grid{grid-template-columns:1fr!important}
+  .dl-header{flex-wrap:wrap;height:auto!important;padding:12px 16px!important;gap:10px}
+}
+@media (max-width:480px){
+  .dl-kpi5,.dl-kpi4{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  .dl-kpi5>div,.dl-kpi4>div{padding:12px!important}
+  .dl-login-brand{display:none!important}
+  .dl-login-col{padding:24px!important}
+  .dl-header-btns button span.dl-btn-label{display:none}
+}
+</style>
+</helmet>
+<div style="background:#F7F7F9;min-height:100vh;color:#15161C;font-size:14px;line-height:1.5">
+
+<sc-if value="{{notLoggedIn}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;min-height:100vh;flex-wrap:wrap" class="dl-login-wrap">
+  <div style="flex:1;background:#4F46E5;display:flex;flex-direction:column;justify-content:center;padding:64px;color:#fff;min-width:280px" class="dl-login-brand">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:40px">
+      <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.14);position:relative;flex-shrink:0">
+        <div style="position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:7px;left:7px"></div>
+        <div style="position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;bottom:7px;right:7px"></div>
+        <div style="position:absolute;top:13px;left:13px;width:16px;height:16px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg);opacity:.9"></div>
+      </div>
+      <span style="font-size:20px;font-weight:700;letter-spacing:-.01em">DevLead</span>
+    </div>
+    <div style="font-size:32px;font-weight:700;letter-spacing:-.02em;max-width:420px;line-height:1.25">El CRM pensado para agencias digitales.</div>
+    <div style="font-size:15px;color:rgba(255,255,255,.75);margin-top:16px;max-width:380px">Centraliza clientes, empresas y oportunidades comerciales de tu agencia en un único lugar.</div>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:32px;min-width:280px" class="dl-login-col">
+    <div style="width:100%;max-width:360px">
+      <div style="font-size:22px;font-weight:700;margin-bottom:6px">Iniciar sesión</div>
+      <div style="font-size:13.5px;color:#6B7280;margin-bottom:28px">Accede con las credenciales proporcionadas por tu administrador.</div>
+      <sc-if value="{{login.error}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;align-items:center;gap:8px;background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:16px">
+          <i data-lucide="alert-circle" width="16" height="16" style="flex-shrink:0"></i>Usuario o contraseña incorrectos.
+        </div>
+      </sc-if>
+      <div style="margin-bottom:16px">
+        <label style="display:block;font-size:12.5px;font-weight:600;color:#374151;margin-bottom:6px">Usuario</label>
+        <input type="text" placeholder="laura.mendez@vortexdigital.es" value="{{login.user}}" onChange="{{login.setUser}}" style="width:100%;padding:10px 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;outline:none"></input>
+      </div>
+      <div style="margin-bottom:8px">
+        <label style="display:block;font-size:12.5px;font-weight:600;color:#374151;margin-bottom:6px">Contraseña</label>
+        <div style="position:relative">
+          <input type="{{login.passType}}" placeholder="••••••••" value="{{login.pass}}" onChange="{{login.setPass}}" style="width:100%;padding:10px 40px 10px 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;outline:none"></input>
+          <button onClick="{{login.toggleShowPass}}" style="position:absolute;right:8px;top:0;bottom:0;background:none;border:none;color:#6B7280;cursor:pointer;display:flex;align-items:center"><i data-lucide="{{login.eyeIcon}}" width="18" height="18"></i></button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#6B7280;margin-bottom:22px">Demo: cualquier usuario y una contraseña de 4 o más caracteres.</div>
+      <button onClick="{{login.submit}}" disabled="{{login.loading}}" style="width:100%;padding:11px;background:#4F46E5;color:#fff;border:none;border-radius:8px;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
+        <sc-if value="{{login.loading}}" hint-placeholder-val="{{false}}"><i data-lucide="loader-2" width="16" height="16" style="animation:dl-spin .8s linear infinite"></i></sc-if>
+        {{login.buttonLabel}}
+      </button>
+    </div>
+  </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{loggedIn}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;height:100vh;overflow:hidden">
+  <div onClick="{{toggleMobileNav}}" class="dl-backdrop" style="display:{{backdropDisplay}};position:fixed;inset:0;background:rgba(15,16,20,.4);z-index:55"></div>
+
+  <div class="{{sidebarClassName}}" style="width:{{sidebarWidth}}px;background:#fff;border-right:1px solid #E5E7EB;display:flex;flex-direction:column;flex-shrink:0;transition:width .15s ease">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid #F3F4F6">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <div style="width:30px;height:30px;border-radius:8px;background:#4F46E5;position:relative;flex-shrink:0">
+          <div style="position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;top:5px;left:5px"></div>
+          <div style="position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;bottom:5px;right:5px"></div>
+        </div>
+        <sc-if value="{{showWordmark}}" hint-placeholder-val="{{true}}"><span style="font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap">DevLead</span></sc-if>
+      </div>
+      <button onClick="{{toggleSidebar}}" class="dl-collapse-btn" style="background:none;border:none;color:#6B7280;cursor:pointer;display:flex;padding:4px"><i data-lucide="{{collapseIcon}}" width="17" height="17"></i></button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{mainNav}}" as="item" hint-placeholder-count="6">
+        <button onClick="{{item.onClick}}" title="{{item.label}}" style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:7px;border:none;background:{{item.bg}};color:{{item.fg}};font-size:13.5px;font-weight:{{item.weight}};cursor:pointer;width:100%;text-align:left">
+          <i data-lucide="{{item.icon}}" width="17" height="17" style="flex-shrink:0"></i>
+          <sc-if value="{{showWordmark}}" hint-placeholder-val="{{true}}"><span style="white-space:nowrap;overflow:hidden">{{item.label}}</span></sc-if>
+        </button>
+      </sc-for>
+      <sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+        <sc-if value="{{showWordmark}}" hint-placeholder-val="{{true}}"><div style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.04em;padding:16px 11px 6px">Administración</div></sc-if>
+        <sc-if value="{{hideWordmark}}" hint-placeholder-val="{{false}}"><div style="height:14px"></div></sc-if>
+        <sc-for list="{{adminNav}}" as="item" hint-placeholder-count="2">
+          <button onClick="{{item.onClick}}" title="{{item.label}}" style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:7px;border:none;background:{{item.bg}};color:{{item.fg}};font-size:13.5px;font-weight:{{item.weight}};cursor:pointer;width:100%;text-align:left">
+            <i data-lucide="{{item.icon}}" width="17" height="17" style="flex-shrink:0"></i>
+            <sc-if value="{{showWordmark}}" hint-placeholder-val="{{true}}"><span style="white-space:nowrap">{{item.label}}</span></sc-if>
+          </button>
+        </sc-for>
+      </sc-if>
+    </div>
+    <div style="padding:12px 14px;border-top:1px solid #F3F4F6">
+      <sc-if value="{{showWordmark}}" hint-placeholder-val="{{true}}">
+        <div style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Modo demo</div>
+        <div style="display:flex;background:#F3F4F6;border-radius:7px;padding:3px;margin-bottom:12px">
+          <button onClick="{{setRoleAdmin}}" style="flex:1;border:none;border-radius:5px;padding:6px 4px;font-size:12px;font-weight:600;cursor:pointer;background:{{adminPillBg}};color:{{adminPillFg}}">Admin</button>
+          <button onClick="{{setRoleComercial}}" style="flex:1;border:none;border-radius:5px;padding:6px 4px;font-size:12px;font-weight:600;cursor:pointer;background:{{comercialPillBg}};color:{{comercialPillFg}}">Comercial</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <button onClick="{{goError403}}" style="flex:1;border:1px solid #F3F4F6;background:none;color:#6B7280;font-size:12px;border-radius:5px;padding:4px;cursor:pointer">403</button>
+          <button onClick="{{goError404}}" style="flex:1;border:1px solid #F3F4F6;background:none;color:#6B7280;font-size:12px;border-radius:5px;padding:4px;cursor:pointer">404</button>
+          <button onClick="{{goError500}}" style="flex:1;border:1px solid #F3F4F6;background:none;color:#6B7280;font-size:12px;border-radius:5px;padding:4px;cursor:pointer">500</button>
+        </div>
+        <button onClick="{{goDesignSystem}}" style="width:100%;border:1px solid #F3F4F6;background:none;color:#6B7280;font-size:12px;border-radius:5px;padding:5px;cursor:pointer;margin-bottom:10px">Design System (doc.)</button>
+      </sc-if>
+      <div onClick="{{openSettings}}" style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px;border-radius:7px">
+        <dc-import name="Avatar" person-name="{{currentUser.name}}" size="32" hint-size="32,32"></dc-import>
+        <sc-if value="{{showWordmark}}" hint-placeholder-val="{{true}}">
+          <div style="min-width:0;flex:1">
+            <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{currentUser.name}}</div>
+            <div style="font-size:12.5px;color:#6B7280">{{currentUser.roleLabel}}</div>
+          </div>
+          <button onClick="{{logout}}" title="Cerrar sesión" style="background:none;border:none;color:#6B7280;cursor:pointer;display:flex;padding:4px"><i data-lucide="log-out" width="16" height="16"></i></button>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div class="dl-header" style="height:60px;flex-shrink:0;border-bottom:1px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0">
+        <button onClick="{{toggleMobileNav}}" class="dl-menu-btn" style="display:none;background:none;border:none;color:#374151;cursor:pointer"><i data-lucide="menu" width="20" height="20"></i></button>
+        <div style="min-width:0">
+          <div style="font-size:12px;color:#6B7280">{{breadcrumb}}</div>
+          <div style="font-size:16.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{pageTitle}}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+        <div class="dl-header-btns" style="display:flex;gap:10px">
+        <sc-for list="{{headerButtons}}" as="btn" hint-placeholder-count="0">
+          <button onClick="{{btn.onClick}}" style="display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:7px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;background:{{btn.bg}};color:{{btn.fg}};border:{{btn.border}}">
+            <i data-lucide="{{btn.icon}}" width="15" height="15"></i><span class="dl-btn-label">{{btn.label}}</span>
+          </button>
+        </sc-for>
+        </div>
+      </div>
+    </div>
+    <div class="dl-content-pad" style="flex:1;overflow-y:auto;padding:28px 32px">
+
+      <sc-if value="{{is.dashboard}}" hint-placeholder-val="{{false}}">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px" class="dl-kpi5">
+          <sc-for list="{{dash.kpis}}" as="k" hint-placeholder-count="5">
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:16px">
+              <div style="font-size:12px;color:#6B7280;font-weight:600;margin-bottom:8px">{{k.label}}</div>
+              <div style="font-size:22px;font-weight:700;letter-spacing:-.01em">{{k.value}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px" class="dl-two-col">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;flex-direction:column">
+            <div style="font-size:14px;font-weight:700;margin-bottom:20px">Nuevos clientes por mes</div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+            <div style="display:flex;align-items:flex-end;gap:16px;height:110px;border-bottom:1px solid #F3F4F6;padding-bottom:1px">
+              <sc-for list="{{dash.monthBars}}" as="m" hint-placeholder-count="6">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">
+                  <div style="font-size:12.5px;font-weight:700;color:#4338CA">{{m.count}}</div>
+                  <div style="width:100%;max-width:40px;background:linear-gradient(180deg,#A5B4FC,#C7D2FE);border-radius:5px 5px 0 0;height:{{m.heightPx}}px"></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:16px;margin-top:8px">
+              <sc-for list="{{dash.monthBars}}" as="m" hint-placeholder-count="6">
+                <div style="flex:1;text-align:center;font-size:12px;color:#6B7280">{{m.label}}</div>
+              </sc-for>
+            </div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:16px">Oportunidades por estado</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{dash.stageDist}}" as="s" hint-placeholder-count="6">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span style="color:#374151;font-weight:600">{{s.label}}</span><span style="color:#6B7280">{{s.count}}</span></div>
+                  <div style="background:#F3F4F6;border-radius:4px;height:6px;overflow:hidden"><div style="background:{{s.color}};height:100%;width:{{s.pct}}%"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;align-items:start" class="dl-three-col">
+          <div style="background:#fff;border:1px solid #FECACA;border-radius:10px;padding:18px">
+            <div onClick="{{dash.onOpenOverdue}}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:4px">
+              <div style="font-size:14px;font-weight:700;color:#B91C1C">Vencidos</div><i data-lucide="chevron-right" width="15" height="15" style="color:#B91C1C"></i>
+            </div>
+            <div style="font-size:12px;color:#6B7280;margin-bottom:12px">{{dash.overdueCount}} requieren atención</div>
+            <sc-for list="{{dash.overdue}}" as="f" hint-placeholder-count="2">
+              <div onClick="{{f.onClick}}" style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #F3F4F6;cursor:pointer">
+                <div style="min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.clientName}}</div><div style="font-size:12.5px;color:#DC2626;font-weight:600">{{f.dueFmt}}</div></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{dash.overdueEmpty}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#6B7280;padding:8px 0">No hay seguimientos vencidos.</div></sc-if>
+          </div>
+          <div style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;padding:18px">
+            <div onClick="{{dash.onOpenToday}}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:4px">
+              <div style="font-size:14px;font-weight:700;color:#3730A3">Para hoy</div><i data-lucide="chevron-right" width="15" height="15" style="color:#3730A3"></i>
+            </div>
+            <div style="font-size:12px;color:#4338CA;margin-bottom:12px">{{dash.todayCount}} seguimientos de hoy</div>
+            <sc-for list="{{dash.today}}" as="f" hint-placeholder-count="2">
+              <div onClick="{{f.onClick}}" style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #C7D2FE;cursor:pointer">
+                <div style="min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.clientName}}</div><div style="font-size:12.5px;color:#4338CA;font-weight:700">{{f.dueFmt}}</div></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{dash.todayEmpty}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#4338CA;padding:8px 0">Sin seguimientos para hoy.</div></sc-if>
+          </div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px">
+            <div onClick="{{dash.onOpenUpcoming}}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:4px">
+              <div style="font-size:14px;font-weight:700">Próximos</div><i data-lucide="chevron-right" width="15" height="15" style="color:#6B7280"></i>
+            </div>
+            <div style="font-size:12px;color:#6B7280;margin-bottom:12px">{{dash.upcomingCount}} pendientes</div>
+            <sc-for list="{{dash.upcoming}}" as="f" hint-placeholder-count="2">
+              <div onClick="{{f.onClick}}" style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #F3F4F6;cursor:pointer">
+                <div style="min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.clientName}}</div><div style="font-size:12.5px;color:#6B7280">{{f.dueFmt}}</div></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{dash.upcomingEmpty}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#6B7280;padding:8px 0">Sin seguimientos próximos.</div></sc-if>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:14px;font-weight:700">Actividad reciente</div>
+            <div style="display:flex;gap:8px">
+              <button onClick="{{goNewClient}}" style="border:1px solid #E5E7EB;background:#fff;border-radius:6px;padding:5px 9px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px"><i data-lucide="user-plus" width="13" height="13"></i>Cliente</button>
+              <button onClick="{{goNewInteraction}}" style="border:1px solid #E5E7EB;background:#fff;border-radius:6px;padding:5px 9px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px"><i data-lucide="message-square-plus" width="13" height="13"></i>Interacción</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px">
+          <sc-for list="{{dash.activity}}" as="a" hint-placeholder-count="4">
+            <div style="display:flex;gap:10px;padding:8px 0;border-top:1px solid #F3F4F6">
+              <i data-lucide="{{a.icon}}" width="15" height="15" style="color:#6B7280;margin-top:2px;flex-shrink:0"></i>
+              <div style="min-width:0"><div style="font-size:12.5px;color:#374151">{{a.text}}</div><div style="font-size:12px;color:#6B7280">{{a.whenFmt}}</div></div>
+            </div>
+          </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{is.clients}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <div style="position:relative;flex:1;min-width:200px">
+            <i data-lucide="search" width="15" height="15" style="position:absolute;left:10px;top:9px;color:#6B7280"></i>
+            <input value="{{clientsSearch}}" onChange="{{setClientsSearch}}" placeholder="Buscar por nombre, email o empresa..." style="width:100%;padding:8px 10px 8px 32px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input>
+          </div>
+          <select value="{{clientsStage}}" onChange="{{setClientsStage}}" style="padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;background:#fff">
+            <option value="todos">Todos los estados</option>
+            <sc-for list="{{stageOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.key}}">{{o.label}}</option></sc-for>
+          </select>
+          <sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+            <select value="{{clientsOwner}}" onChange="{{setClientsOwner}}" style="padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;background:#fff">
+              <option value="todos">Todos los comerciales</option>
+              <sc-for list="{{ownerOptions}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+            </select>
+          </sc-if>
+          <button onClick="{{exportClientsCSV}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><i data-lucide="download" width="14" height="14"></i>Exportar CSV</button>
+        </div>
+        <sc-if value="{{clients.hasRows}}" hint-placeholder-val="{{true}}">
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden">
+          <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:1040px">
+            <thead><tr style="background:#FAFAFA;border-bottom:1px solid #E5E7EB">
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase;cursor:pointer" onClick="{{clientsSortUi.nombre.onClick}}"><span style="display:inline-flex;align-items:center;gap:4px">Cliente<i data-lucide="{{clientsSortUi.nombre.icon}}" width="12" height="12"></i></span></th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Empresa</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Estado</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Servicio</th>
+              <th style="text-align:right;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase;cursor:pointer" onClick="{{clientsSortUi.valor.onClick}}"><span style="display:inline-flex;align-items:center;gap:4px;justify-content:flex-end">Valor<i data-lucide="{{clientsSortUi.valor.icon}}" width="12" height="12"></i></span></th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Comercial</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase;cursor:pointer" onClick="{{clientsSortUi.fechaCreacion.onClick}}"><span style="display:inline-flex;align-items:center;gap:4px">Creado<i data-lucide="{{clientsSortUi.fechaCreacion.icon}}" width="12" height="12"></i></span></th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase;cursor:pointer" onClick="{{clientsSortUi.ultimoContacto.onClick}}"><span style="display:inline-flex;align-items:center;gap:4px">Últ. contacto<i data-lucide="{{clientsSortUi.ultimoContacto.icon}}" width="12" height="12"></i></span></th>
+              <th style="padding:10px 14px"></th>
+            </tr></thead>
+            <tbody>
+            <sc-for list="{{clients.rows}}" as="c" hint-placeholder-count="8">
+              <tr style="border-bottom:1px solid #F3F4F6">
+                <td style="padding:10px 14px;cursor:pointer" onClick="{{c.onOpen}}">
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <dc-import name="Avatar" person-name="{{c.fullName}}" size="30" hint-size="30,30"></dc-import>
+                    <div style="min-width:0"><div style="font-weight:600;white-space:nowrap">{{c.fullName}}</div><div style="font-size:12.5px;color:#6B7280">{{c.email}}</div></div>
+                  </div>
+                </td>
+                <td style="padding:10px 14px;color:#374151">{{c.companyName}}</td>
+                <td style="padding:10px 14px"><dc-import name="StatusBadge" stage="{{c.stage}}" hint-size="120,24"></dc-import></td>
+                <td style="padding:10px 14px;color:#374151">{{c.service}}</td>
+                <td style="padding:10px 14px;text-align:right;font-weight:600">{{c.valueFmt}}</td>
+                <td style="padding:10px 14px;color:#374151">{{c.ownerName}}</td>
+                <td style="padding:10px 14px;color:#374151">{{c.createdAtFmt}}</td>
+                <td style="padding:10px 14px;color:#374151">{{c.lastContactFmt}}</td>
+                <td style="padding:10px 14px">
+                  <div style="display:flex;gap:4px">
+                    <button onClick="{{c.onOpen}}" title="Ver" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="eye" width="15" height="15"></i></button>
+                    <button onClick="{{c.onEdit}}" title="Editar" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="pencil" width="15" height="15"></i></button>
+                    <button onClick="{{c.onDelete}}" title="Eliminar" style="border:none;background:none;color:#DC2626;cursor:pointer;padding:5px"><i data-lucide="trash-2" width="15" height="15"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+            </tbody>
+          </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid #F3F4F6">
+            <div style="font-size:12.5px;color:#6B7280">{{clients.pageInfo}}</div>
+            <div style="display:flex;gap:6px">
+              <button onClick="{{clients.prevPage}}" disabled="{{clients.atStart}}" style="border:1px solid #E5E7EB;background:#fff;border-radius:6px;padding:5px 9px;cursor:pointer"><i data-lucide="chevron-left" width="15" height="15"></i></button>
+              <button onClick="{{clients.nextPage}}" disabled="{{clients.atEnd}}" style="border:1px solid #E5E7EB;background:#fff;border-radius:6px;padding:5px 9px;cursor:pointer"><i data-lucide="chevron-right" width="15" height="15"></i></button>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{clients.showEmptyNoClients}}" hint-placeholder-val="{{false}}">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:64px 24px;text-align:center">
+            <i data-lucide="users" width="32" height="32" style="color:#D1D5DB;margin-bottom:12px"></i>
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px">Todavía no tienes clientes</div>
+            <div style="font-size:13px;color:#6B7280;margin-bottom:18px">Crea tu primer cliente para empezar a gestionar tu cartera.</div>
+            <button onClick="{{goNewClient}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Nuevo cliente</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{clients.showEmptySearch}}" hint-placeholder-val="{{false}}">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:64px 24px;text-align:center">
+            <i data-lucide="search-x" width="32" height="32" style="color:#D1D5DB;margin-bottom:12px"></i>
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px">Sin resultados</div>
+            <div style="font-size:13px;color:#6B7280">No se han encontrado clientes que coincidan con tu búsqueda o filtros.</div>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{is.clientDetail}}" hint-placeholder-val="{{false}}">
+        <sc-if value="{{cd.exists}}" hint-placeholder-val="{{true}}">
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;gap:14px;align-items:center">
+              <dc-import name="Avatar" person-name="{{cd.fullName}}" size="52" hint-size="52,52"></dc-import>
+              <div>
+                <div style="font-size:19px;font-weight:700;letter-spacing:-.01em">{{cd.fullName}}</div>
+                <div style="font-size:13px;color:#6B7280;margin-top:2px">{{cd.companyName}}</div>
+                <div style="margin-top:8px"><dc-import name="StatusBadge" stage="{{cd.stage}}" hint-size="140,24"></dc-import></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-if value="{{cd.hasNextFollowup}}" hint-placeholder-val="{{false}}">
+                <button onClick="{{cd.onCompleteNext}}" style="border:1px solid #BBF7D0;background:#F0FDF4;color:#15803D;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><i data-lucide="check" width="14" height="14"></i>Completar seguimiento</button>
+                <button onClick="{{cd.onRescheduleNext}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><i data-lucide="calendar-clock" width="14" height="14"></i>Reprogramar</button>
+              </sc-if>
+              <button onClick="{{cd.onInteraction}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><i data-lucide="message-square-plus" width="14" height="14"></i>Registrar interacción</button>
+              <button onClick="{{cd.onEdit}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">Editar</button>
+              <button onClick="{{cd.onDelete}}" style="border:1px solid #FECACA;background:#fff;color:#DC2626;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">Eliminar</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:320px 1fr;gap:16px" class="dl-two-col">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px">
+              <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#6B7280;text-transform:uppercase;letter-spacing:.03em;font-size:12px">Contacto</div>
+              <sc-for list="{{cd.contactFields}}" as="f" hint-placeholder-count="5">
+                <div style="margin-bottom:10px"><div style="font-size:12.5px;color:#6B7280">{{f.label}}</div><div style="font-size:13.5px;color:#15161C;margin-top:2px">{{f.value}}</div></div>
+              </sc-for>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px">
+              <div style="font-size:12px;font-weight:700;margin-bottom:12px;color:#6B7280;text-transform:uppercase;letter-spacing:.03em">Información comercial</div>
+              <sc-for list="{{cd.commercialFields}}" as="f" hint-placeholder-count="6">
+                <div style="margin-bottom:10px"><div style="font-size:12.5px;color:#6B7280">{{f.label}}</div><div style="font-size:13.5px;color:#15161C;margin-top:2px">{{f.value}}</div></div>
+              </sc-for>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px">
+              <div style="font-size:12px;font-weight:700;margin-bottom:12px;color:#6B7280;text-transform:uppercase;letter-spacing:.03em">Observaciones</div>
+              <div style="font-size:13.5px;color:#374151;line-height:1.6">{{cd.notes}}</div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:16px">Historial de interacciones</div>
+            <sc-for list="{{cd.timeline}}" as="t" hint-placeholder-count="3">
+              <div style="display:flex;gap:12px;padding-bottom:16px;position:relative">
+                <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+                  <div style="width:30px;height:30px;border-radius:50%;background:#EEF2FF;display:flex;align-items:center;justify-content:center;color:#4F46E5;flex-shrink:0;z-index:1"><i data-lucide="{{t.icon}}" width="15" height="15"></i></div>
+                  <div style="width:1px;flex:1;background:#E5E7EB;margin-top:2px"></div>
+                </div>
+                <div style="flex:1;min-width:0;padding-bottom:4px">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                    <div><span style="font-size:13px;font-weight:600">{{t.typeLabel}}</span><span style="font-size:12.5px;color:#6B7280;margin-left:8px">{{t.dateFmt}} · {{t.author}}</span></div>
+                    <sc-if value="{{t.canManage}}" hint-placeholder-val="{{true}}">
+                      <div style="display:flex;gap:3px;flex-shrink:0">
+                        <button onClick="{{t.onEdit}}" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:3px"><i data-lucide="pencil" width="13" height="13"></i></button>
+                        <button onClick="{{t.onDelete}}" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:3px"><i data-lucide="trash-2" width="13" height="13"></i></button>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <div style="font-size:13px;color:#374151;margin-top:4px">{{t.description}}</div>
+                  <sc-if value="{{t.hasNext}}" hint-placeholder-val="{{false}}"><div style="font-size:12px;color:#4F46E5;margin-top:6px;font-weight:600">Próximo seguimiento: {{t.nextFmt}}</div></sc-if>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{cd.timelineEmpty}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#6B7280;padding:12px 0">Todavía no hay interacciones registradas.</div></sc-if>
+          </div>
+        </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{is.companies}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <div style="position:relative;flex:1;min-width:200px"><i data-lucide="search" width="15" height="15" style="position:absolute;left:10px;top:9px;color:#6B7280"></i>
+            <input value="{{companiesSearch}}" onChange="{{setCompaniesSearch}}" placeholder="Buscar empresa..." style="width:100%;padding:8px 10px 8px 32px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+          <select value="{{companiesSector}}" onChange="{{setCompaniesSector}}" style="padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;background:#fff">
+            <option value="todos">Todos los sectores</option>
+            <sc-for list="{{sectorOptions}}" as="o" hint-placeholder-count="5"><option value="{{o}}">{{o}}</option></sc-for>
+          </select>
+        </div>
+        <sc-if value="{{companies.hasRows}}" hint-placeholder-val="{{true}}">
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden"><div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:700px">
+            <thead><tr style="background:#FAFAFA;border-bottom:1px solid #E5E7EB">
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase;cursor:pointer" onClick="{{companiesSortUi.nombre.onClick}}"><span style="display:inline-flex;align-items:center;gap:4px">Empresa<i data-lucide="{{companiesSortUi.nombre.icon}}" width="12" height="12"></i></span></th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Sector</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Sitio web</th>
+              <th style="text-align:center;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase;cursor:pointer" onClick="{{companiesSortUi.clientes.onClick}}"><span style="display:inline-flex;align-items:center;gap:4px;justify-content:center">Clientes<i data-lucide="{{companiesSortUi.clientes.icon}}" width="12" height="12"></i></span></th>
+              <th style="padding:10px 14px"></th>
+            </tr></thead>
+            <tbody>
+            <sc-for list="{{companies.rows}}" as="c" hint-placeholder-count="6">
+              <tr style="border-bottom:1px solid #F3F4F6">
+                <td style="padding:10px 14px;cursor:pointer" onClick="{{c.onOpen}}">
+                  <div style="display:flex;align-items:center;gap:9px"><dc-import name="Avatar" person-name="{{c.name}}" size="30" hint-size="30,30"></dc-import><div style="font-weight:600">{{c.name}}</div></div>
+                </td>
+                <td style="padding:10px 14px;color:#374151">{{c.sector}}</td>
+                <td style="padding:10px 14px"><a href="https://{{c.website}}" target="_blank" rel="noopener">{{c.website}}</a></td>
+                <td style="padding:10px 14px;text-align:center;color:#374151">{{c.clientCount}}</td>
+                <td style="padding:10px 14px">
+                  <div style="display:flex;gap:4px">
+                    <button onClick="{{c.onOpen}}" title="Ver" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="eye" width="15" height="15"></i></button>
+                    <sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+                      <button onClick="{{c.onEdit}}" title="Editar" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="pencil" width="15" height="15"></i></button>
+                      <button onClick="{{c.onDelete}}" title="Eliminar" style="border:none;background:none;color:#DC2626;cursor:pointer;padding:5px"><i data-lucide="trash-2" width="15" height="15"></i></button>
+                    </sc-if>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+            </tbody>
+          </table>
+        </div></div>
+        </sc-if>
+        <sc-if value="{{companies.showEmpty}}" hint-placeholder-val="{{false}}">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:64px 24px;text-align:center">
+            <i data-lucide="building-2" width="32" height="32" style="color:#D1D5DB;margin-bottom:12px"></i>
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px">{{companies.emptyTitle}}</div>
+            <div style="font-size:13px;color:#6B7280">{{companies.emptyText}}</div>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{is.companyDetail}}" hint-placeholder-val="{{false}}">
+        <sc-if value="{{compd.exists}}" hint-placeholder-val="{{true}}">
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;gap:14px;align-items:center">
+              <dc-import name="Avatar" person-name="{{compd.name}}" size="52" hint-size="52,52"></dc-import>
+              <div><div style="font-size:19px;font-weight:700;letter-spacing:-.01em">{{compd.name}}</div><div style="font-size:13px;color:#6B7280;margin-top:2px">{{compd.sector}}</div></div>
+            </div>
+            <sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+              <div style="display:flex;gap:8px"><button onClick="{{compd.onEdit}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">Editar</button><button onClick="{{compd.onDelete}}" style="border:1px solid #FECACA;background:#fff;color:#DC2626;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">Eliminar</button></div>
+            </sc-if>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:320px 1fr;gap:16px" class="dl-two-col">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px;align-self:start">
+            <div style="font-size:12px;font-weight:700;margin-bottom:12px;color:#6B7280;text-transform:uppercase;letter-spacing:.03em">Información</div>
+            <sc-for list="{{compd.fields}}" as="f" hint-placeholder-count="6"><div style="margin-bottom:10px"><div style="font-size:12.5px;color:#6B7280">{{f.label}}</div><div style="font-size:13.5px;margin-top:2px">{{f.value}}</div></div></sc-for>
+            <div style="margin-top:4px;padding-top:12px;border-top:1px solid #F3F4F6"><div style="font-size:12.5px;color:#6B7280">Descripción</div><div style="font-size:13px;color:#374151;margin-top:4px">{{compd.description}}</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:16px"><div style="font-size:12px;color:#6B7280;font-weight:600;margin-bottom:6px">Clientes asociados</div><div style="font-size:20px;font-weight:700">{{compd.clientCount}}</div></div>
+              <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:16px"><div style="font-size:12px;color:#6B7280;font-weight:600;margin-bottom:6px">Valor de oportunidades</div><div style="font-size:20px;font-weight:700">{{compd.totalValueFmt}}</div></div>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:18px">
+              <div style="font-size:14px;font-weight:700;margin-bottom:12px">Clientes de {{compd.name}}</div>
+              <sc-for list="{{compd.clients}}" as="c" hint-placeholder-count="3">
+                <div onClick="{{c.onOpen}}" style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #F3F4F6;cursor:pointer">
+                  <div style="display:flex;align-items:center;gap:9px"><dc-import name="Avatar" person-name="{{c.fullName}}" size="28" hint-size="28,28"></dc-import><div style="font-size:13px;font-weight:600">{{c.fullName}}</div></div>
+                  <dc-import name="StatusBadge" stage="{{c.stage}}" hint-size="120,24"></dc-import>
+                </div>
+              </sc-for>
+              <sc-if value="{{compd.clientsEmpty}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#6B7280;padding:10px 0">Sin clientes asociados visibles.</div></sc-if>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{is.pipeline}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <div style="position:relative;flex:1;min-width:200px"><i data-lucide="search" width="15" height="15" style="position:absolute;left:10px;top:9px;color:#6B7280"></i>
+            <input value="{{pipelineSearch}}" onChange="{{setPipelineSearch}}" placeholder="Buscar cliente..." style="width:100%;padding:8px 10px 8px 32px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+          <sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+            <select value="{{pipelineOwner}}" onChange="{{setPipelineOwner}}" style="padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;background:#fff">
+              <option value="todos">Todos los comerciales</option>
+              <sc-for list="{{ownerOptions}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+            </select>
+          </sc-if>
+        </div>
+        <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px">
+          <sc-for list="{{pipeline.columns}}" as="col" hint-placeholder-count="6">
+            <div style="width:255px;flex-shrink:0;display:flex;flex-direction:column;background:#F3F4F6;border-radius:10px">
+              <div style="padding:12px 14px;border-bottom:1px solid #E5E7EB">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px"><span style="width:7px;height:7px;border-radius:50%;background:{{col.color}}"></span><span style="font-size:13px;font-weight:700">{{col.label}}</span><span style="font-size:12px;color:#6B7280">{{col.count}}</span></div>
+                <div style="font-size:12px;color:#6B7280">{{col.totalFmt}}</div>
+              </div>
+              <div style="padding:10px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;max-height:560px">
+                <sc-for list="{{col.cards}}" as="card" hint-placeholder-count="2">
+                  <div style="background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px;cursor:pointer" onClick="{{card.onOpen}}">
+                    <div style="font-size:13.5px;font-weight:600;margin-bottom:2px">{{card.fullName}}</div>
+                    <div style="font-size:12.5px;color:#6B7280;margin-bottom:8px">{{card.companyName}}</div>
+                    <div style="font-size:12px;color:#374151;margin-bottom:6px">{{card.service}}</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:700">{{card.valueFmt}}</span><span style="font-size:12px;color:#6B7280">{{card.ownerInitials}}</span></div>
+                    <sc-if value="{{card.hasNext}}" hint-placeholder-val="{{false}}"><div style="font-size:12px;color:{{card.nextColor}};font-weight:{{card.nextWeight}};margin-bottom:8px">Próx: {{card.nextFmt}}</div></sc-if>
+                    <select value="{{card.stage}}" onChange="{{card.onChangeStage}}" onClick="{{stopProp}}" style="width:100%;padding:5px 6px;border:1px solid #E5E7EB;border-radius:5px;font-size:12.5px;background:#FAFAFA">
+                      <sc-for list="{{stageOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.key}}">{{o.label}}</option></sc-for>
+                    </select>
+                  </div>
+                </sc-for>
+                <sc-if value="{{col.empty}}" hint-placeholder-val="{{false}}"><div style="font-size:12px;color:#6B7280;text-align:center;padding:14px 0">Sin oportunidades</div></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{is.followups}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:6px;margin-bottom:16px;background:#F3F4F6;padding:3px;border-radius:8px;width:fit-content">
+          <sc-for list="{{followupTabs}}" as="t" hint-placeholder-count="4">
+            <button onClick="{{t.onClick}}" style="border:none;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.label}} ({{t.count}})</button>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden"><div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:820px">
+            <thead><tr style="background:#FAFAFA;border-bottom:1px solid #E5E7EB">
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Cliente</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Empresa</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Fecha prevista</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Origen</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Comercial</th>
+              <th style="padding:10px 14px"></th>
+            </tr></thead>
+            <tbody>
+            <sc-for list="{{followupRows}}" as="f" hint-placeholder-count="4">
+              <tr style="border-bottom:1px solid #F3F4F6">
+                <td style="padding:10px 14px;font-weight:600;cursor:pointer" onClick="{{f.onOpenClient}}">{{f.clientName}}</td>
+                <td style="padding:10px 14px;color:#374151">{{f.companyName}}</td>
+                <td style="padding:10px 14px;color:{{f.dueColor}};font-weight:{{f.dueWeight}}">{{f.dueFmt}}</td>
+                <td style="padding:10px 14px;color:#374151">{{f.originLabel}}</td>
+                <td style="padding:10px 14px;color:#374151">{{f.ownerName}}</td>
+                <td style="padding:10px 14px">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <sc-if value="{{f.canComplete}}" hint-placeholder-val="{{true}}"><button onClick="{{f.onComplete}}" title="Completar" style="border:none;background:none;color:#15803D;cursor:pointer;padding:5px"><i data-lucide="check" width="15" height="15"></i></button></sc-if>
+                    <sc-if value="{{f.canComplete}}" hint-placeholder-val="{{true}}"><button onClick="{{f.onReschedule}}" title="Reprogramar" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="calendar-clock" width="15" height="15"></i></button></sc-if>
+                    <button onClick="{{f.onNewInteraction}}" title="Nueva interacción" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="message-square-plus" width="15" height="15"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <sc-if value="{{followupsEmpty}}" hint-placeholder-val="{{false}}"><div style="padding:40px;text-align:center;color:#6B7280;font-size:13px">No hay seguimientos en esta vista.</div></sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{is.stats}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:6px;margin-bottom:16px;background:#F3F4F6;padding:3px;border-radius:8px;width:fit-content">
+          <sc-for list="{{periodTabs}}" as="t" hint-placeholder-count="3">
+            <button onClick="{{t.onClick}}" style="border:none;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px" class="dl-kpi4">
+          <sc-for list="{{stats.kpis}}" as="k" hint-placeholder-count="6">
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:16px"><div style="font-size:12px;color:#6B7280;font-weight:600;margin-bottom:8px">{{k.label}}</div><div style="font-size:21px;font-weight:700">{{k.value}}</div></div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px" class="dl-two-col">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;flex-direction:column">
+            <div style="font-size:14px;font-weight:700;margin-bottom:20px">Evolución mensual de clientes</div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+            <div style="display:flex;align-items:flex-end;gap:16px;height:110px;border-bottom:1px solid #F3F4F6;padding-bottom:1px">
+              <sc-for list="{{dash.monthBars}}" as="m" hint-placeholder-count="6">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">
+                  <div style="font-size:12.5px;font-weight:700;color:#4338CA">{{m.count}}</div>
+                  <div style="width:100%;max-width:40px;background:linear-gradient(180deg,#A5B4FC,#C7D2FE);border-radius:5px 5px 0 0;height:{{m.heightPx}}px"></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:16px;margin-top:8px">
+              <sc-for list="{{dash.monthBars}}" as="m" hint-placeholder-count="6">
+                <div style="flex:1;text-align:center;font-size:12px;color:#6B7280">{{m.label}}</div>
+              </sc-for>
+            </div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:16px">Distribución por servicio</div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{stats.serviceDist}}" as="s" hint-placeholder-count="9">
+                <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:#374151">{{s.label}}</span><span style="color:#6B7280">{{s.count}}</span></div><div style="background:#F3F4F6;border-radius:4px;height:5px"><div style="background:#818CF8;height:100%;width:{{s.pct}}%;border-radius:4px"></div></div></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px;margin-bottom:16px">
+          <div style="font-size:14px;font-weight:700;margin-bottom:16px">Distribución por estado comercial</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{dash.stageDist}}" as="s" hint-placeholder-count="6">
+              <div><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span style="color:#374151;font-weight:600">{{s.label}}</span><span style="color:#6B7280">{{s.count}} · {{s.valueFmt}}</span></div><div style="background:#F3F4F6;border-radius:4px;height:6px"><div style="background:{{s.color}};height:100%;width:{{s.pct}}%"></div></div></div>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:14px">Rendimiento por comercial</div>
+            <table style="width:100%;border-collapse:collapse;font-size:13px">
+              <thead><tr style="border-bottom:1px solid #E5E7EB"><th style="text-align:left;padding:8px;font-size:12.5px;color:#6B7280">Comercial</th><th style="text-align:center;padding:8px;font-size:12.5px;color:#6B7280">Clientes</th><th style="text-align:center;padding:8px;font-size:12.5px;color:#6B7280">Ganadas</th><th style="text-align:right;padding:8px;font-size:12.5px;color:#6B7280">Valor ganado</th></tr></thead>
+              <tbody>
+              <sc-for list="{{stats.byRep}}" as="r" hint-placeholder-count="3">
+                <tr style="border-bottom:1px solid #F3F4F6"><td style="padding:9px 8px;font-weight:600">{{r.name}}</td><td style="padding:9px 8px;text-align:center">{{r.clientCount}}</td><td style="padding:9px 8px;text-align:center">{{r.wonCount}}</td><td style="padding:9px 8px;text-align:right;font-weight:600">{{r.wonValueFmt}}</td></tr>
+              </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{is.team}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px"><button onClick="{{goNewUser}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><i data-lucide="plus" width="14" height="14"></i>Nuevo comercial</button></div>
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden"><div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:800px">
+            <thead><tr style="background:#FAFAFA;border-bottom:1px solid #E5E7EB">
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Nombre</th>
+              <th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Rol</th>
+              <th style="text-align:center;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Estado</th>
+              <th style="text-align:center;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Clientes</th>
+              <th style="text-align:center;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Activas</th>
+              <th style="text-align:center;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Ganadas</th>
+              <th style="padding:10px 14px"></th>
+            </tr></thead>
+            <tbody>
+            <sc-for list="{{team.rows}}" as="u" hint-placeholder-count="4">
+              <tr style="border-bottom:1px solid #F3F4F6">
+                <td style="padding:10px 14px"><div style="display:flex;align-items:center;gap:9px"><dc-import name="Avatar" person-name="{{u.name}}" size="30" hint-size="30,30"></dc-import><div><div style="font-weight:600">{{u.name}}</div><div style="font-size:12.5px;color:#6B7280">{{u.email}}</div></div></div></td>
+                <td style="padding:10px 14px;color:#374151">{{u.roleLabel}}</td>
+                <td style="padding:10px 14px;text-align:center"><span style="padding:3px 9px;border-radius:5px;font-size:12.5px;font-weight:600;background:{{u.statusBg}};color:{{u.statusFg}}">{{u.statusLabel}}</span></td>
+                <td style="padding:10px 14px;text-align:center">{{u.clientCount}}</td>
+                <td style="padding:10px 14px;text-align:center">{{u.activeCount}}</td>
+                <td style="padding:10px 14px;text-align:center">{{u.wonCount}}</td>
+                <td style="padding:10px 14px">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <button onClick="{{u.onAssign}}" title="Asignar clientes" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="users-round" width="15" height="15"></i></button>
+                    <button onClick="{{u.onEdit}}" title="Editar" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:5px"><i data-lucide="pencil" width="15" height="15"></i></button>
+                    <button onClick="{{u.onToggle}}" title="{{u.toggleLabel}}" style="border:none;background:none;color:{{u.toggleColor}};cursor:pointer;padding:5px"><i data-lucide="{{u.toggleIcon}}" width="15" height="15"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+            </tbody>
+          </table>
+        </div></div>
+      </sc-if>
+
+      <sc-if value="{{is.settings}}" hint-placeholder-val="{{false}}">
+        <div style="max-width:520px;display:flex;flex-direction:column;gap:16px">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">Información personal</div>
+            <div style="margin-bottom:14px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Nombre</label><input value="{{settingsDraft.name}}" onChange="{{setSettingsName}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+            <div style="margin-bottom:14px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Email</label><input value="{{settingsDraft.email}}" onChange="{{setSettingsEmail}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+            <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Rol actual</label><div style="font-size:13.5px;padding:9px 10px;background:#F7F7F9;border-radius:7px;color:#6B7280">{{currentUser.roleLabel}}</div></div>
+            <div style="display:flex;justify-content:flex-end"><button onClick="{{saveSettings}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Guardar cambios</button></div>
+          </div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">Cambiar contraseña</div>
+            <div style="margin-bottom:12px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Contraseña actual</label><input type="password" value="{{pwDraft.current}}" onChange="{{setPwCurrent}}" style="width:100%;padding:9px 10px;border:1px solid {{pwBorderCurrent}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{pwDraft.errors.current}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{pwDraft.errors.current}}</div></sc-if></div>
+            <div style="margin-bottom:12px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Nueva contraseña</label><input type="password" value="{{pwDraft.next}}" onChange="{{setPwNext}}" style="width:100%;padding:9px 10px;border:1px solid {{pwBorderNext}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{pwDraft.errors.next}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{pwDraft.errors.next}}</div></sc-if></div>
+            <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Confirmar nueva contraseña</label><input type="password" value="{{pwDraft.confirm}}" onChange="{{setPwConfirm}}" style="width:100%;padding:9px 10px;border:1px solid {{pwBorderConfirm}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{pwDraft.errors.confirm}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{pwDraft.errors.confirm}}</div></sc-if></div>
+            <div style="display:flex;justify-content:flex-end"><button onClick="{{changePassword}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Actualizar contraseña</button></div>
+          </div>
+          <div style="background:#fff;border:1px solid #FECACA;border-radius:10px;padding:22px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:14px;font-weight:700">Cerrar sesión</div><div style="font-size:12.5px;color:#6B7280;margin-top:2px">Finaliza tu sesión actual en DevLead.</div></div>
+            <button onClick="{{logout}}" style="border:1px solid #FECACA;background:#fff;color:#DC2626;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Cerrar sesión</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{is.error403}}" hint-placeholder-val="{{false}}">
+        <div style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+          <div style="font-size:52px;font-weight:800;color:#C7D2FE;letter-spacing:-.02em">403</div>
+          <div style="font-size:18px;font-weight:700;margin-top:8px">Acceso denegado</div>
+          <div style="font-size:13.5px;color:#6B7280;margin-top:6px;max-width:360px">No tienes permisos para acceder a esta sección.</div>
+          <button onClick="{{goDashboard}}" style="margin-top:20px;background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer">Volver al dashboard</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{is.error404}}" hint-placeholder-val="{{false}}">
+        <div style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+          <div style="font-size:52px;font-weight:800;color:#C7D2FE;letter-spacing:-.02em">404</div>
+          <div style="font-size:18px;font-weight:700;margin-top:8px">Página no encontrada</div>
+          <div style="font-size:13.5px;color:#6B7280;margin-top:6px;max-width:360px">El contenido que buscas no existe o ha sido eliminado.</div>
+          <button onClick="{{goDashboard}}" style="margin-top:20px;background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer">Volver al dashboard</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{is.error500}}" hint-placeholder-val="{{false}}">
+        <div style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+          <div style="font-size:52px;font-weight:800;color:#C7D2FE;letter-spacing:-.02em">500</div>
+          <div style="font-size:18px;font-weight:700;margin-top:8px">Error interno</div>
+          <div style="font-size:13.5px;color:#6B7280;margin-top:6px;max-width:360px">Algo ha fallado en nuestro servidor. Inténtalo de nuevo más tarde.</div>
+          <button onClick="{{goDashboard}}" style="margin-top:20px;background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer">Volver al dashboard</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{is.designSystem}}" hint-placeholder-val="{{false}}">
+        <div style="max-width:1080px;display:flex;flex-direction:column;gap:16px">
+          <div style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:8px;padding:10px 14px;font-size:12.5px">Documentación visual interna. No forma parte de la navegación del producto final.</div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px">1. Paleta cromática</div>
+            <div style="font-size:12.5px;color:#6B7280;margin-bottom:16px">Grises de interfaz, color primario y colores de estado.</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#4F46E5"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Primario</div><div style="font-size:12px;color:#6B7280">#4F46E5</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#4338CA"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Primario hover</div><div style="font-size:12px;color:#6B7280">#4338CA</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#EEF2FF"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Primario claro</div><div style="font-size:12px;color:#6B7280">#EEF2FF</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#15161C"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Texto principal</div><div style="font-size:12px;color:#6B7280">#15161C</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#374151"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Texto cuerpo</div><div style="font-size:12px;color:#6B7280">#374151</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#6B7280"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Texto secundario</div><div style="font-size:12px;color:#6B7280">#6B7280</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#D1D5DB"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Borde input</div><div style="font-size:12px;color:#6B7280">#D1D5DB</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#E5E7EB"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Borde tarjeta</div><div style="font-size:12px;color:#6B7280">#E5E7EB</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#F3F4F6"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Divisor</div><div style="font-size:12px;color:#6B7280">#F3F4F6</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#F7F7F9"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Fondo app</div><div style="font-size:12px;color:#6B7280">#F7F7F9</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#15803D"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Éxito</div><div style="font-size:12px;color:#6B7280">#15803D</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#DC2626"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Error</div><div style="font-size:12px;color:#6B7280">#DC2626</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#D97706"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Advertencia</div><div style="font-size:12px;color:#6B7280">#D97706</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#2563EB"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Información</div><div style="font-size:12px;color:#6B7280">#2563EB</div></div>
+              <div><div style="height:48px;border-radius:7px;border:1px solid #E5E7EB;background:#7C3AED"></div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Negociación</div><div style="font-size:12px;color:#6B7280">#7C3AED</div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px">2. Tipografía</div>
+            <div style="font-size:12.5px;color:#6B7280;margin-bottom:16px">Inter, pesos 400 / 500 / 600 / 700 / 800. Tamaño mínimo de texto: 12px.</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">32px / 700</div><div style="font-size:32px;font-weight:700;letter-spacing:-.02em">Display (login)</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">22px / 700</div><div style="font-size:22px;font-weight:700">Título de formulario</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">19px / 700</div><div style="font-size:19px;font-weight:700">Encabezado de ficha</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">16.5px / 700</div><div style="font-size:16.5px;font-weight:700">Título de página</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">15px / 700</div><div style="font-size:15px;font-weight:700">Título de tarjeta / sección</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">14px / 400–600</div><div style="font-size:14px">Cuerpo de texto base</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">13.5px / 400–600</div><div style="font-size:13.5px">Inputs y botones</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">13px / 400–600</div><div style="font-size:13px">Texto de tabla</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">12.5px / 600</div><div style="font-size:12.5px;font-weight:600">Etiquetas de campo</div></div>
+              <div style="display:flex;align-items:baseline;gap:16px"><div style="width:140px;font-size:12px;color:#6B7280">12px / 600, upper</div><div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:#6B7280">Encabezado de tabla / meta</div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">3. Escala de espaciado</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{designSystemSpacing}}" as="sp" hint-placeholder-count="10">
+                <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;font-size:12px;color:#6B7280">{{sp.px}}px</div><div style="height:12px;background:#C7D2FE;border-radius:3px;width:{{sp.px}}px"></div></div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">4. Radios, bordes y sombras</div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+              <div><div style="width:64px;height:64px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:5px"></div><div style="font-size:12px;color:#6B7280;margin-top:6px">5px · badges</div></div>
+              <div><div style="width:64px;height:64px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:7px"></div><div style="font-size:12px;color:#6B7280;margin-top:6px">7px · inputs/botones</div></div>
+              <div><div style="width:64px;height:64px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px"></div><div style="font-size:12px;color:#6B7280;margin-top:6px">10px · tarjetas</div></div>
+              <div><div style="width:64px;height:64px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:50%"></div><div style="font-size:12px;color:#6B7280;margin-top:6px">50% · avatares</div></div>
+            </div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap">
+              <div style="background:#F7F7F9;border-radius:8px;padding:16px 24px;box-shadow:0 8px 24px rgba(0,0,0,.18)"><div style="font-size:12.5px;font-weight:600">Toast / overlay elevado</div><div style="font-size:12px;color:#6B7280">0 8px 24px rgba(0,0,0,.18)</div></div>
+              <div style="background:rgba(15,16,20,.45);border-radius:8px;padding:16px 24px;color:#fff"><div style="font-size:12.5px;font-weight:600">Fondo de modal</div><div style="font-size:12px;color:#D1D5DB">rgba(15,16,20,.45)</div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">5. Botones y estados</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <button style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600">Primario</button>
+              <button style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600">Secundario</button>
+              <button style="border:1px solid #FECACA;background:#fff;color:#DC2626;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600">Destructivo</button>
+              <button disabled style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;opacity:.45;cursor:not-allowed">Deshabilitado</button>
+              <button style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px"><i data-lucide="loader-2" width="14" height="14" style="animation:dl-spin .8s linear infinite"></i>Cargando...</button>
+              <button style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;outline:2px solid #4F46E5;outline-offset:1px">Foco visible</button>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">6. Formularios y validaciones</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="dl-form-grid">
+              <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Campo normal</label><input placeholder="Texto de ejemplo" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px"></input></div>
+              <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Campo en foco</label><input placeholder="Texto de ejemplo" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:2px solid #4F46E5;outline-offset:1px"></input></div>
+              <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Campo con error</label><input placeholder="Texto de ejemplo" style="width:100%;padding:9px 10px;border:1px solid #DC2626;border-radius:7px;font-size:13.5px"></input><div style="font-size:12.5px;color:#DC2626;margin-top:4px">Este campo es obligatorio.</div></div>
+              <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Campo deshabilitado</label><input placeholder="No editable" disabled style="width:100%;padding:9px 10px;border:1px solid #E5E7EB;border-radius:7px;font-size:13.5px;background:#F7F7F9;color:#9CA3AF"></input></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">7. Badges de estados comerciales</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <sc-for list="{{stageOptions}}" as="o" hint-placeholder-count="6"><dc-import name="StatusBadge" stage="{{o.key}}" hint-size="140,24"></dc-import></sc-for>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">8. Avatares</div>
+            <div style="display:flex;gap:16px;align-items:center">
+              <dc-import name="Avatar" person-name="Laura Méndez" size="28" hint-size="28,28"></dc-import>
+              <dc-import name="Avatar" person-name="Carlos Ibáñez" size="36" hint-size="36,36"></dc-import>
+              <dc-import name="Avatar" person-name="Marta Sanz" size="52" hint-size="52,52"></dc-import>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">9. Tablas y paginación</div>
+            <div style="border:1px solid #E5E7EB;border-radius:8px;overflow:hidden">
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <thead><tr style="background:#FAFAFA;border-bottom:1px solid #E5E7EB"><th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Columna</th><th style="text-align:left;padding:10px 14px;font-size:12.5px;color:#6B7280;font-weight:600;text-transform:uppercase">Valor</th></tr></thead>
+                <tbody><tr style="border-bottom:1px solid #F3F4F6"><td style="padding:10px 14px">Fila de ejemplo</td><td style="padding:10px 14px;color:#374151">Dato</td></tr></tbody>
+              </table>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid #F3F4F6"><div style="font-size:12.5px;color:#6B7280">Mostrando 1–8 de 16</div><div style="display:flex;gap:6px"><button style="border:1px solid #E5E7EB;background:#fff;border-radius:6px;padding:5px 9px"><i data-lucide="chevron-left" width="15" height="15"></i></button><button style="border:1px solid #E5E7EB;background:#fff;border-radius:6px;padding:5px 9px"><i data-lucide="chevron-right" width="15" height="15"></i></button></div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">10. Tarjetas de estadísticas</div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap">
+              <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:16px;width:180px"><div style="font-size:12px;color:#6B7280;font-weight:600;margin-bottom:8px">Clientes totales</div><div style="font-size:22px;font-weight:700;letter-spacing:-.01em">16</div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">11. Tarjetas del pipeline</div>
+            <div style="width:255px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px">
+              <div style="font-size:13.5px;font-weight:600;margin-bottom:2px">Cliente de ejemplo</div>
+              <div style="font-size:12.5px;color:#6B7280;margin-bottom:8px">Empresa S.L.</div>
+              <div style="font-size:12px;color:#374151;margin-bottom:6px">Servicio</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:700">9.200 €</span><span style="font-size:12px;color:#6B7280">CI</span></div>
+              <div style="font-size:12px;color:#4F46E5;font-weight:700;margin-bottom:8px">Próx: 25/11/2026</div>
+              <select style="width:100%;padding:5px 6px;border:1px solid #E5E7EB;border-radius:5px;font-size:12.5px;background:#FAFAFA"><option>En negociación</option></select>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">12. Timelines</div>
+            <div style="display:flex;gap:12px">
+              <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:30px;height:30px;border-radius:50%;background:#EEF2FF;display:flex;align-items:center;justify-content:center;color:#4F46E5"><i data-lucide="phone" width="15" height="15"></i></div><div style="width:1px;flex:1;background:#E5E7EB;margin-top:2px"></div></div>
+              <div><div><span style="font-size:13px;font-weight:600">Llamada telefónica</span><span style="font-size:12.5px;color:#6B7280;margin-left:8px">25/11/2026 · Carlos Ibáñez</span></div><div style="font-size:13px;color:#374151;margin-top:4px">Descripción de la interacción registrada.</div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">13. Modales</div>
+            <div style="background:#F7F7F9;border-radius:10px;padding:24px;display:flex;justify-content:center">
+              <div style="background:#fff;border-radius:10px;padding:22px;width:320px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
+                <div style="font-size:15.5px;font-weight:700;margin-bottom:8px">Título del modal</div>
+                <div style="font-size:13.5px;color:#6B7280;margin-bottom:20px">Contenido de ejemplo del cuerpo del modal.</div>
+                <div style="display:flex;gap:10px;justify-content:flex-end">
+                  <button style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600">Cancelar</button>
+                  <button style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600">Confirmar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">14. Menús desplegables</div>
+            <select style="padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;background:#fff;max-width:240px"><option>Opción seleccionada</option><option>Otra opción</option></select>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">15. Toasts y alertas</div>
+            <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+              <div style="background:#15803D;color:#fff;padding:12px 18px;border-radius:8px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px"><i data-lucide="check-circle-2" width="16" height="16"></i>Acción completada correctamente.</div>
+              <div style="display:flex;align-items:center;gap:8px;background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;border-radius:8px;padding:10px 12px;font-size:13px"><i data-lucide="alert-circle" width="16" height="16"></i>Mensaje de error de validación.</div>
+              <div style="display:flex;gap:8px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:8px;padding:10px 12px;font-size:12.5px"><i data-lucide="alert-triangle" width="16" height="16"></i>Mensaje de advertencia.</div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">16. Estados vacíos</div>
+            <div style="border:1px solid #E5E7EB;border-radius:10px;padding:48px 24px;text-align:center">
+              <i data-lucide="search-x" width="32" height="32" style="color:#D1D5DB;margin-bottom:12px"></i>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px">Sin resultados</div>
+              <div style="font-size:13px;color:#6B7280">No se han encontrado coincidencias.</div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">17. Estados de error</div>
+            <div style="display:flex;gap:20px;flex-wrap:wrap">
+              <div style="text-align:center"><div style="font-size:32px;font-weight:800;color:#C7D2FE">403</div><div style="font-size:12.5px;color:#6B7280">Acceso denegado</div></div>
+              <div style="text-align:center"><div style="font-size:32px;font-weight:800;color:#C7D2FE">404</div><div style="font-size:12.5px;color:#6B7280">No encontrado</div></div>
+              <div style="text-align:center"><div style="font-size:32px;font-weight:800;color:#C7D2FE">500</div><div style="font-size:12.5px;color:#6B7280">Error interno</div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:22px">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px">18. Foco y elementos deshabilitados</div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+              <input value="Elemento con foco" readOnly style="padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:2px solid #4F46E5;outline-offset:1px"></input>
+              <input value="Elemento deshabilitado" disabled style="padding:9px 10px;border:1px solid #E5E7EB;border-radius:7px;font-size:13.5px;background:#F7F7F9;color:#9CA3AF"></input>
+              <button disabled style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;opacity:.45;cursor:not-allowed">Botón deshabilitado</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{hasClientForm}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);z-index:300" onClick="{{cf.onCancel}}">
+    <div onClick="{{stopProp}}" style="position:absolute;top:0;right:0;height:100%;width:480px;max-width:92vw;background:#fff;box-shadow:-8px 0 32px rgba(0,0,0,.18);display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:20px 24px;border-bottom:1px solid #F3F4F6;flex-shrink:0">
+        <div style="font-size:16px;font-weight:700">{{cf.title}}</div>
+        <button onClick="{{cf.onCancel}}" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:4px"><i data-lucide="x" width="18" height="18"></i></button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px 24px">
+      <div style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px">Datos personales</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px" class="dl-form-grid">
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Nombre *</label><input value="{{cf.data.firstName}}" onChange="{{cf.setFirstName}}" style="width:100%;padding:9px 10px;border:1px solid {{cf.borderFirstName}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{cf.errors.firstName}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{cf.errors.firstName}}</div></sc-if></div>
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Apellidos *</label><input value="{{cf.data.lastName}}" onChange="{{cf.setLastName}}" style="width:100%;padding:9px 10px;border:1px solid {{cf.borderLastName}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{cf.errors.lastName}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{cf.errors.lastName}}</div></sc-if></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px;margin-top:8px" class="dl-form-grid">
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Email *</label><input value="{{cf.data.email}}" onChange="{{cf.setEmail}}" style="width:100%;padding:9px 10px;border:1px solid {{cf.borderEmail}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{cf.errors.email}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{cf.errors.email}}</div></sc-if></div>
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Teléfono</label><input value="{{cf.data.phone}}" onChange="{{cf.setPhone}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+      </div>
+      <div style="margin-top:8px;margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Cargo</label><input value="{{cf.data.position}}" onChange="{{cf.setPosition}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+
+      <div style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px">Empresa</div>
+      <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Empresa asociada (opcional)</label>
+        <select value="{{cf.data.companyId}}" onChange="{{cf.setCompanyId}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;background:#fff">
+          <option value="">Sin empresa asociada</option>
+          <sc-for list="{{companyOptions}}" as="o" hint-placeholder-count="7"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+        </select>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px">Información comercial</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px" class="dl-form-grid">
+        <sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Comercial responsable *</label>
+          <select value="{{cf.data.assignedTo}}" onChange="{{cf.setAssignedTo}}" style="width:100%;padding:9px 10px;border:1px solid {{cf.borderAssignedTo}};border-radius:7px;font-size:13.5px;background:#fff">
+            <option value="">Selecciona...</option>
+            <sc-for list="{{assignableOwnerOptions}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+          </select>
+          <sc-if value="{{cf.errors.assignedTo}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{cf.errors.assignedTo}}</div></sc-if>
+        </div>
+        </sc-if>
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Estado comercial *</label>
+          <select value="{{cf.data.stage}}" onChange="{{cf.setStage}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;background:#fff">
+            <sc-for list="{{stageOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.key}}">{{o.label}}</option></sc-for>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px" class="dl-form-grid">
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Servicio de interés *</label>
+          <select value="{{cf.data.service}}" onChange="{{cf.setService}}" style="width:100%;padding:9px 10px;border:1px solid {{cf.borderService}};border-radius:7px;font-size:13.5px;background:#fff">
+            <option value="">Selecciona...</option>
+            <sc-for list="{{serviceOptions}}" as="o" hint-placeholder-count="9"><option value="{{o}}">{{o}}</option></sc-for>
+          </select>
+          <sc-if value="{{cf.errors.service}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{cf.errors.service}}</div></sc-if>
+        </div>
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Valor estimado (€)</label><input type="number" value="{{cf.data.value}}" onChange="{{cf.setValue}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+      </div>
+      <div style="margin-bottom:20px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Observaciones</label><textarea value="{{cf.data.notes}}" onChange="{{cf.setNotes}}" rows="3" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none;resize:vertical;font-family:inherit"></textarea></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #F3F4F6;padding:16px 24px;flex-shrink:0">
+        <button onClick="{{cf.onCancel}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{cf.onSave}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:9px 18px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px">
+          <sc-if value="{{saving}}" hint-placeholder-val="{{false}}"><i data-lucide="loader-2" width="14" height="14" style="animation:dl-spin .8s linear infinite"></i></sc-if>Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{hasCompanyForm}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);z-index:300" onClick="{{compf.onCancel}}">
+    <div onClick="{{stopProp}}" style="position:absolute;top:0;right:0;height:100%;width:480px;max-width:92vw;background:#fff;box-shadow:-8px 0 32px rgba(0,0,0,.18);display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:20px 24px;border-bottom:1px solid #F3F4F6;flex-shrink:0">
+        <div style="font-size:16px;font-weight:700">{{compf.title}}</div>
+        <button onClick="{{compf.onCancel}}" style="border:none;background:none;color:#6B7280;cursor:pointer;padding:4px"><i data-lucide="x" width="18" height="18"></i></button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px 24px">
+      <div style="margin-bottom:14px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Nombre *</label><input value="{{compf.data.name}}" onChange="{{compf.setName}}" style="width:100%;padding:9px 10px;border:1px solid {{compf.borderName}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{compf.errors.name}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{compf.errors.name}}</div></sc-if></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px" class="dl-form-grid">
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Sector *</label><input value="{{compf.data.sector}}" onChange="{{compf.setSector}}" style="width:100%;padding:9px 10px;border:1px solid {{compf.borderSector}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{compf.errors.sector}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{compf.errors.sector}}</div></sc-if></div>
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Sitio web</label><input value="{{compf.data.website}}" onChange="{{compf.setWebsite}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px" class="dl-form-grid">
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Email corporativo</label><input value="{{compf.data.email}}" onChange="{{compf.setEmail}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Teléfono</label><input value="{{compf.data.phone}}" onChange="{{compf.setPhone}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+      </div>
+      <div style="margin-bottom:14px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Dirección</label><input value="{{compf.data.address}}" onChange="{{compf.setAddress}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none"></input></div>
+      <div style="margin-bottom:20px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Descripción</label><textarea value="{{compf.data.description}}" onChange="{{compf.setDescription}}" rows="3" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;outline:none;resize:vertical;font-family:inherit"></textarea></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #F3F4F6;padding:16px 24px;flex-shrink:0">
+        <button onClick="{{compf.onCancel}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{compf.onSave}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:9px 18px;font-size:13.5px;font-weight:600;cursor:pointer">Guardar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isConfirmDeleteCompany}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:380px;max-width:92vw;max-height:90vh;overflow-y:auto">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:8px">Eliminar empresa</div>
+      <div style="font-size:13.5px;color:#6B7280;margin-bottom:20px">Esta acción no se puede deshacer.</div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{confirmDeleteCompany}}" style="background:#DC2626;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isReschedule}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:360px;max-width:92vw;max-height:90vh;overflow-y:auto">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:16px">Reprogramar seguimiento</div>
+      <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Nueva fecha</label>
+      <input type="date" value="{{modal.date}}" onChange="{{setRescheduleDate}}" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;margin-bottom:18px;outline:none"></input>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{saveReschedule}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Guardar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isUserForm}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:400px;max-width:92vw;max-height:90vh;overflow-y:auto">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:16px">{{modal.title}}</div>
+      <div style="margin-bottom:12px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Nombre *</label><input value="{{modal.data.name}}" onChange="{{setUserFormName}}" style="width:100%;padding:9px 10px;border:1px solid {{modal.borderName}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{modal.errors.name}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{modal.errors.name}}</div></sc-if></div>
+      <div style="margin-bottom:12px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Email *</label><input value="{{modal.data.email}}" onChange="{{setUserFormEmail}}" style="width:100%;padding:9px 10px;border:1px solid {{modal.borderEmail}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{modal.errors.email}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{modal.errors.email}}</div></sc-if></div>
+      <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Rol</label>
+        <select value="{{modal.data.role}}" onChange="{{setUserFormRole}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;background:#fff">
+          <option value="comercial">Comercial</option><option value="admin">Administrador</option>
+        </select>
+      </div>
+      <sc-if value="{{modal.isCreate}}" hint-placeholder-val="{{true}}">
+      <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Contraseña inicial *</label><input type="password" value="{{modal.data.password}}" onChange="{{setUserFormPassword}}" style="width:100%;padding:9px 10px;border:1px solid {{modal.borderPassword}};border-radius:7px;font-size:13.5px;outline:none"></input><sc-if value="{{modal.errors.password}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{modal.errors.password}}</div></sc-if></div>
+      </sc-if>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{saveUserForm}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Guardar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isConfirmToggleUser}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:380px;max-width:92vw;max-height:90vh;overflow-y:auto">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:8px">{{modal.toggleTitle}}</div>
+      <sc-if value="{{modal.toggleWarning}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:8px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:14px"><i data-lucide="alert-triangle" width="16" height="16" style="flex-shrink:0"></i>{{modal.toggleWarningText}}</div>
+      </sc-if>
+      <div style="font-size:13.5px;color:#6B7280;margin-bottom:20px">{{modal.toggleText}}</div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{confirmToggleUser}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isAssign}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:420px;max-width:92vw;max-height:80vh;display:flex;flex-direction:column">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:14px">Asignar clientes a {{modal.userName}}</div>
+      <div style="overflow-y:auto;flex:1;margin-bottom:16px">
+        <sc-for list="{{modal.clientChecks}}" as="c" hint-placeholder-count="6">
+          <label style="display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #F3F4F6;cursor:pointer">
+            <input type="checkbox" checked="{{c.checked}}" onChange="{{c.onToggle}}"></input>
+            <span style="font-size:13px">{{c.name}}</span>
+          </label>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{saveAssign}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Guardar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;bottom:22px;right:22px;background:#15803D;color:#fff;padding:12px 18px;border-radius:8px;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px;z-index:200;animation:dl-toast .2s ease">
+    <i data-lucide="check-circle-2" width="16" height="16"></i>{{toast.message}}
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isConfirmDeleteClient}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:380px;max-width:92vw;max-height:90vh;overflow-y:auto">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:8px">Eliminar cliente</div>
+      <div style="font-size:13.5px;color:#6B7280;margin-bottom:20px">Esta acción no se puede deshacer. Se eliminará el cliente y su historial de interacciones.</div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{confirmDeleteClient}}" style="background:#DC2626;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isInteraction}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:460px;max-width:92vw;max-height:90vh;overflow-y:auto">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:16px">{{modal.title}}</div>
+      <sc-if value="{{modal.showClientSelect}}" hint-placeholder-val="{{true}}">
+        <div style="margin-bottom:12px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Cliente *</label>
+          <select value="{{modal.data.clientId}}" onChange="{{setModalClientId}}" disabled="{{modal.lockClient}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;background:#fff">
+            <option value="">Selecciona...</option>
+            <sc-for list="{{clientOptions}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+          </select>
+        </div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px" class="dl-form-grid">
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Tipo *</label>
+          <select value="{{modal.data.type}}" onChange="{{setModalType}}" style="width:100%;padding:9px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13.5px;background:#fff">
+            <sc-for list="{{interactionTypeOptions}}" as="o" hint-placeholder-count="5"><option value="{{o.key}}">{{o.label}}</option></sc-for>
+          </select>
+        </div>
+        <div><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Fecha y hora *</label><input type="datetime-local" value="{{modal.data.date}}" onChange="{{setModalDate}}" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;outline:none"></input></div>
+      </div>
+      <div style="margin-bottom:12px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Descripción *</label><textarea value="{{modal.data.description}}" onChange="{{setModalDescription}}" rows="3" style="width:100%;padding:9px 10px;border:1px solid {{modal.borderDescription}};border-radius:7px;font-size:13.5px;outline:none;resize:vertical;font-family:inherit"></textarea>
+        <sc-if value="{{modal.errors.description}}" hint-placeholder-val="{{false}}"><div style="font-size:12.5px;color:#DC2626;margin-top:4px">{{modal.errors.description}}</div></sc-if>
+      </div>
+      <div style="margin-bottom:18px"><label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">Próxima fecha de contacto (opcional)</label><input type="date" value="{{modal.data.nextDate}}" onChange="{{setModalNextDate}}" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:7px;font-size:13px;outline:none"></input></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{saveInteraction}}" style="background:#4F46E5;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-size:13.5px;font-weight:600;cursor:pointer">Guardar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{modal.isConfirmDeleteInteraction}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;background:rgba(15,16,20,.45);display:flex;align-items:center;justify-content:center;z-index:300" onClick="{{closeModal}}">
+    <div onClick="{{stopProp}}" style="background:#fff;border-radius:10px;padding:22px;width:380px;max-width:92vw;max-height:90vh;overflow-y:auto">
+      <div style="font-size:15.5px;font-weight:700;margin-bottom:8px">Eliminar interacción</div>
+      <div style="font-size:13.5px;color:#6B7280;margin-bottom:20px">¿Seguro que quieres eliminar este registro del historial?</div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button onClick="{{closeModal}}" style="border:1px solid #D1D5DB;background:#fff;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onClick="{{confirmDeleteInteraction}}" style="background:#DC2626;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TODAY_STR = '2026-11-25';
+const PAGE_SIZE = 8;
+const STAGE_ORDER = ['nuevo','contactado','negociacion','propuesta','ganado','perdido'];
+const STAGE_META = {
+  nuevo: { label: 'Nuevo contacto', color: '#6B7280', bg: '#F3F4F6' },
+  contactado: { label: 'Contactado', color: '#2563EB', bg: '#EFF6FF' },
+  negociacion: { label: 'En negociación', color: '#7C3AED', bg: '#F5F3FF' },
+  propuesta: { label: 'Propuesta enviada', color: '#D97706', bg: '#FFFBEB' },
+  ganado: { label: 'Ganado', color: '#15803D', bg: '#F0FDF4' },
+  perdido: { label: 'Perdido', color: '#DC2626', bg: '#FEF2F2' },
+};
+const SERVICES = ['Desarrollo web','Comercio electrónico','Aplicación web','Aplicación móvil','Rediseño web','Mantenimiento','Consultoría tecnológica','SEO','Otros'];
+const INTERACTION_TYPES = [
+  { key: 'llamada', label: 'Llamada telefónica', icon: 'phone' },
+  { key: 'email', label: 'Correo electrónico', icon: 'mail' },
+  { key: 'reunion', label: 'Reunión', icon: 'users' },
+  { key: 'videollamada', label: 'Videollamada', icon: 'video' },
+  { key: 'nota', label: 'Nota interna', icon: 'file-text' },
+];
+const INTERACTION_META = {};
+INTERACTION_TYPES.forEach(t => INTERACTION_META[t.key] = t);
+const MONTH_LABELS = { '2026-06':'Jun', '2026-07':'Jul', '2026-08':'Ago', '2026-09':'Sep', '2026-10':'Oct', '2026-11':'Nov' };
+
+const USERS = [
+  { id:1, name:'Laura Méndez', email:'laura.mendez@vortexdigital.es', role:'admin', active:true },
+  { id:2, name:'Carlos Ibáñez', email:'carlos.ibanez@vortexdigital.es', role:'comercial', active:true },
+  { id:3, name:'Marta Sanz', email:'marta.sanz@vortexdigital.es', role:'comercial', active:true },
+  { id:4, name:'David Roca', email:'david.roca@vortexdigital.es', role:'comercial', active:false },
+];
+
+const COMPANIES = [
+  { id:1, name:'Nórdica Muebles', sector:'Retail y e-commerce', website:'nordicamuebles.es', email:'info@nordicamuebles.es', phone:'963 221 440', address:'Av. del Mueble 12, Valencia', ownerId:3, description:'Cadena de mobiliario nórdico con tienda física y venta online en expansión.' },
+  { id:2, name:'Clínica Dentalia', sector:'Salud', website:'dentalia-clinica.es', email:'contacto@dentalia-clinica.es', phone:'961 884 220', address:'Calle Colón 45, Valencia', ownerId:2, description:'Clínica dental con tres centros que busca digitalizar la gestión de citas.' },
+  { id:3, name:'Ferretería Soler', sector:'Retail', website:'ferreteriasoler.com', email:'hola@ferreteriasoler.com', phone:'962 103 887', address:'Polígono Industrial Sur, Alaquàs', ownerId:4, description:'Distribuidora de ferretería industrial con una red de clientes B2B.' },
+  { id:4, name:'Academia Code&Co', sector:'Educación', website:'codeandco.academy', email:'info@codeandco.academy', phone:'963 440 112', address:'Calle Náquera 8, Valencia', ownerId:2, description:'Academia de formación tecnológica para profesionales en activo.' },
+  { id:5, name:'Rutas Valencia', sector:'Turismo', website:'rutasvalencia.com', email:'reservas@rutasvalencia.com', phone:'964 221 005', address:'Paseo Marítimo 20, Valencia', ownerId:3, description:'Operador turístico especializado en rutas guiadas por la Comunidad Valenciana.' },
+  { id:6, name:'BioFarma Labs', sector:'Salud y farmacéutica', website:'biofarmalabs.es', email:'contacto@biofarmalabs.es', phone:'961 772 340', address:'Parc Científic, Paterna', ownerId:4, description:'Laboratorio farmacéutico con necesidades de consultoría en infraestructura de datos.' },
+  { id:7, name:'Hostal Mediterráneo', sector:'Hostelería', website:'hostalmediterraneo.es', email:'reservas@hostalmediterraneo.es', phone:'965 330 210', address:'Calle del Mar 3, Valencia', ownerId:3, description:'Hostal boutique de gestión familiar con 24 habitaciones.' },
+];
+
+const CLIENTS = [
+  { id:1, firstName:'Elena', lastName:'Torres', email:'elena.torres@nordicamuebles.es', phone:'622 104 558', position:'Directora de Marketing', companyId:1, service:'Comercio electrónico', value:18500, stage:'contactado', assignedTo:2, createdAt:'2026-09-02', lastContact:'2026-11-18', notes:'Quiere relanzar la tienda online antes de campaña de Navidad.' },
+  { id:2, firstName:'Jordi', lastName:'Pla', email:'jordi.pla@dentalia-clinica.es', phone:'611 220 334', position:'Gerente', companyId:2, service:'Aplicación web', value:9200, stage:'negociacion', assignedTo:2, createdAt:'2026-08-14', lastContact:'2026-11-20', notes:'Negociando el alcance final del sistema de citas online.' },
+  { id:3, firstName:'Marina', lastName:'López', email:'marina.lopez@ferreteriasoler.com', phone:'699 330 221', position:'Responsable IT', companyId:3, service:'Rediseño web', value:6400, stage:'propuesta', assignedTo:4, createdAt:'2026-07-30', lastContact:'2026-11-21', notes:'Propuesta enviada, a la espera de validación de dirección.' },
+  { id:4, firstName:'Hugo', lastName:'Castillo', email:'hugo.castillo@codeandco.academy', phone:'688 221 004', position:'Director Académico', companyId:4, service:'Desarrollo web', value:24000, stage:'ganado', assignedTo:2, createdAt:'2026-06-10', lastContact:'2026-10-28', notes:'Proyecto de plataforma de cursos firmado, en desarrollo.' },
+  { id:5, firstName:'Paula', lastName:'Vidal', email:'paula.vidal@rutasvalencia.com', phone:'633 882 110', position:'Responsable Digital', companyId:5, service:'SEO', value:3200, stage:'contactado', assignedTo:3, createdAt:'2026-10-05', lastContact:'2026-11-19', notes:'Interesada en mejorar el posicionamiento de cara a temporada alta.' },
+  { id:6, firstName:'Álvaro', lastName:'Nieto', email:'alvaro.nieto@biofarmalabs.es', phone:'644 552 990', position:'CTO', companyId:6, service:'Consultoría tecnológica', value:15800, stage:'negociacion', assignedTo:4, createdAt:'2026-09-21', lastContact:'2026-11-17', notes:'Evaluando el alcance de la auditoría de infraestructura.' },
+  { id:7, firstName:'Cristina', lastName:'Suárez', email:'cristina.suarez@hostalmediterraneo.es', phone:'655 221 774', position:'Gerente', companyId:7, service:'Mantenimiento', value:2400, stage:'perdido', assignedTo:2, createdAt:'2026-05-12', lastContact:'2026-09-30', notes:'Optó por otro proveedor por precio.' },
+  { id:8, firstName:'Rubén', lastName:'Gallardo', email:'ruben.gallardo@gmail.com', phone:'677 903 221', position:'Fundador', companyId:null, service:'Aplicación móvil', value:32000, stage:'propuesta', assignedTo:2, createdAt:'2026-10-18', lastContact:'2026-11-22', notes:'Startup de delivery local, muy interesados tras la demo.' },
+  { id:9, firstName:'Sara', lastName:'Molina', email:'sara.molina@nordicamuebles.es', phone:'611 774 229', position:'Directora Ecommerce', companyId:1, service:'Mantenimiento', value:4800, stage:'ganado', assignedTo:2, createdAt:'2026-04-02', lastContact:'2026-10-05', notes:'Contrato de mantenimiento anual renovado.' },
+  { id:10, firstName:'Iván', lastName:'Reyes', email:'ivan.reyes@dentalia-clinica.es', phone:'622 441 885', position:'Socio', companyId:2, service:'Rediseño web', value:7600, stage:'nuevo', assignedTo:3, createdAt:'2026-11-10', lastContact:'2026-11-10', notes:'Primer contacto, pendiente de reunión de descubrimiento.' },
+  { id:11, firstName:'Noelia', lastName:'Campos', email:'noelia.campos@ferreteriasoler.com', phone:'699 102 774', position:'Responsable de Compras', companyId:3, service:'Consultoría tecnológica', value:5100, stage:'nuevo', assignedTo:4, createdAt:'2026-11-15', lastContact:'2026-11-15', notes:'Solicita información sobre digitalización de inventario.' },
+  { id:12, firstName:'Diego', lastName:'Herrero', email:'diego.herrero@startupnova.io', phone:'633 221 009', position:'CEO', companyId:null, service:'Aplicación web', value:41000, stage:'negociacion', assignedTo:2, createdAt:'2026-08-28', lastContact:'2026-11-19', notes:'Plataforma SaaS, en negociación de alcance y presupuesto.' },
+  { id:13, firstName:'Lucía', lastName:'Esteban', email:'lucia.esteban@biofarmalabs.es', phone:'644 338 220', position:'Directora de Operaciones', companyId:6, service:'SEO', value:2900, stage:'contactado', assignedTo:4, createdAt:'2026-10-30', lastContact:'2026-11-20', notes:'Quiere mejorar la visibilidad de la web corporativa.' },
+  { id:14, firstName:'Pablo', lastName:'Vega', email:'pablo.vega@rutasvalencia.com', phone:'655 998 112', position:'Responsable Comercial', companyId:5, service:'Otros', value:1800, stage:'perdido', assignedTo:3, createdAt:'2026-06-22', lastContact:'2026-09-15', notes:'Proyecto pospuesto sin presupuesto asignado.' },
+  { id:15, firstName:'Carmen', lastName:'Ojeda', email:'carmen.ojeda@hostalmediterraneo.es', phone:'611 229 884', position:'Gerente', companyId:7, service:'Comercio electrónico', value:11200, stage:'propuesta', assignedTo:2, createdAt:'2026-09-30', lastContact:'2026-11-16', notes:'Propuesta de motor de reservas enviada, a la espera de respuesta.' },
+  { id:16, firstName:'Tomás', lastName:'Bravo', email:'tomas.bravo@codeandco.academy', phone:'622 774 103', position:'Coordinador TI', companyId:4, service:'Aplicación móvil', value:19500, stage:'nuevo', assignedTo:2, createdAt:'2026-11-20', lastContact:'2026-11-20', notes:'Interesados en una app móvil para seguimiento de alumnos.' },
+];
+
+const INTERACTIONS = [
+  { id:1, clientId:2, type:'llamada', date:'2026-08-14T10:00', author:'Carlos Ibáñez', description:'Primer contacto telefónico, interesados en digitalizar la gestión de citas.', nextDate:'2026-08-22' },
+  { id:2, clientId:2, type:'email', date:'2026-08-22T09:30', author:'Carlos Ibáñez', description:'Envío de propuesta inicial de funcionalidades para el sistema de citas.', nextDate:'2026-09-10' },
+  { id:3, clientId:2, type:'reunion', date:'2026-09-10T11:00', author:'Carlos Ibáñez', description:'Reunión presencial en la clínica para revisar el flujo de reservas.', nextDate:'2026-10-16' },
+  { id:4, clientId:2, type:'videollamada', date:'2026-10-16T16:00', author:'Carlos Ibáñez', description:'Demostración del prototipo de la app de citas online.', nextDate:'2026-11-23' },
+  { id:5, clientId:2, type:'nota', date:'2026-11-20T09:00', author:'Carlos Ibáñez', description:'El cliente solicita ajustar el presupuesto. Pendiente de reunión de cierre.', nextDate:'2026-11-23' },
+  { id:6, clientId:1, type:'llamada', date:'2026-09-02T12:00', author:'Carlos Ibáñez', description:'Contacto inicial, interés en renovar la tienda online.', nextDate:'2026-10-05' },
+  { id:7, clientId:1, type:'email', date:'2026-10-05T10:15', author:'Carlos Ibáñez', description:'Envío de presupuesto para la nueva tienda online.', nextDate:'2026-11-18' },
+  { id:8, clientId:1, type:'reunion', date:'2026-11-18T10:00', author:'Carlos Ibáñez', description:'Reunión de seguimiento para revisar el catálogo de productos.', nextDate:'2026-11-27' },
+  { id:9, clientId:3, type:'llamada', date:'2026-07-30T09:00', author:'David Roca', description:'Primer contacto, la ferretería quiere modernizar su web corporativa.', nextDate:'2026-10-02' },
+  { id:10, clientId:3, type:'email', date:'2026-10-02T11:30', author:'David Roca', description:'Propuesta de rediseño web enviada.', nextDate:'2026-11-21' },
+  { id:11, clientId:3, type:'nota', date:'2026-11-21T09:00', author:'David Roca', description:'El cliente está revisando la propuesta con dirección.', nextDate:'2026-12-02' },
+  { id:12, clientId:6, type:'reunion', date:'2026-09-21T10:00', author:'David Roca', description:'Kickoff de la consultoría de arquitectura de datos.', nextDate:'2026-10-30' },
+  { id:13, clientId:6, type:'llamada', date:'2026-11-17T12:00', author:'David Roca', description:'Revisión de los hallazgos técnicos de la auditoría.', nextDate:'2026-11-23' },
+  { id:14, clientId:8, type:'email', date:'2026-10-18T09:00', author:'Carlos Ibáñez', description:'Solicitud de presupuesto para una app de delivery local.', nextDate:'2026-11-01' },
+  { id:15, clientId:8, type:'videollamada', date:'2026-11-22T17:00', author:'Carlos Ibáñez', description:'Demostración de los wireframes de la aplicación.', nextDate:'2026-11-25' },
+  { id:16, clientId:4, type:'llamada', date:'2026-06-10T09:00', author:'Carlos Ibáñez', description:'Interés en una nueva plataforma de cursos online.', nextDate:'2026-07-02' },
+  { id:17, clientId:4, type:'reunion', date:'2026-07-02T10:00', author:'Carlos Ibáñez', description:'Presentación de la propuesta técnica y comercial.', nextDate:'2026-07-20' },
+  { id:18, clientId:4, type:'reunion', date:'2026-10-28T10:00', author:'Carlos Ibáñez', description:'Firma del contrato y kickoff del proyecto.', nextDate:'' },
+  { id:19, clientId:7, type:'llamada', date:'2026-05-12T09:00', author:'Carlos Ibáñez', description:'Contacto inicial sobre un servicio de mantenimiento web.', nextDate:'2026-06-01' },
+  { id:20, clientId:7, type:'email', date:'2026-09-20T09:00', author:'Carlos Ibáñez', description:'El cliente informa que ha optado por otro proveedor.', nextDate:'' },
+  { id:21, clientId:10, type:'llamada', date:'2026-11-10T10:00', author:'Marta Sanz', description:'Contacto inicial, interesado en renovar la imagen web de la clínica.', nextDate:'2026-11-28' },
+  { id:22, clientId:11, type:'nota', date:'2026-11-15T09:00', author:'David Roca', description:'Solicita información sobre consultoría de gestión de inventario.', nextDate:'2026-11-25' },
+  { id:23, clientId:12, type:'reunion', date:'2026-08-28T10:00', author:'Carlos Ibáñez', description:'Presentación de la propuesta para la plataforma SaaS.', nextDate:'2026-09-15' },
+  { id:24, clientId:12, type:'email', date:'2026-11-19T09:00', author:'Carlos Ibáñez', description:'Negociación del alcance y el presupuesto final.', nextDate:'2026-11-29' },
+  { id:25, clientId:13, type:'llamada', date:'2026-10-30T09:00', author:'David Roca', description:'Contacto inicial para un proyecto de posicionamiento SEO.', nextDate:'2026-11-30' },
+  { id:26, clientId:15, type:'reunion', date:'2026-09-30T10:00', author:'Carlos Ibáñez', description:'Reunión para definir el motor de reservas de la tienda online.', nextDate:'2026-11-01' },
+  { id:27, clientId:15, type:'email', date:'2026-11-16T09:00', author:'Carlos Ibáñez', description:'Propuesta enviada, pendiente de respuesta.', nextDate:'2026-11-22' },
+  { id:28, clientId:16, type:'llamada', date:'2026-11-20T09:00', author:'Carlos Ibáñez', description:'Primer contacto, interés en una app móvil para alumnos.', nextDate:'2026-12-01' },
+];
+
+const FOLLOWUPS = [
+  { id:1, clientId:2, dueDate:'2026-11-23', origin:'nota', assignedTo:2, status:'pendiente' },
+  { id:2, clientId:6, dueDate:'2026-11-23', origin:'llamada', assignedTo:4, status:'pendiente' },
+  { id:3, clientId:15, dueDate:'2026-11-22', origin:'email', assignedTo:2, status:'pendiente' },
+  { id:4, clientId:8, dueDate:'2026-11-25', origin:'videollamada', assignedTo:2, status:'pendiente' },
+  { id:5, clientId:11, dueDate:'2026-11-25', origin:'nota', assignedTo:4, status:'pendiente' },
+  { id:6, clientId:1, dueDate:'2026-11-27', origin:'reunion', assignedTo:2, status:'pendiente' },
+  { id:7, clientId:3, dueDate:'2026-12-02', origin:'nota', assignedTo:4, status:'pendiente' },
+  { id:8, clientId:5, dueDate:'2026-11-26', origin:'llamada', assignedTo:3, status:'pendiente' },
+  { id:9, clientId:10, dueDate:'2026-11-28', origin:'llamada', assignedTo:3, status:'pendiente' },
+  { id:10, clientId:12, dueDate:'2026-11-29', origin:'email', assignedTo:2, status:'pendiente' },
+  { id:11, clientId:13, dueDate:'2026-11-30', origin:'llamada', assignedTo:4, status:'pendiente' },
+  { id:12, clientId:16, dueDate:'2026-12-01', origin:'llamada', assignedTo:2, status:'pendiente' },
+  { id:13, clientId:4, dueDate:'2026-10-28', origin:'reunion', assignedTo:2, status:'completado' },
+  { id:14, clientId:9, dueDate:'2026-10-05', origin:'llamada', assignedTo:2, status:'completado' },
+  { id:15, clientId:7, dueDate:'2026-09-20', origin:'email', assignedTo:2, status:'completado' },
+];
+
+function fmtEUR(n){ return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0); }
+function fmtDate(d){ if(!d) return '—'; return new Intl.DateTimeFormat('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(d+'T00:00:00')); }
+function fmtDateTime(d){ if(!d) return '—'; return new Intl.DateTimeFormat('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(d)); }
+
+class Component extends DCLogic {
+  state = {
+    loggedIn: false, loginUser:'', loginPass:'', loginShowPass:false, loginError:false, loginLoading:false,
+    role: 'admin', currentUserId: 1,
+    view: 'dashboard',
+    sidebarCollapsed: false, mobileNavOpen: false,
+    selectedClientId: null, selectedCompanyId: null,
+    clients: CLIENTS.map(c=>({...c})),
+    companies: COMPANIES.map(c=>({...c})),
+    interactions: INTERACTIONS.map(i=>({...i})),
+    followups: FOLLOWUPS.map(f=>({...f})),
+    users: USERS.map(u=>({...u})),
+    clientsSearch:'', clientsStage:'todos', clientsOwner:'todos', clientsPage:1, clientsEmptyDemo:false, clientsSortKey:null, clientsSortDir:'asc',
+    companiesSearch:'', companiesSector:'todos', companiesPage:1, companiesEmptyDemo:false, companiesSortKey:null, companiesSortDir:'asc',
+    pipelineSearch:'', pipelineOwner:'todos',
+    followupsTab:'vencidos',
+    statsPeriod:'mes',
+    clientForm:null, companyForm:null,
+    settingsDraft:null, pwDraft:{current:'',next:'',confirm:'',errors:{}},
+    modal:null, toast:null, saving:false,
+  };
+
+  componentDidMount(){ this.refreshIcons(); }
+  componentDidUpdate(){ this.refreshIcons(); }
+  refreshIcons(){ if (window.lucide) { try { window.lucide.createIcons(); } catch(e) {} } }
+  autoHideToast(){ clearTimeout(this._toastTimer); this._toastTimer = setTimeout(()=>this.setState({toast:null}), 2800); }
+
+  go = (view, extra={}) => {
+    if (view === 'team' && this.state.role !== 'admin') { this.setState({view:'error403'}); return; }
+    this.setState({ view, mobileNavOpen:false, ...extra });
+  };
+  openFollowupsTab = (tab) => () => this.setState({ view:'followups', followupsTab:tab, mobileNavOpen:false });
+  goDesignSystem = () => this.go('designSystem');
+  toggleSidebar = () => this.setState(s=>({sidebarCollapsed:!s.sidebarCollapsed}));
+  toggleMobileNav = () => this.setState(s=>({mobileNavOpen:!s.mobileNavOpen}));
+  setRole = (role) => this.setState({ role, currentUserId: role==='admin'?1:2, view:'dashboard', selectedClientId:null, selectedCompanyId:null, modal:null, mobileNavOpen:false });
+  logout = () => this.setState({ loggedIn:false, view:'dashboard', loginUser:'', loginPass:'', loginError:false });
+
+  setLoginUser = (e) => this.setState({loginUser:e.target.value});
+  setLoginPass = (e) => this.setState({loginPass:e.target.value});
+  toggleShowPass = () => this.setState(s=>({loginShowPass:!s.loginShowPass}));
+  submitLogin = () => {
+    if (!this.state.loginUser.trim() || this.state.loginPass.trim().length < 4) { this.setState({loginError:true}); return; }
+    this.setState({loginLoading:true, loginError:false});
+    setTimeout(()=>{ this.setState({loginLoading:false, loggedIn:true}); }, 900);
+  };
+
+  openClientDetail = (id) => {
+    const c = this.state.clients.find(x=>x.id===id);
+    if (!c) { this.setState({view:'error404'}); return; }
+    if (this.state.role==='comercial' && c.assignedTo!==this.state.currentUserId) { this.setState({view:'error403'}); return; }
+    this.setState({view:'clientDetail', selectedClientId:id, mobileNavOpen:false});
+  };
+  openClientForm = (mode, id) => {
+    let data;
+    if (mode==='edit') { data = {...this.state.clients.find(x=>x.id===id)}; }
+    else { data = { nombre:'', apellidos:'', email:'', phone:'', position:'', companyId:'', assignedTo: this.state.role==='admin' ? '' : String(this.state.currentUserId), stage:'nuevo', service:'', value:'', notes:'' }; }
+    this.setState({ clientForm:{mode, data, errors:{}} });
+  };
+  setClientField = (field) => (e) => { const v = e && e.target ? e.target.value : e; this.setState(s=>({clientForm:{...s.clientForm, data:{...s.clientForm.data, [field]:v}}})); };
+  cancelClientForm = () => this.setState({ clientForm:null });
+  saveClientForm = () => {
+    const d = this.state.clientForm.data; const errors = {};
+    if (!d.firstName || !d.firstName.trim()) errors.firstName = 'El nombre es obligatorio.';
+    if (!d.lastName || !d.lastName.trim()) errors.lastName = 'Los apellidos son obligatorios.';
+    if (!d.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) errors.email = 'Introduce un email válido.';
+    if (!d.assignedTo) errors.assignedTo = 'Selecciona un comercial responsable.';
+    if (!d.stage) errors.stage = 'Selecciona un estado comercial.';
+    if (!d.service) errors.service = 'Selecciona un servicio de interés.';
+    if (Object.keys(errors).length) { this.setState(s=>({clientForm:{...s.clientForm, errors}})); return; }
+    this.setState({saving:true});
+    setTimeout(()=>{
+      this.setState(s=>{
+        let clients = s.clients; let id = d.id; const mode = s.clientForm.mode;
+        const clean = { firstName:d.firstName, lastName:d.lastName, email:d.email, phone:d.phone||'', position:d.position||'', companyId: d.companyId? Number(d.companyId): null, assignedTo:Number(d.assignedTo), stage:d.stage, service:d.service, value:Number(d.value)||0, notes:d.notes||'' };
+        if (mode==='create') { id = Math.max(0,...clients.map(c=>c.id))+1; clients = [...clients, {...clean, id, createdAt:TODAY_STR, lastContact:TODAY_STR}]; }
+        else { clients = clients.map(c=> c.id===id ? {...c, ...clean} : c); }
+        return { clients, saving:false, clientForm:null, ...(mode==='create' ? {view:'clientDetail', selectedClientId:id} : {}), toast:{message: mode==='create' ? 'Cliente creado correctamente.' : 'Cliente actualizado correctamente.', tone:'success'} };
+      });
+      this.autoHideToast();
+    }, 600);
+  };
+  askDeleteClient = (id) => this.setState({modal:{kind:'confirmDeleteClient', id}});
+  confirmDeleteClient = () => {
+    const id = this.state.modal.id;
+    this.setState(s=>({ clients: s.clients.filter(c=>c.id!==id), modal:null, view:'clients', toast:{message:'Cliente eliminado.', tone:'success'} }));
+    this.autoHideToast();
+  };
+
+  openCompanyDetail = (id) => {
+    const c = this.state.companies.find(x=>x.id===id);
+    if (!c) { this.setState({view:'error404'}); return; }
+    this.setState({view:'companyDetail', selectedCompanyId:id, mobileNavOpen:false});
+  };
+  openCompanyForm = (mode, id) => {
+    if (this.state.role !== 'admin') { this.setState({view:'error403'}); return; }
+    let data;
+    if (mode==='edit') { data = {...this.state.companies.find(x=>x.id===id)}; }
+    else { data = { name:'', sector:'', website:'', email:'', phone:'', address:'', description:'' }; }
+    this.setState({ companyForm:{mode, data, errors:{}} });
+  };
+  setCompanyField = (field) => (e) => { const v = e && e.target ? e.target.value : e; this.setState(s=>({companyForm:{...s.companyForm, data:{...s.companyForm.data, [field]:v}}})); };
+  cancelCompanyForm = () => this.setState({ companyForm:null });
+  saveCompanyForm = () => {
+    const d = this.state.companyForm.data; const errors = {};
+    if (!d.name || !d.name.trim()) errors.name = 'El nombre de la empresa es obligatorio.';
+    if (!d.sector || !d.sector.trim()) errors.sector = 'Indica el sector.';
+    if (Object.keys(errors).length) { this.setState(s=>({companyForm:{...s.companyForm, errors}})); return; }
+    this.setState({saving:true});
+    setTimeout(()=>{
+      this.setState(s=>{
+        let companies = s.companies; let id = d.id; const mode = s.companyForm.mode;
+        const clean = { name:d.name, sector:d.sector, website:d.website||'', email:d.email||'', phone:d.phone||'', address:d.address||'', description:d.description||'' };
+        if (mode==='create') { id = Math.max(0,...companies.map(c=>c.id))+1; companies = [...companies, {...clean, id}]; }
+        else { companies = companies.map(c=> c.id===id ? {...c, ...clean} : c); }
+        return { companies, saving:false, companyForm:null, ...(mode==='create' ? {view:'companyDetail', selectedCompanyId:id} : {}), toast:{message: mode==='create' ? 'Empresa creada correctamente.' : 'Empresa actualizada correctamente.', tone:'success'} };
+      });
+      this.autoHideToast();
+    }, 600);
+  };
+  askDeleteCompany = (id) => this.setState({modal:{kind:'confirmDeleteCompany', id}});
+  confirmDeleteCompany = () => {
+    const id = this.state.modal.id;
+    this.setState(s=>({ companies: s.companies.filter(c=>c.id!==id), modal:null, view:'companies', toast:{message:'Empresa eliminada.', tone:'success'} }));
+    this.autoHideToast();
+  };
+
+  openInteractionModal = (clientId, editingId) => {
+    let data;
+    if (editingId) { data = {...this.state.interactions.find(i=>i.id===editingId)}; }
+    else { data = { clientId: clientId ? String(clientId) : '', type:'llamada', date:'2026-11-25T09:00', description:'', nextDate:'' }; }
+    this.setState({ modal:{kind:'interaction', editingId, lockClient: !!clientId, data, errors:{}} });
+  };
+  setModalField = (field) => (e) => { const v = e && e.target ? e.target.value : e; this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, [field]:v}}})); };
+  saveInteraction = () => {
+    const d = this.state.modal.data; const errors = {};
+    if (!d.clientId) errors.clientId = 'Selecciona un cliente.';
+    if (!d.type) errors.type = 'Selecciona el tipo de interacción.';
+    if (!d.date) errors.date = 'Indica la fecha.';
+    if (!d.description || !d.description.trim()) errors.description = 'Añade una descripción.';
+    if (Object.keys(errors).length) { this.setState(s=>({modal:{...s.modal, errors}})); return; }
+    this.setState({saving:true});
+    setTimeout(()=>{
+      this.setState(s=>{
+        const cid = Number(d.clientId);
+        const authorName = s.users.find(u=>u.id===s.currentUserId).name;
+        let interactions = s.interactions;
+        if (s.modal.editingId) { interactions = interactions.map(i=> i.id===s.modal.editingId ? {...i, ...d, clientId:cid} : i); }
+        else { const nid = Math.max(0,...interactions.map(i=>i.id))+1; interactions = [...interactions, {...d, id:nid, clientId:cid, author:authorName}]; }
+        let clients = s.clients.map(c=> c.id===cid ? {...c, lastContact: d.date.slice(0,10)} : c);
+        let followups = s.followups;
+        if (d.nextDate) {
+          followups = [...followups.filter(f=> !(f.clientId===cid && f.status==='pendiente')), { id: Math.max(0,...s.followups.map(f=>f.id))+1, clientId:cid, dueDate:d.nextDate, origin:d.type, assignedTo: (clients.find(c=>c.id===cid)||{}).assignedTo || s.currentUserId, status:'pendiente' }];
+        }
+        return { interactions, clients, followups, saving:false, modal:null, toast:{message:'Interacción registrada correctamente.', tone:'success'} };
+      });
+      this.autoHideToast();
+    }, 500);
+  };
+  askDeleteInteraction = (id) => this.setState({modal:{kind:'confirmDeleteInteraction', id}});
+  confirmDeleteInteraction = () => {
+    const id = this.state.modal.id;
+    this.setState(s=>({ interactions: s.interactions.filter(i=>i.id!==id), modal:null, toast:{message:'Interacción eliminada.', tone:'success'} }));
+    this.autoHideToast();
+  };
+
+  changeStage = (clientId, newStage) => {
+    this.setState(s=>({ clients: s.clients.map(c=> c.id===clientId ? {...c, stage:newStage} : c), toast:{message:'Estado comercial actualizado.', tone:'success'} }));
+    this.autoHideToast();
+  };
+
+  completeFollowup = (id) => {
+    this.setState(s=>({ followups: s.followups.map(f=> f.id===id ? {...f, status:'completado'} : f), toast:{message:'Seguimiento marcado como completado.', tone:'success'} }));
+    this.autoHideToast();
+  };
+  openReschedule = (id) => { const f = this.state.followups.find(x=>x.id===id); this.setState({modal:{kind:'reschedule', id, date:f.dueDate}}); };
+  setRescheduleDate = (e) => this.setState(s=>({modal:{...s.modal, date:e.target.value}}));
+  saveReschedule = () => {
+    const {id, date} = this.state.modal;
+    this.setState(s=>({ followups: s.followups.map(f=> f.id===id ? {...f, dueDate:date} : f), modal:null, toast:{message:'Seguimiento reprogramado.', tone:'success'} }));
+    this.autoHideToast();
+  };
+
+  openUserForm = (mode, id) => {
+    let data;
+    if (mode==='edit') { data = {...this.state.users.find(x=>x.id===id)}; }
+    else { data = { name:'', email:'', role:'comercial', active:true, password:'' }; }
+    this.setState({ modal:{kind:'userForm', mode, data, errors:{}} });
+  };
+  setUserFormField = (field) => (e) => { const v = e && e.target ? (e.target.type==='checkbox' ? e.target.checked : e.target.value) : e; this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, [field]:v}}})); };
+  saveUserForm = () => {
+    const d = this.state.modal.data; const errors = {}; const mode = this.state.modal.mode;
+    if (!d.name || !d.name.trim()) errors.name = 'El nombre es obligatorio.';
+    if (!d.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) errors.email = 'Introduce un email válido.';
+    if (mode==='create' && (!d.password || d.password.length < 6)) errors.password = 'La contraseña inicial debe tener al menos 6 caracteres.';
+    if (Object.keys(errors).length) { this.setState(s=>({modal:{...s.modal, errors}})); return; }
+    this.setState(s=>{
+      let users = s.users;
+      if (mode==='create') { const id = Math.max(0,...users.map(u=>u.id))+1; const {password, ...rest} = d; users = [...users, {...rest, id}]; }
+      else { users = users.map(u=> u.id===d.id ? {...u, ...d} : u); }
+      return { users, modal:null, toast:{message: mode==='create' ? 'Comercial creado correctamente.' : 'Comercial actualizado correctamente.', tone:'success'} };
+    });
+    this.autoHideToast();
+  };
+  askToggleUser = (id) => this.setState({modal:{kind:'confirmToggleUser', id}});
+  confirmToggleUser = () => {
+    const id = this.state.modal.id;
+    this.setState(s=>({ users: s.users.map(u=> u.id===id ? {...u, active:!u.active} : u), modal:null, toast:{message:'Estado del comercial actualizado.', tone:'success'} }));
+    this.autoHideToast();
+  };
+  openAssign = (id) => {
+    const selected = this.state.clients.filter(c=>c.assignedTo===id).map(c=>c.id);
+    this.setState({modal:{kind:'assign', userId:id, selected}});
+  };
+  toggleAssignClient = (cid) => this.setState(s=>({modal:{...s.modal, selected: s.modal.selected.includes(cid) ? s.modal.selected.filter(x=>x!==cid) : [...s.modal.selected, cid]}}));
+  saveAssign = () => {
+    const {userId, selected} = this.state.modal;
+    this.setState(s=>({ clients: s.clients.map(c=> selected.includes(c.id) ? {...c, assignedTo:userId} : (c.assignedTo===userId ? {...c, assignedTo:null} : c)), modal:null, toast:{message:'Asignación de clientes actualizada.', tone:'success'} }));
+    this.autoHideToast();
+  };
+
+  openSettings = () => {
+    const u = this.state.users.find(x=>x.id===this.state.currentUserId);
+    this.setState({ view:'settings', settingsDraft:{name:u.name, email:u.email}, pwDraft:{current:'',next:'',confirm:'',errors:{}}, mobileNavOpen:false });
+  };
+  setSettingsField = (field) => (e) => this.setState(s=>({settingsDraft:{...s.settingsDraft, [field]:e.target.value}}));
+  saveSettings = () => {
+    const d = this.state.settingsDraft;
+    this.setState(s=>({ users: s.users.map(u=> u.id===s.currentUserId ? {...u, name:d.name, email:d.email} : u), toast:{message:'Perfil actualizado correctamente.', tone:'success'} }));
+    this.autoHideToast();
+  };
+  setPwField = (field) => (e) => this.setState(s=>({pwDraft:{...s.pwDraft, [field]:e.target.value, errors:{...s.pwDraft.errors, [field]:null}}}));
+  changePassword = () => {
+    const d = this.state.pwDraft; const errors = {};
+    if (!d.current) errors.current = 'Introduce tu contraseña actual.';
+    if (!d.next || d.next.length < 6) errors.next = 'La nueva contraseña debe tener al menos 6 caracteres.';
+    if (d.next !== d.confirm) errors.confirm = 'Las contraseñas no coinciden.';
+    if (Object.keys(errors).length) { this.setState(s=>({pwDraft:{...s.pwDraft, errors}})); return; }
+    this.setState({ pwDraft:{current:'',next:'',confirm:'',errors:{}}, toast:{message:'Contraseña actualizada correctamente.', tone:'success'} });
+    this.autoHideToast();
+  };
+
+  setClientsSearch = (e) => this.setState({clientsSearch:e.target.value, clientsPage:1});
+  setClientsStage = (e) => this.setState({clientsStage:e.target.value, clientsPage:1});
+  setClientsOwner = (e) => this.setState({clientsOwner:e.target.value, clientsPage:1});
+  setClientsSort = (key) => () => this.setState(s=>({ clientsSortKey:key, clientsSortDir: (s.clientsSortKey===key && s.clientsSortDir==='asc') ? 'desc' : 'asc' }));
+  setCompaniesSort = (key) => () => this.setState(s=>({ companiesSortKey:key, companiesSortDir: (s.companiesSortKey===key && s.companiesSortDir==='asc') ? 'desc' : 'asc' }));
+  clientsPrevPage = () => this.setState(s=>({clientsPage: Math.max(1, s.clientsPage-1)}));
+  clientsNextPage = () => this.setState(s=>({clientsPage: s.clientsPage+1}));
+  setCompaniesSearch = (e) => this.setState({companiesSearch:e.target.value});
+  setCompaniesSector = (e) => this.setState({companiesSector:e.target.value});
+  setPipelineSearch = (e) => this.setState({pipelineSearch:e.target.value});
+  setPipelineOwner = (e) => this.setState({pipelineOwner:e.target.value});
+  setFollowupsTab = (tab) => () => this.setState({followupsTab:tab});
+  setStatsPeriod = (p) => () => this.setState({statsPeriod:p});
+  goNewClient = () => this.openClientForm('create');
+  goNewCompany = () => this.openCompanyForm('create');
+  goNewUser = () => this.openUserForm('create');
+  goNewInteraction = () => this.openInteractionModal(null, null);
+  goDashboard = () => this.go('dashboard');
+  goError403 = () => this.go('error403');
+  goError404 = () => this.go('error404');
+  goError500 = () => this.go('error500');
+  setRoleAdmin = () => this.setRole('admin');
+  setRoleComercial = () => this.setRole('comercial');
+  setModalClientId = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, clientId:e.target.value}}}));
+  setModalType = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, type:e.target.value}}}));
+  setModalDate = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, date:e.target.value}}}));
+  setModalDescription = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, description:e.target.value}}}));
+  setModalNextDate = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, nextDate:e.target.value}}}));
+  setUserFormName = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, name:e.target.value}}}));
+  setUserFormEmail = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, email:e.target.value}}}));
+  setUserFormRole = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, role:e.target.value}}}));
+  setUserFormPassword = (e) => this.setState(s=>({modal:{...s.modal, data:{...s.modal.data, password:e.target.value}, errors:{...s.modal.errors, password:null}}}));
+  setSettingsName = (e) => this.setState(s=>({settingsDraft:{...s.settingsDraft, name:e.target.value}}));
+  setSettingsEmail = (e) => this.setState(s=>({settingsDraft:{...s.settingsDraft, email:e.target.value}}));
+  setPwCurrent = (e) => this.setPwField('current')(e);
+  setPwNext = (e) => this.setPwField('next')(e);
+  setPwConfirm = (e) => this.setPwField('confirm')(e);
+  stopProp = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+  closeModal = () => this.setState({modal:null});
+  exportClientsCSV = () => {
+    const rows = this._lastClientRows || [];
+    const header = ['Nombre','Empresa','Email','Estado','Servicio','Valor','Comercial','Ultimo contacto'];
+    const lines = [header.join(';')].concat(rows.map(c=>[c.fullName, c.companyName, c.email, c.stageMetaObj.label, c.service, c.value, c.ownerName, c.lastContactFmt].join(';')));
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'clientes_devlead.csv'; a.click(); URL.revokeObjectURL(url);
+  };
+
+  computeVals() {
+    const s = this.state;
+    const users = s.users, companies = s.companies, interactions = s.interactions, followups = s.followups;
+    const isAdmin = s.role === 'admin';
+    const currentUser = users.find(u=>u.id===s.currentUserId) || users[0];
+    const visibleClients = isAdmin ? s.clients : s.clients.filter(c=>c.assignedTo===s.currentUserId);
+    const userName = (id) => { const u = users.find(x=>x.id===id); return u ? u.name : '—'; };
+    const companyName = (id) => { const c = companies.find(x=>x.id===id); return c ? c.name : 'Sin empresa'; };
+    const clientFullName = (c) => `${c.firstName} ${c.lastName}`;
+
+    const NAV = [
+      {key:'dashboard', label:'Dashboard', icon:'layout-dashboard'},
+      {key:'clients', label:'Clientes', icon:'users'},
+      {key:'companies', label:'Empresas', icon:'building-2'},
+      {key:'pipeline', label:'Pipeline comercial', icon:'kanban-square'},
+      {key:'followups', label:'Seguimientos', icon:'clock'},
+      {key:'stats', label:'Estadísticas', icon:'bar-chart-3'},
+    ];
+    const ADMIN_NAV = [ {key:'team', label:'Equipo comercial', icon:'shield-check'}, {key:'settings', label:'Configuración', icon:'settings'} ];
+    const activeGroup = { dashboard:'dashboard', clients:['clients','clientDetail','clientForm'], companies:['companies','companyDetail','companyForm'], pipeline:'pipeline', followups:'followups', stats:'stats', team:'team', settings:'settings' };
+    const isActive = (key) => { const g = activeGroup[key]; return Array.isArray(g) ? g.includes(s.view) : g === s.view; };
+    const navItem = (n) => ({ icon:n.icon, label:n.label, onClick:()=>this.go(n.key), bg: isActive(n.key)?'#EEF2FF':'transparent', fg: isActive(n.key)?'#4338CA':'#374151', weight: isActive(n.key)?700:500 });
+    const mainNav = NAV.map(navItem);
+    const adminNav = isAdmin ? ADMIN_NAV.map(n=> s.view==='settings' && n.key==='settings' ? {...navItem(n)} : navItem(n)) : [];
+    if (!isAdmin && s.view==='settings') adminNav.length; // settings reachable by all via profile, nav item admin-only per spec
+
+    const stageOptions = STAGE_ORDER.map(k=>({key:k, label:STAGE_META[k].label}));
+    const ownerOptions = users.filter(u=>u.role==='comercial').map(u=>({id:u.id, name:u.name}));
+    const assignableOwnerOptions = users.filter(u=>u.role==='comercial' && u.active).map(u=>({id:u.id, name:u.name}));
+    const serviceOptions = SERVICES;
+    const sectorOptions = [...new Set(companies.map(c=>c.sector))];
+
+    // ---- Dashboard data ----
+    const monthKeys = Object.keys(MONTH_LABELS);
+    const counts = monthKeys.map(mk => visibleClients.filter(c=>c.createdAt.slice(0,7)===mk).length);
+    const maxCount = Math.max(1, ...counts);
+    const monthBars = monthKeys.map((mk,i)=>({ label: MONTH_LABELS[mk], count: counts[i], heightPx: Math.max(8, Math.round(counts[i]/maxCount*72)) }));
+    const stageDist = STAGE_ORDER.map(k=>{
+      const list = visibleClients.filter(c=>c.stage===k); const count = list.length; const val = list.reduce((a,c)=>a+c.value,0);
+      return { label: STAGE_META[k].label, count, pct: visibleClients.length? Math.round(count/visibleClients.length*100):0, color: STAGE_META[k].color, valueFmt: fmtEUR(val) };
+    });
+    const activeStages = ['nuevo','contactado','negociacion','propuesta'];
+    const activeOpps = visibleClients.filter(c=>activeStages.includes(c.stage));
+    const won = visibleClients.filter(c=>c.stage==='ganado');
+    const lost = visibleClients.filter(c=>c.stage==='perdido');
+    const conversionRate = (won.length+lost.length) ? Math.round(won.length/(won.length+lost.length)*100) : 0;
+    const dashKpis = [
+      { label:'Clientes totales', value: String(visibleClients.length) },
+      { label:'Oportunidades activas', value: String(activeOpps.length) },
+      { label:'Valor activo', value: fmtEUR(activeOpps.reduce((a,c)=>a+c.value,0)) },
+      { label:'Ventas cerradas', value: String(won.length) },
+      { label:'Tasa de conversión', value: conversionRate + '%' },
+    ];
+    const visibleFollowups = followups.filter(f=> isAdmin || f.assignedTo===s.currentUserId);
+    const pending = visibleFollowups.filter(f=>f.status==='pendiente');
+    const overdueList = pending.filter(f=>f.dueDate < TODAY_STR).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+    const todayList = pending.filter(f=>f.dueDate === TODAY_STR);
+    const upcomingList = pending.filter(f=>f.dueDate > TODAY_STR).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+    const completedList = visibleFollowups.filter(f=>f.status==='completado');
+    const fuRow = (f) => { const c = s.clients.find(x=>x.id===f.clientId) || {}; return { clientName: clientFullName(c), onClick: ()=>this.openClientDetail(f.clientId), dueFmt: fmtDate(f.dueDate) }; };
+    const dashUpcoming = upcomingList.slice(0,4).map(fuRow);
+    const dashOverdue = overdueList.slice(0,4).map(fuRow);
+    const dashToday = todayList.slice(0,4).map(fuRow);
+    const recentInteractions = interactions.filter(i=> isAdmin || (s.clients.find(c=>c.id===i.clientId)||{}).assignedTo===s.currentUserId).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+    const dashActivity = recentInteractions.map(i=>({ icon: INTERACTION_META[i.type].icon, text: `${i.author} registró ${INTERACTION_META[i.type].label.toLowerCase()} con ${clientFullName(s.clients.find(c=>c.id===i.clientId)||{firstName:'',lastName:''})}`, whenFmt: fmtDateTime(i.date) }));
+
+    const dash = { kpis: dashKpis, monthBars, stageDist,
+      upcomingCount: upcomingList.length, upcoming: dashUpcoming, upcomingEmpty: dashUpcoming.length===0, onOpenUpcoming: this.openFollowupsTab('proximos'),
+      overdueCount: overdueList.length, overdue: dashOverdue, overdueEmpty: dashOverdue.length===0, onOpenOverdue: this.openFollowupsTab('vencidos'),
+      todayCount: todayList.length, today: dashToday, todayEmpty: dashToday.length===0, onOpenToday: this.openFollowupsTab('hoy'),
+      activity: dashActivity };
+
+    // ---- Clients list ----
+    let filtered = visibleClients.filter(c=>{
+      if (s.clientsStage!=='todos' && c.stage!==s.clientsStage) return false;
+      if (isAdmin && s.clientsOwner!=='todos' && String(c.assignedTo)!==String(s.clientsOwner)) return false;
+      if (s.clientsSearch.trim()) {
+        const q = s.clientsSearch.trim().toLowerCase();
+        const hay = `${clientFullName(c)} ${c.email} ${companyName(c.companyId)}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const CLIENT_SORT_FNS = { nombre: c=>clientFullName(c).toLowerCase(), valor: c=>c.value, fechaCreacion: c=>c.createdAt, ultimoContacto: c=>c.lastContact||'' };
+    if (s.clientsSortKey) {
+      const fn = CLIENT_SORT_FNS[s.clientsSortKey]; const dir = s.clientsSortDir==='desc' ? -1 : 1;
+      filtered = [...filtered].sort((a,b)=>{ const av=fn(a), bv=fn(b); return av<bv ? -1*dir : av>bv ? 1*dir : 0; });
+    }
+    const sortIcon = (key) => s.clientsSortKey!==key ? 'arrow-up-down' : (s.clientsSortDir==='asc' ? 'arrow-up' : 'arrow-down');
+    const clientsSortUi = { nombre:{icon:sortIcon('nombre'), onClick:this.setClientsSort('nombre')}, valor:{icon:sortIcon('valor'), onClick:this.setClientsSort('valor')}, fechaCreacion:{icon:sortIcon('fechaCreacion'), onClick:this.setClientsSort('fechaCreacion')}, ultimoContacto:{icon:sortIcon('ultimoContacto'), onClick:this.setClientsSort('ultimoContacto')} };
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    const page = Math.min(s.clientsPage, totalPages);
+    const pageRows = filtered.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE);
+    const clientRow = (c) => { const hasInteractions = interactions.some(i=>i.clientId===c.id); return { fullName: clientFullName(c), email: c.email, companyName: companyName(c.companyId), stage: c.stage, service: c.service, valueFmt: fmtEUR(c.value), ownerName: userName(c.assignedTo), createdAtFmt: fmtDate(c.createdAt), lastContactFmt: hasInteractions ? fmtDate(c.lastContact) : 'Sin contactar', stageMetaObj: STAGE_META[c.stage], value: c.value, onOpen: ()=>this.openClientDetail(c.id), onEdit: ()=>this.openClientForm('edit', c.id), onDelete: ()=>this.askDeleteClient(c.id) }; };
+    this._lastClientRows = filtered.map(clientRow);
+    const clientsRows = pageRows.map(clientRow);
+    const clientsHasAnyFilter = s.clientsSearch.trim()!=='' || s.clientsStage!=='todos' || s.clientsOwner!=='todos';
+    const clientsObj = {
+      hasRows: clientsRows.length>0,
+      rows: clientsRows,
+      pageInfo: `Mostrando ${pageRows.length ? (page-1)*PAGE_SIZE+1 : 0}–${(page-1)*PAGE_SIZE+pageRows.length} de ${filtered.length}`,
+      prevPage: this.clientsPrevPage, nextPage: this.clientsNextPage, atStart: page<=1, atEnd: page>=totalPages,
+      showEmptyNoClients: visibleClients.length===0 && !clientsHasAnyFilter,
+      showEmptySearch: clientsRows.length===0 && (visibleClients.length>0 || clientsHasAnyFilter),
+    };
+
+    // ---- Client detail ----
+    const selC = s.clients.find(c=>c.id===s.selectedClientId);
+    let cd = { exists:false };
+    if (selC) {
+      const clientInteractions = interactions.filter(i=>i.clientId===selC.id).sort((a,b)=>b.date.localeCompare(a.date));
+      const hasInteractions = clientInteractions.length>0;
+      const timeline = clientInteractions.map(i=>({ icon: INTERACTION_META[i.type].icon, typeLabel: INTERACTION_META[i.type].label, dateFmt: fmtDateTime(i.date), author: i.author, description: i.description, canManage: true, onEdit: ()=>this.openInteractionModal(selC.id, i.id), onDelete: ()=>this.askDeleteInteraction(i.id), hasNext: !!i.nextDate, nextFmt: fmtDate(i.nextDate) }));
+      const nextFollowup = followups.filter(f=>f.clientId===selC.id && f.status==='pendiente').sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0];
+      cd = {
+        exists: true, fullName: clientFullName(selC), companyName: companyName(selC.companyId), stage: selC.stage,
+        onInteraction: ()=>this.openInteractionModal(selC.id, null), onEdit: ()=>this.openClientForm('edit', selC.id), onDelete: ()=>this.askDeleteClient(selC.id),
+        hasNextFollowup: !!nextFollowup, onCompleteNext: nextFollowup ? ()=>this.completeFollowup(nextFollowup.id) : null, onRescheduleNext: nextFollowup ? ()=>this.openReschedule(nextFollowup.id) : null,
+        contactFields: [ {label:'Nombre y apellidos', value: clientFullName(selC)}, {label:'Email', value: selC.email}, {label:'Teléfono', value: selC.phone||'—'}, {label:'Empresa', value: companyName(selC.companyId)}, {label:'Cargo', value: selC.position||'—'} ],
+        commercialFields: [ {label:'Comercial responsable', value: userName(selC.assignedTo)}, {label:'Servicio de interés', value: selC.service}, {label:'Valor estimado', value: fmtEUR(selC.value)}, {label:'Estado de la oportunidad', value: STAGE_META[selC.stage].label}, {label:'Fecha de creación', value: fmtDate(selC.createdAt)}, {label:'Último contacto', value: hasInteractions ? fmtDate(selC.lastContact) : 'Sin contactar'}, {label:'Próximo seguimiento', value: nextFollowup ? fmtDate(nextFollowup.dueDate) : 'Sin seguimiento pendiente'} ],
+        notes: selC.notes || 'Sin observaciones registradas.',
+        timeline, timelineEmpty: timeline.length===0,
+      };
+    }
+
+    // ---- Client form ----
+    let cf = null;
+    if (s.clientForm) {
+      const d = s.clientForm.data, err = s.clientForm.errors;
+      cf = {
+        title: s.clientForm.mode==='create' ? 'Nuevo cliente' : 'Editar cliente',
+        data: d, errors: err,
+        setFirstName: this.setClientField('firstName'), setLastName: this.setClientField('lastName'), setEmail: this.setClientField('email'), setPhone: this.setClientField('phone'), setPosition: this.setClientField('position'),
+        setCompanyId: this.setClientField('companyId'), setAssignedTo: this.setClientField('assignedTo'), setStage: this.setClientField('stage'), setService: this.setClientField('service'), setValue: this.setClientField('value'), setNotes: this.setClientField('notes'),
+        borderFirstName: err.firstName?'#DC2626':'#D1D5DB', borderLastName: err.lastName?'#DC2626':'#D1D5DB', borderEmail: err.email?'#DC2626':'#D1D5DB', borderAssignedTo: err.assignedTo?'#DC2626':'#D1D5DB', borderService: err.service?'#DC2626':'#D1D5DB',
+        onCancel: this.cancelClientForm, onSave: this.saveClientForm,
+      };
+    }
+    const companyOptions = companies.map(c=>({id:c.id, name:c.name}));
+
+    // ---- Companies list ----
+    const visibleCompanies = isAdmin ? companies : companies.filter(c=> s.clients.some(cl=>cl.companyId===c.id && cl.assignedTo===s.currentUserId));
+    let filteredCompanies = visibleCompanies.filter(c=>{
+      if (s.companiesSector!=='todos' && c.sector!==s.companiesSector) return false;
+      if (s.companiesSearch.trim() && !c.name.toLowerCase().includes(s.companiesSearch.trim().toLowerCase())) return false;
+      return true;
+    });
+    const companyRow = (c) => ({ name:c.name, sector:c.sector, website:c.website, clientCount: s.clients.filter(cl=>cl.companyId===c.id).length, onOpen: ()=>this.openCompanyDetail(c.id), onEdit: ()=>this.openCompanyForm('edit', c.id), onDelete: ()=>this.askDeleteCompany(c.id) });
+    const COMPANY_SORT_FNS = { nombre: c=>c.name.toLowerCase(), clientes: c=> s.clients.filter(cl=>cl.companyId===c.id).length };
+    if (s.companiesSortKey) {
+      const fn = COMPANY_SORT_FNS[s.companiesSortKey]; const dir = s.companiesSortDir==='desc' ? -1 : 1;
+      filteredCompanies = [...filteredCompanies].sort((a,b)=>{ const av=fn(a), bv=fn(b); return av<bv ? -1*dir : av>bv ? 1*dir : 0; });
+    }
+    const compSortIcon = (key) => s.companiesSortKey!==key ? 'arrow-up-down' : (s.companiesSortDir==='asc' ? 'arrow-up' : 'arrow-down');
+    const companiesSortUi = { nombre:{icon:compSortIcon('nombre'), onClick:this.setCompaniesSort('nombre')}, clientes:{icon:compSortIcon('clientes'), onClick:this.setCompaniesSort('clientes')} };
+    const companiesObj = {
+      hasRows: filteredCompanies.length>0, rows: filteredCompanies.map(companyRow),
+      showEmpty: filteredCompanies.length===0,
+      emptyTitle: visibleCompanies.length===0 ? 'No hay empresas disponibles' : 'Sin resultados',
+      emptyText: visibleCompanies.length===0 ? 'Todavía no se han registrado empresas.' : 'No hay empresas que coincidan con tu búsqueda.',
+    };
+
+    // ---- Company detail ----
+    const selComp = companies.find(c=>c.id===s.selectedCompanyId);
+    let compd = { exists:false };
+    if (selComp) {
+      const compClients = s.clients.filter(c=>c.companyId===selComp.id && (isAdmin || c.assignedTo===s.currentUserId));
+      compd = {
+        exists:true, name:selComp.name, sector:selComp.sector, onEdit:()=>this.openCompanyForm('edit', selComp.id), onDelete:()=>this.askDeleteCompany(selComp.id),
+        fields: [ {label:'Sitio web', value: selComp.website||'—'}, {label:'Email corporativo', value: selComp.email||'—'}, {label:'Teléfono', value: selComp.phone||'—'}, {label:'Dirección', value: selComp.address||'—'} ],
+        description: selComp.description||'—', clientCount: compClients.length, totalValueFmt: fmtEUR(compClients.reduce((a,c)=>a+c.value,0)),
+        clients: compClients.map(c=>({ fullName: clientFullName(c), stage:c.stage, onOpen:()=>this.openClientDetail(c.id) })), clientsEmpty: compClients.length===0,
+      };
+    }
+    let compf = null;
+    if (s.companyForm) {
+      const d = s.companyForm.data, err = s.companyForm.errors;
+      compf = { title: s.companyForm.mode==='create' ? 'Nueva empresa' : 'Editar empresa', data: d, errors: err,
+        setName: this.setCompanyField('name'), setSector: this.setCompanyField('sector'), setWebsite: this.setCompanyField('website'), setEmail: this.setCompanyField('email'), setPhone: this.setCompanyField('phone'), setAddress: this.setCompanyField('address'), setOwnerId: this.setCompanyField('ownerId'), setDescription: this.setCompanyField('description'),
+        borderName: err.name?'#DC2626':'#D1D5DB', borderSector: err.sector?'#DC2626':'#D1D5DB', borderOwner: err.ownerId?'#DC2626':'#D1D5DB',
+        onCancel: this.cancelCompanyForm, onSave: this.saveCompanyForm };
+    }
+
+    // ---- Pipeline ----
+    let pipeClients = visibleClients.filter(c=>{
+      if (isAdmin && s.pipelineOwner!=='todos' && String(c.assignedTo)!==String(s.pipelineOwner)) return false;
+      if (s.pipelineSearch.trim() && !clientFullName(c).toLowerCase().includes(s.pipelineSearch.trim().toLowerCase())) return false;
+      return true;
+    });
+    const pipelineColumns = STAGE_ORDER.map(stageKey=>{
+      const list = pipeClients.filter(c=>c.stage===stageKey);
+      return { label: STAGE_META[stageKey].label, color: STAGE_META[stageKey].color, count: list.length, totalFmt: fmtEUR(list.reduce((a,c)=>a+c.value,0)), empty: list.length===0,
+        cards: list.map(c=>{
+          const nextF = followups.filter(f=>f.clientId===c.id && f.status==='pendiente').sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0];
+          const nextColor = !nextF ? '#6B7280' : nextF.dueDate < TODAY_STR ? '#DC2626' : nextF.dueDate===TODAY_STR ? '#4F46E5' : '#6B7280';
+          const nextWeight = !nextF ? 500 : nextF.dueDate <= TODAY_STR ? 700 : 500;
+          return { fullName: clientFullName(c), companyName: companyName(c.companyId), service: c.service, valueFmt: fmtEUR(c.value), ownerInitials: userName(c.assignedTo).split(' ').map(p=>p[0]).join(''), hasNext: !!nextF, nextFmt: nextF?fmtDate(nextF.dueDate):'', nextColor, nextWeight, stage: c.stage, onChangeStage: (e)=>this.changeStage(c.id, e.target.value), onOpen: ()=>this.openClientDetail(c.id) };
+        }) };
+    });
+    const pipeline = { columns: pipelineColumns };
+
+    // ---- Followups ----
+    const followupRow = (f, canComplete) => { const c = s.clients.find(x=>x.id===f.clientId)||{}; return {
+      clientName: clientFullName(c), companyName: companyName(c.companyId), dueFmt: fmtDate(f.dueDate),
+      dueColor: f.dueDate < TODAY_STR && f.status==='pendiente' ? '#DC2626' : '#374151', dueWeight: f.dueDate===TODAY_STR?700:500,
+      originLabel: INTERACTION_META[f.origin] ? INTERACTION_META[f.origin].label : f.origin, ownerName: userName(f.assignedTo),
+      canComplete, onComplete: ()=>this.completeFollowup(f.id), onReschedule: ()=>this.openReschedule(f.id), onNewInteraction: ()=>this.openInteractionModal(f.clientId, null), onOpenClient: ()=>this.openClientDetail(f.clientId),
+    }; };
+    const fuTabsDef = [ {key:'vencidos', label:'Vencidos', list:overdueList}, {key:'hoy', label:'Para hoy', list:todayList}, {key:'proximos', label:'Próximos', list:upcomingList}, {key:'completados', label:'Completados', list:completedList} ];
+    const followupTabs = fuTabsDef.map(t=>({ label:t.label, count:t.list.length, onClick: this.setFollowupsTab(t.key), bg: s.followupsTab===t.key?'#4F46E5':'transparent', fg: s.followupsTab===t.key?'#fff':'#374151' }));
+    const activeTabDef = fuTabsDef.find(t=>t.key===s.followupsTab) || fuTabsDef[0];
+    const followupRows = activeTabDef.list.map(f=>followupRow(f, s.followupsTab!=='completados'));
+
+    // ---- Stats ----
+    const statsKpis = [
+      { label:'Clientes captados', value: String(visibleClients.length) },
+      { label:'Oportunidades ganadas', value: String(won.length) },
+      { label:'Oportunidades perdidas', value: String(lost.length) },
+      { label:'Tasa de conversión', value: conversionRate+'%' },
+      { label:'Valor activo', value: fmtEUR(activeOpps.reduce((a,c)=>a+c.value,0)) },
+      { label:'Valor ganado', value: fmtEUR(won.reduce((a,c)=>a+c.value,0)) },
+    ];
+    const serviceDist = SERVICES.map(svc=>{ const count = visibleClients.filter(c=>c.service===svc).length; return { label: svc, count, pct: visibleClients.length? Math.round(count/visibleClients.length*100):0 }; }).filter(x=>x.count>0);
+    const byRep = ownerOptions.map(o=>{ const own = s.clients.filter(c=>c.assignedTo===o.id); const wonOwn = own.filter(c=>c.stage==='ganado'); return { name:o.name, clientCount: own.length, wonCount: wonOwn.length, wonValueFmt: fmtEUR(wonOwn.reduce((a,c)=>a+c.value,0)) }; });
+    const periodTabsDef = [ {key:'mes', label:'Este mes'}, {key:'trimestre', label:'Trimestre'}, {key:'ano', label:'Año'} ];
+    const periodTabs = periodTabsDef.map(t=>({ label:t.label, onClick: this.setStatsPeriod(t.key), bg: s.statsPeriod===t.key?'#4F46E5':'transparent', fg: s.statsPeriod===t.key?'#fff':'#374151' }));
+    const stats = { kpis: statsKpis, serviceDist, byRep };
+
+    // ---- Team ----
+    const teamRows = isAdmin ? users.map(u=>{ const own = s.clients.filter(c=>c.assignedTo===u.id); const active = own.filter(c=>activeStages.includes(c.stage)); const wonOwn = own.filter(c=>c.stage==='ganado'); return {
+      name:u.name, email:u.email, roleLabel: u.role==='admin'?'Administrador':'Comercial', statusBg: u.active?'#F0FDF4':'#FEF2F2', statusFg: u.active?'#15803D':'#DC2626', statusLabel: u.active?'Activo':'Inactivo',
+      clientCount: own.length, activeCount: active.length, wonCount: wonOwn.length,
+      onAssign: ()=>this.openAssign(u.id), onEdit: ()=>this.openUserForm('edit', u.id), onToggle: ()=>this.askToggleUser(u.id), toggleLabel: u.active?'Desactivar':'Activar', toggleColor: u.active?'#DC2626':'#15803D', toggleIcon: u.active?'user-x':'user-check',
+    }; }) : [];
+    const team = { rows: teamRows };
+
+    // ---- Modal ----
+    let modal = { isConfirmDeleteClient:false, isInteraction:false, isConfirmDeleteInteraction:false, isConfirmDeleteCompany:false, isReschedule:false, isUserForm:false, isConfirmToggleUser:false, isAssign:false };
+    const clientOptions = s.clients.map(c=>({id:c.id, name: clientFullName(c)}));
+    const interactionTypeOptions = INTERACTION_TYPES.map(t=>({key:t.key, label:t.label}));
+    if (s.modal) {
+      const m = s.modal;
+      if (m.kind==='confirmDeleteClient') modal.isConfirmDeleteClient = true;
+      else if (m.kind==='confirmDeleteCompany') modal.isConfirmDeleteCompany = true;
+      else if (m.kind==='confirmDeleteInteraction') modal.isConfirmDeleteInteraction = true;
+      else if (m.kind==='interaction') { modal.isInteraction = true; modal.title = m.editingId ? 'Editar interacción' : 'Registrar interacción'; modal.showClientSelect = !m.lockClient; modal.lockClient = m.lockClient; modal.data = m.data; modal.errors = m.errors; modal.borderDescription = m.errors.description ? '#DC2626' : '#D1D5DB'; }
+      else if (m.kind==='reschedule') { modal.isReschedule = true; modal.date = m.date; }
+      else if (m.kind==='userForm') { modal.isUserForm = true; modal.title = m.mode==='create'?'Nuevo comercial':'Editar comercial'; modal.isCreate = m.mode==='create'; modal.data = m.data; modal.errors = m.errors; modal.borderName = m.errors.name?'#DC2626':'#D1D5DB'; modal.borderEmail = m.errors.email?'#DC2626':'#D1D5DB'; modal.borderPassword = m.errors.password?'#DC2626':'#D1D5DB'; }
+      else if (m.kind==='confirmToggleUser') { modal.isConfirmToggleUser = true; const u = users.find(x=>x.id===m.id); const assignedCount = s.clients.filter(c=>c.assignedTo===u.id).length;
+        modal.toggleTitle = u.active ? 'Desactivar comercial' : 'Activar comercial';
+        modal.toggleText = u.active ? `${u.name} dejará de poder acceder a DevLead.` : `${u.name} podrá volver a acceder a DevLead.`;
+        modal.toggleWarning = u.active && assignedCount>0;
+        modal.toggleWarningText = `${u.name} tiene ${assignedCount} cliente${assignedCount===1?'':'s'} asignado${assignedCount===1?'':'s'}. Seguirán asignados, pero ${u.name} dejará de aparecer como comercial disponible para nuevas asignaciones.`;
+      }
+      else if (m.kind==='assign') { modal.isAssign = true; const u = users.find(x=>x.id===m.userId); modal.userName = u.name; modal.clientChecks = s.clients.map(c=>({ name: clientFullName(c), checked: m.selected.includes(c.id), onToggle: ()=>this.toggleAssignClient(c.id) })); }
+    }
+
+    // ---- Header ----
+    const titles = { dashboard:'Dashboard', clients:'Clientes', clientDetail: cd.exists?cd.fullName:'Cliente', clientForm: cf?cf.title:'Cliente', companies:'Empresas', companyDetail: compd.exists?compd.name:'Empresa', companyForm: compf?compf.title:'Empresa', pipeline:'Pipeline comercial', followups:'Seguimientos', stats:'Estadísticas', team:'Equipo comercial', settings:'Configuración y perfil', error403:'Acceso denegado', error404:'Página no encontrada', error500:'Error interno', designSystem:'Design System' };
+    const breadcrumbs = { dashboard:'Inicio', clients:'Clientes', clientDetail:'Clientes', clientForm:'Clientes', companies:'Empresas', companyDetail:'Empresas', companyForm:'Empresas', pipeline:'Comercial', followups:'Comercial', stats:'Comercial', team:'Administración', settings:'Cuenta', error403:'Error', error404:'Error', error500:'Error', designSystem:'Documentación interna' };
+    let headerButtons = [];
+    if (s.view==='clients') headerButtons = [{icon:'plus', label:'Nuevo cliente', onClick:this.goNewClient, bg:'#4F46E5', fg:'#fff', border:'none'}];
+    else if (s.view==='companies' && isAdmin) headerButtons = [{icon:'plus', label:'Nueva empresa', onClick:this.goNewCompany, bg:'#4F46E5', fg:'#fff', border:'none'}];
+    else if (s.view==='team') headerButtons = [];
+
+    return {
+      notLoggedIn: !s.loggedIn, loggedIn: s.loggedIn,
+      login: { error: s.loginError, user: s.loginUser, setUser: this.setLoginUser, pass: s.loginPass, setPass: this.setLoginPass, passType: s.loginShowPass?'text':'password', toggleShowPass: this.toggleShowPass, eyeIcon: s.loginShowPass?'eye-off':'eye', loading: s.loginLoading, submit: this.submitLogin, buttonLabel: s.loginLoading?'Accediendo...':'Iniciar sesión' },
+      sidebarClassName: 'dl-sidebar' + (s.mobileNavOpen ? ' open' : ''), sidebarWidth: s.sidebarCollapsed ? 68 : 230, backdropDisplay: s.mobileNavOpen ? 'block' : 'none',
+      showWordmark: !s.sidebarCollapsed, hideWordmark: s.sidebarCollapsed, collapseIcon: s.sidebarCollapsed?'chevron-right':'chevron-left',
+      toggleSidebar: this.toggleSidebar, toggleMobileNav: this.toggleMobileNav,
+      mainNav, isAdmin, adminNav,
+      setRoleAdmin: this.setRoleAdmin, setRoleComercial: this.setRoleComercial,
+      adminPillBg: isAdmin?'#fff':'transparent', adminPillFg: isAdmin?'#15161C':'#9CA3AF', comercialPillBg: !isAdmin?'#fff':'transparent', comercialPillFg: !isAdmin?'#15161C':'#9CA3AF',
+      goError403: this.goError403, goError404: this.goError404, goError500: this.goError500,
+      currentUser: { name: currentUser.name, roleLabel: currentUser.role==='admin'?'Administrador':'Comercial' },
+      openSettings: this.openSettings, logout: this.logout,
+      breadcrumb: breadcrumbs[s.view] || '', pageTitle: titles[s.view] || '', headerButtons,
+      is: Object.fromEntries(['dashboard','clients','clientDetail','clientForm','companies','companyDetail','companyForm','pipeline','followups','stats','team','settings','error403','error404','error500','designSystem'].map(k=>[k, s.view===k])),
+      dash, stageOptions, ownerOptions, assignableOwnerOptions, serviceOptions, sectorOptions,
+      clientsSearch: s.clientsSearch, setClientsSearch: this.setClientsSearch, clientsStage: s.clientsStage, setClientsStage: this.setClientsStage, clientsOwner: s.clientsOwner, setClientsOwner: this.setClientsOwner, exportClientsCSV: this.exportClientsCSV, clientsSortUi,
+      clients: clientsObj, goNewClient: this.goNewClient, goNewInteraction: this.goNewInteraction,
+      cd, cf, hasClientForm: !!cf, companyOptions,
+      companiesSearch: s.companiesSearch, setCompaniesSearch: this.setCompaniesSearch, companiesSector: s.companiesSector, setCompaniesSector: this.setCompaniesSector, goNewCompany: this.goNewCompany, companiesSortUi,
+      companies: companiesObj, compd, compf, hasCompanyForm: !!compf,
+      pipelineSearch: s.pipelineSearch, setPipelineSearch: this.setPipelineSearch, pipelineOwner: s.pipelineOwner, setPipelineOwner: this.setPipelineOwner, pipeline, stopProp: this.stopProp,
+      followupTabs, followupRows, followupsEmpty: followupRows.length===0,
+      periodTabs, stats,
+      team, goNewUser: this.goNewUser,
+      settingsDraft: s.settingsDraft || {name:'', email:''}, setSettingsName: this.setSettingsName, setSettingsEmail: this.setSettingsEmail, saveSettings: this.saveSettings,
+      pwDraft: s.pwDraft, setPwCurrent: this.setPwCurrent, setPwNext: this.setPwNext, setPwConfirm: this.setPwConfirm, changePassword: this.changePassword,
+      pwBorderCurrent: s.pwDraft.errors.current?'#DC2626':'#D1D5DB', pwBorderNext: s.pwDraft.errors.next?'#DC2626':'#D1D5DB', pwBorderConfirm: s.pwDraft.errors.confirm?'#DC2626':'#D1D5DB',
+      goDashboard: this.goDashboard, goDesignSystem: this.goDesignSystem,
+      designSystemSpacing: [4,6,8,10,12,14,16,20,24,32].map(px=>({px})),
+      modal, clientOptions, interactionTypeOptions,
+      setModalClientId: this.setModalClientId, setModalType: this.setModalType, setModalDate: this.setModalDate, setModalDescription: this.setModalDescription, setModalNextDate: this.setModalNextDate,
+      setUserFormName: this.setUserFormName, setUserFormEmail: this.setUserFormEmail, setUserFormRole: this.setUserFormRole, setUserFormPassword: this.setUserFormPassword, setRescheduleDate: this.setRescheduleDate,
+      saveInteraction: this.saveInteraction, closeModal: this.closeModal, confirmDeleteClient: this.confirmDeleteClient, confirmDeleteCompany: this.confirmDeleteCompany, confirmDeleteInteraction: this.confirmDeleteInteraction, saveReschedule: this.saveReschedule, saveUserForm: this.saveUserForm, confirmToggleUser: this.confirmToggleUser, saveAssign: this.saveAssign,
+      hasToast: !!s.toast, toast: s.toast || {message:''}, saving: s.saving,
+    };
+  }
+
+  renderVals() { return this.computeVals(); }
+}
+
+</script>
+</body>
+</html>

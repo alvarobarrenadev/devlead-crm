@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+*.sqlite3.bak
+
+# Django
+staticfiles/
+media/
+
+# Tooling caches and generated test output
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+tests/e2e/artifacts/
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude Code local settings
+.claude/settings.local.json
