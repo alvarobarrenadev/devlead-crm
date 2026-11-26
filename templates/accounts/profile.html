@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Configuración y perfil{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">{% endblock %}
+{% block breadcrumb %}<li>Cuenta</li>{% endblock %}
+{% block page_title %}Configuración y perfil{% endblock %}
+{% block content %}
+<div class="profile">
+  <section class="card card--roomy" aria-labelledby="profile-data-title">
+    <div class="card__header">
+      <div>
+        <h2 class="card__title card__title--lg" id="profile-data-title">Información personal</h2>
+        <p class="card__subtitle">Estos datos identifican tu cuenta dentro de la agencia.</p>
+      </div>
+    </div>
+    <form method="post" action="{% url 'accounts:profile' %}" class="form" novalidate>
+      {% csrf_token %}
+      {% include "components/form_errors.html" with form=profile_form %}
+      <div class="form-grid">
+        {% include "components/field.html" with field=profile_form.first_name %}
+        {% include "components/field.html" with field=profile_form.last_name %}
+        {% include "components/field.html" with field=profile_form.email full=True %}
+        <div class="field">
+          <span class="label" id="username-label">Usuario</span>
+          <div class="readonly-value" aria-labelledby="username-label">{{ user.username }}</div>
+        </div>
+        <div class="field">
+          <span class="label" id="role-label">Rol actual</span>
+          <div class="readonly-value" aria-labelledby="role-label">{{ user.get_role_display }}</div>
+        </div>
+      </div>
+      <div class="profile__actions">
+        <button type="submit" class="btn btn--primary">Guardar cambios</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card card--roomy" aria-labelledby="password-title">
+    <div class="card__header">
+      <div>
+        <h2 class="card__title card__title--lg" id="password-title">Cambiar contraseña</h2>
+        <p class="card__subtitle">Tu sesión actual se mantendrá abierta tras el cambio.</p>
+      </div>
+    </div>
+    <form method="post" action="{% url 'accounts:password_change' %}" class="form" novalidate>
+      {% csrf_token %}
+      {% include "components/form_errors.html" with form=password_form %}
+      {% include "components/field.html" with field=password_form.old_password %}
+      {% include "components/field.html" with field=password_form.new_password1 %}
+      {% include "components/field.html" with field=password_form.new_password2 %}
+      <div class="profile__actions">
+        <button type="submit" class="btn btn--secondary">Actualizar contraseña</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card card--roomy profile__logout" aria-labelledby="logout-title">
+    <div>
+      <h2 class="card__title card__title--lg" id="logout-title">Cerrar sesión</h2>
+      <p class="card__subtitle">Finaliza tu sesión en este dispositivo.</p>
+    </div>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--danger-outline">{% icon "log-out" %}Cerrar sesión</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

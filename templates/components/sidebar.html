@@ -1,25 +1,33 @@
 {% load ui %}
-{% with ns=request.resolver_match.namespace %}
+{% with ns=request.resolver_match.namespace url_name=request.resolver_match.url_name %}
 <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
   <div class="sidebar__top">
-    <span class="brand">
+    <a class="brand" href="{% url 'core:home' %}">
       {% include "components/logo.html" %}
       <span class="brand__name">DevLead</span>
-    </span>
+    </a>
     <button type="button" class="sidebar__toggle" data-sidebar-toggle aria-expanded="true" aria-label="Contraer menú lateral">{% icon "chevron-left" %}</button>
     <button type="button" class="sidebar__close" data-nav-close aria-label="Cerrar menú">{% icon "x" %}</button>
   </div>
-  <nav class="sidebar__nav">
-    {# Navigation entries are added by each phase only once their view really exists. #}
+  <nav class="sidebar__nav" aria-label="Secciones">
+    {# Main entries are added by each phase only once their view really exists. #}
+    <div class="section-label sidebar__section">Cuenta</div>
+    <a class="nav-link" href="{% url 'accounts:profile' %}" title="Configuración"{% if ns == "accounts" and url_name == "profile" %} aria-current="page"{% endif %}>{% icon "settings" %}<span class="nav-link__label">Configuración</span></a>
   </nav>
   {% if user.is_authenticated %}
   <div class="sidebar__footer">
     <div class="user-card">
-      {% include "components/avatar.html" with name=user.get_full_name size="32" %}
-      <div class="user-card__meta">
-        <div class="user-card__name">{{ user.get_full_name }}</div>
-        <div class="user-card__role">{{ user.get_role_display }}</div>
-      </div>
+      <a class="user-card__link" href="{% url 'accounts:profile' %}" title="Ver mi perfil">
+        {% include "components/avatar.html" with name=user.get_full_name size="32" %}
+        <span class="user-card__meta">
+          <span class="user-card__name">{{ user.get_full_name }}</span>
+          <span class="user-card__role">{{ user.get_role_display }}</span>
+        </span>
+      </a>
+      <form method="post" action="{% url 'accounts:logout' %}" class="user-card__logout">
+        {% csrf_token %}
+        <button type="submit" class="icon-btn" title="Cerrar sesión" aria-label="Cerrar sesión">{% icon "log-out" %}</button>
+      </form>
     </div>
   </div>
   {% endif %}

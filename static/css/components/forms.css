@@ -174,3 +174,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+.field-help ul {
+  margin: var(--spacing-1) 0 0;
+  padding-left: var(--spacing-4);
+}

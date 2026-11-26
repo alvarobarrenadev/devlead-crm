@@ -131,6 +131,11 @@
   flex: 1;
 }
 
+.user-card__name,
+.user-card__role {
+  display: block;
+}
+
 .user-card__name {
   font-size: var(--text-table);
   font-weight: 600;
