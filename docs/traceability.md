@@ -102,25 +102,25 @@ Estado inicial: criterios previstos, ninguna prueba ejecutada. Cada fila enlaza 
 | FND-03 | [T-001-03](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | Layout y estilos CSS servidos directamente sin compilación; navegación de prototipo solo enlaces a vistas realmente disponibles, sin datos simulados. | Hecho — `ErrorPagesTests`, `LayoutTests`, E2E `ShellLayoutTests` |
 | FND-04 | [T-001-04](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | CSS y recursos vendor localizables mediante staticfiles y servidos sin 404; lint pasa y comando E2E documentado; sin CDN, compilación ni runtime excluido. | Hecho — `StaticFilesTests`, E2E `FoundationSmokeTests`, ruff |
 | FND-05 | [T-001-02](../specs/001-foundation/tasks.md), [T-001-05](../specs/001-foundation/tasks.md) | es-es, Europe/Madrid, USE_TZ; secrets y bases locales no versionados; errores no sensibles. | Hecho — `SettingsTests`, `.gitignore` |
-| VAL-01 | [T-011-01](../specs/011-final-validation/tasks.md) | Dos ejecuciones no duplican, fechas relativas válidas y sin clientes asignados a inactivos. | Pendiente |
-| VAL-02 | [T-011-02](../specs/011-final-validation/tasks.md) | Todos los criterios documentados y tests reales aprobados, sin huérfanos ni fugas. | Pendiente |
-| VAL-03 | [T-011-03](../specs/011-final-validation/tasks.md) | Sin overflow global ni errores críticos; resultados y bloqueos reales registrados. | Pendiente |
-| VAL-04 | [T-011-04](../specs/011-final-validation/tasks.md) | Clon limpio/instalación reproducible, comandos reales, no secretos; CSS y recursos locales cargan sin compilación; no promesa de despliegue. | Pendiente |
-| VAL-05 | [T-011-05](../specs/011-final-validation/tasks.md) | Cada requisito enlazado a test/evidencia, excepciones explícitas y no marcar sin verificar. | Pendiente |
+| VAL-01 | [T-011-01](../specs/011-final-validation/tasks.md) | Dos ejecuciones no duplican, fechas relativas válidas y sin clientes asignados a inactivos. | Hecho — `SeedDemoTests` (volúmenes 4/7/16/28/15, segunda ejecución sin duplicar, colisión aborta sin cambios, guard DEBUG, contraseña validada, sin clientes de inactivos) |
+| VAL-02 | [T-011-02](../specs/011-final-validation/tasks.md) | Todos los criterios documentados y tests reales aprobados, sin huérfanos ni fugas. | Hecho — `manage.py test apps` 286 OK; migraciones desde BD vacía en clon limpio; `check` y `makemigrations --check` limpios |
+| VAL-03 | [T-011-03](../specs/011-final-validation/tasks.md) | Sin overflow global ni errores críticos; resultados y bloqueos reales registrados. | Hecho — E2E-01..10 (21 tests OK), `test_val_03_main_pages_have_no_global_overflow` (1440/1280/768/390), `test_val_03_keyboard_*` |
+| VAL-04 | [T-011-04](../specs/011-final-validation/tasks.md) | Clon limpio/instalación reproducible, comandos reales, no secretos; CSS y recursos locales cargan sin compilación; no promesa de despliegue. | Hecho — clon limpio + venv nuevo + `requirements*.txt` + `.env` desde `.env.example` + migrate + seed ×2 + runserver con login y estáticos 200; README «Instalación y ejecución» |
+| VAL-05 | [T-011-05](../specs/011-final-validation/tasks.md) | Cada requisito enlazado a test/evidencia, excepciones explícitas y no marcar sin verificar. | Hecho — sin filas pendientes en esta matriz; producción (SEC-10) declarada no validada |
 
 ## Seguridad transversal
-| ID | Prueba prevista | Fases |
-|---|---|---|
-| SEC-01 | IDOR GET/POST, selectores, scope métricas y CSV | 005–010, 011 |
-| SEC-02 | CSRF real y ausencia de GET mutador | 002–008, 011 |
-| SEC-03 | Datos XSS escapados y JSON seguro | 004–010, 011 |
-| SEC-04 | Campos y sort manipulados, ORM | 003–010, 011 |
-| SEC-05 | Hash, reset, sesiones inactivas | 002/003/005, 011 |
-| SEC-06 | next y redirect externo rechazados | 002/008, 011 |
-| SEC-07 | CSV injection y scope | 010/011 |
-| SEC-08 | Secretos y datos demo | 001/011 |
-| SEC-09 | Constraints y transacciones | 005–007, 011 |
-| SEC-10 | Hardening y PostgreSQL | Solo si se autoriza despliegue; pendiente condicionado |
-| SEC-11 | Recursos públicos y dependencias | 001/011 |
+| ID | Prueba prevista | Fases | Estado |
+|---|---|---|---|
+| SEC-01 | IDOR GET/POST, selectores, scope métricas y CSV | 005–010, 011 | Hecho — `test_sec_01_*`, `test_fol_10_*`, `test_pip_08_foreign_*`, `test_met_06_*`, `test_csv_01_*`, E2E-08 |
+| SEC-02 | CSRF real y ausencia de GET mutador | 002–008, 011 | Hecho — `*_csrf*` (logout, borrado, completar, estado), GET de mutaciones 405/confirmación |
+| SEC-03 | Datos XSS escapados y JSON seguro | 004–010, 011 | Hecho — `test_sec_03_client_data_escaped`, `test_board_escapes_client_data`, `test_chart_data_is_json_script_and_escaped` |
+| SEC-04 | Campos y sort manipulados, ORM | 003–010, 011 | Hecho — sort allowlist (`test_cli_14_*`), campos manipulados (`test_manipulated_*`, `test_sales_edit_cannot_change_owner`) |
+| SEC-05 | Hash, reset, sesiones inactivas | 002/003/005, 011 | Hecho — tests de reset/sesiones (002/003) y `test_inactive_user_session_has_no_access` |
+| SEC-06 | next y redirect externo rechazados | 002/008, 011 | Hecho — `next` externo rechazado (002), `test_redirect_keeps_safe_next_and_ignores_external` |
+| SEC-07 | CSV injection y scope | 010/011 | Hecho — `test_csv_03_*`, `test_csv_01_manipulated_owner_filter_and_reassignment`, E2E-09 |
+| SEC-08 | Secretos y datos demo | 001/011 | Hecho — `SECRET_KEY` solo por entorno, `.env` ignorado, historial revisado; seed con `.example` y contraseña por entorno |
+| SEC-09 | Constraints y transacciones | 005–007, 011 | Hecho — constraints y servicios atómicos (`test_fol_01_*`, `test_fol_14_*`, checks de 005) |
+| SEC-10 | Hardening y PostgreSQL | Solo si se autoriza despliegue; pendiente condicionado | No validado — sin despliegue autorizado |
+| SEC-11 | Recursos públicos y dependencias | 001/011 | Hecho — Chart.js, Lucide e Inter locales con licencia (`static/vendor/README.md`), dependencias fijadas |
 
 E2E-01..10 se detallan en [testing-strategy.md](testing-strategy.md), con cierre global en SPEC-011.
