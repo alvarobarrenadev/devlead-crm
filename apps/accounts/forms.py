@@ -1,0 +1,74 @@
+from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+
+from .models import normalize_account_email
+
+User = get_user_model()
+
+INVALID_LOGIN = "Usuario o contraseña incorrectos."
+
+
+class LoginForm(AuthenticationForm):
+    error_messages = {
+        "invalid_login": INVALID_LOGIN,
+        "inactive": INVALID_LOGIN,
+    }
+
+    def __init__(self, request=None, *args, **kwargs):
+        super().__init__(request, *args, **kwargs)
+        self.fields["username"].label = "Usuario"
+        self.fields["username"].widget.attrs.update({"autocomplete": "username"})
+        self.fields["password"].label = "Contraseña"
+        self.fields["password"].widget.attrs.update({"autocomplete": "current-password"})
+
+    def clean_username(self):
+        return self.cleaned_data["username"].strip()
+
+
+class AccountIdentityMixin:
+    """Shared normalization and case-insensitive uniqueness for account data."""
+
+    def clean_first_name(self):
+        value = self.cleaned_data.get("first_name", "").strip()
+        if not value:
+            raise forms.ValidationError("Este campo es obligatorio.")
+        return value
+
+    def clean_last_name(self):
+        value = self.cleaned_data.get("last_name", "").strip()
+        if not value:
+            raise forms.ValidationError("Este campo es obligatorio.")
+        return value
+
+    def clean_email(self):
+        email = normalize_account_email(self.cleaned_data.get("email"))
+        if not email:
+            raise forms.ValidationError("Este campo es obligatorio.")
+        duplicates = User.objects.filter(email__iexact=email)
+        if self.instance.pk:
+            duplicates = duplicates.exclude(pk=self.instance.pk)
+        if duplicates.exists():
+            raise forms.ValidationError("Ya existe un usuario con ese email.")
+        return email
+
+
+class ProfileForm(AccountIdentityMixin, forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email"]
+        labels = {"first_name": "Nombre", "last_name": "Apellidos", "email": "Email"}
+        widgets = {
+            "first_name": forms.TextInput(attrs={"autocomplete": "given-name"}),
+            "last_name": forms.TextInput(attrs={"autocomplete": "family-name"}),
+            "email": forms.EmailInput(attrs={"autocomplete": "email"}),
+        }
+
+
+class StyledPasswordChangeForm(PasswordChangeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["old_password"].label = "Contraseña actual"
+        self.fields["new_password1"].label = "Nueva contraseña"
+        self.fields["new_password2"].label = "Confirmar nueva contraseña"
+        self.fields["old_password"].widget.attrs.pop("autofocus", None)

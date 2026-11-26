@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.auth.decorators import login_not_required
 from django.contrib.staticfiles import finders
 from django.core.exceptions import PermissionDenied
 from django.http import HttpResponse
@@ -8,14 +9,17 @@ from django.test import RequestFactory, SimpleTestCase, TestCase, override_setti
 from django.urls import path
 
 
+@login_not_required
 def raise_permission_denied(request):
     raise PermissionDenied
 
 
+@login_not_required
 def raise_server_error(request):
     raise RuntimeError("secret-internal-detail")
 
 
+@login_not_required
 def ok(request):
     return HttpResponse("ok")
 

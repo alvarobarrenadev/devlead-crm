@@ -40,3 +40,33 @@ def initials(value):
     """Up to two uppercase initials from the first two words of a name."""
     parts = str(value or "").split()
     return "".join(part[0] for part in parts[:2]).upper()
+
+
+WIDGET_CLASSES = {
+    "select": "select",
+    "selectmultiple": "select",
+    "textarea": "textarea",
+}
+
+
+@register.filter
+def widget(bound_field, extra_class=""):
+    """Render a form widget with design classes and ARIA error wiring."""
+    widget_type = bound_field.widget_type
+    css = WIDGET_CLASSES.get(widget_type, "input")
+    if widget_type in ("checkbox", "radioselect", "checkboxselectmultiple"):
+        css = ""
+    attrs = {}
+    classes = f"{css} {extra_class}".strip()
+    if classes:
+        existing = bound_field.field.widget.attrs.get("class", "")
+        attrs["class"] = f"{existing} {classes}".strip()
+    described_by = []
+    if bound_field.help_text:
+        described_by.append(f"{bound_field.auto_id}_help")
+    if bound_field.errors:
+        attrs["aria-invalid"] = "true"
+        described_by.append(f"{bound_field.auto_id}_error")
+    if described_by:
+        attrs["aria-describedby"] = " ".join(described_by)
+    return bound_field.as_widget(attrs=attrs)

@@ -58,7 +58,7 @@ class FoundationSmokeTests(E2ETestCase):
 class ShellLayoutTests(E2ETestCase):
     def test_fnd_03_shell_renders_header_blocks_and_icons(self):
         def scenario(page):
-            page.goto(self.url("/"))
+            page.goto(self.url("/sample/"))
             expect(page.get_by_role("heading", name="Página de muestra")).to_be_visible()
             expect(page.get_by_role("link", name="Nueva acción")).to_be_visible()
             icon_width = page.locator(".btn--primary svg.icon").evaluate(
@@ -77,7 +77,7 @@ class ShellLayoutTests(E2ETestCase):
 
     def test_fnd_03_mobile_menu_opens_and_closes_with_escape(self):
         def scenario(page):
-            page.goto(self.url("/"))
+            page.goto(self.url("/sample/"))
             sidebar = page.locator("#sidebar")
             expect(sidebar).not_to_be_in_viewport()
             expect(page.get_by_role("link", name="Nueva acción")).to_be_visible()

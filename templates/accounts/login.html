@@ -1,0 +1,46 @@
+{% extends "base_document.html" %}
+{% load static ui %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/login.css' %}">{% endblock %}
+{% block document %}
+<div class="login">
+  <section class="login__brand" aria-hidden="true">
+    <div class="login__logo">
+      {% include "components/logo.html" with variant="full" %}
+      <span class="login__wordmark">DevLead</span>
+    </div>
+    <p class="login__headline">El CRM pensado para agencias digitales.</p>
+    <p class="login__lead">Centraliza clientes, empresas y oportunidades comerciales de tu agencia en un único lugar.</p>
+  </section>
+  <main class="login__panel">
+    <div class="login__box">
+      <h1 class="login__title">Iniciar sesión</h1>
+      <p class="login__subtitle">Accede con las credenciales proporcionadas por tu administrador.</p>
+      <form method="post" class="login__form" novalidate data-loading-form>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="alert alert--error" role="alert">{% icon "circle-alert" %}<span>{{ form.non_field_errors.0 }}</span></div>
+        {% endif %}
+        <div class="field">
+          <label class="label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          {{ form.username|widget:"input--lg" }}
+          {% if form.username.errors %}<div class="field-error" id="{{ form.username.auto_id }}_error">{{ form.username.errors.0 }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label class="label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+          <div class="input-group">
+            {{ form.password|widget:"input--lg input--with-button" }}
+            <button type="button" class="input-group__button" data-password-toggle="{{ form.password.id_for_label }}" aria-label="Mostrar contraseña" aria-pressed="false">{% icon "eye" %}</button>
+          </div>
+          {% if form.password.errors %}<div class="field-error" id="{{ form.password.auto_id }}_error">{{ form.password.errors.0 }}</div>{% endif %}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn--primary btn--block btn--lg" data-loading-label="Accediendo...">
+          <span class="btn__spinner" hidden>{% icon "loader-circle" "spin" %}</span><span data-label>Entrar</span>
+        </button>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/forms.js' %}" defer></script>{% endblock %}

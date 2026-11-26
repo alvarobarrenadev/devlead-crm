@@ -1,8 +1,9 @@
 """Test-only URLconf that renders the application shell with sample markup."""
 
+from django.contrib.auth.decorators import login_not_required
 from django.http import HttpResponse
 from django.template import RequestContext, Template
-from django.urls import path
+from django.urls import include, path
 
 SAMPLE = Template(
     """{% extends "base.html" %}{% load ui %}
@@ -17,8 +18,13 @@ SAMPLE = Template(
 )
 
 
+@login_not_required
 def sample(request):
     return HttpResponse(SAMPLE.render(RequestContext(request, {})))
 
 
-urlpatterns = [path("", sample)]
+urlpatterns = [
+    path("sample/", sample),
+    path("", include("apps.accounts.urls")),
+    path("", include("apps.core.urls")),
+]
