@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}Dashboard{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">{% endblock %}
+{% block breadcrumb %}<li>Inicio</li>{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block header_actions %}
+<a class="btn btn--secondary btn--header" href="{% url 'interactions:create' %}">{% icon "message-square-plus" %}<span class="btn__label">Registrar interacción</span></a>
+<a class="btn btn--primary btn--header" href="{% url 'clients:create' %}">{% icon "user-plus" %}<span class="btn__label">Nuevo cliente</span></a>
+{% endblock %}
+{% block content %}
+<div class="stack">
+  <section class="grid-kpi5" aria-label="Indicadores de la cartera actual">
+    <div class="kpi">
+      <div class="kpi__label">Clientes totales</div>
+      <div class="kpi__value">{{ snapshot.total }}</div>
+      <div class="kpi__context">{% if user.is_admin %}Todo el equipo{% else %}Tu cartera{% endif %}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi__label">Oportunidades activas</div>
+      <div class="kpi__value">{{ snapshot.active }}</div>
+      <div class="kpi__context">Sin ganar ni perder todavía</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi__label">Valor activo</div>
+      <div class="kpi__value">{{ snapshot.active_value|money }}</div>
+      <div class="kpi__context">Presupuesto estimado en curso</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi__label">Oportunidades ganadas</div>
+      <div class="kpi__value">{{ snapshot.won }}</div>
+      <div class="kpi__context">{{ snapshot.won_value|money }} estimado, no ingresos</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi__label">Tasa de cierre</div>
+      <div class="kpi__value">{{ snapshot.close_rate|floatformat:"-1" }} %</div>
+      <div class="kpi__context">{% if snapshot.has_closed %}{{ snapshot.won }} ganada{{ snapshot.won|pluralize }} de {{ snapshot.won|add:snapshot.lost }} cerrada{{ snapshot.won|add:snapshot.lost|pluralize }}{% else %}Sin oportunidades cerradas todavía{% endif %}</div>
+    </div>
+  </section>
+
+  <div class="grid-two">
+    <section class="panel" aria-labelledby="acquisition-title">
+      <header class="panel__header">
+        <div>
+          <h2 class="panel__title" id="acquisition-title">Nuevos clientes por mes</h2>
+          <p class="panel__text">Últimos seis meses, incluido el actual.</p>
+        </div>
+      </header>
+      <div class="panel__body">
+        <div class="chart" data-chart="bar" data-chart-source="acquisition-data">
+          <canvas class="chart__canvas" aria-hidden="true"></canvas>
+          <table class="chart__fallback table">
+            <caption class="visually-hidden">Nuevos clientes por mes</caption>
+            <thead><tr><th scope="col">Mes</th><th scope="col" class="num">Clientes</th></tr></thead>
+            <tbody>
+              {% for row in acquisition %}<tr><td>{{ row.long_label|capfirst }}</td><td class="num">{{ row.count }}</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {{ acquisition_chart|json_script:"acquisition-data" }}
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="status-title">
+      <header class="panel__header">
+        <div>
+          <h2 class="panel__title" id="status-title">Oportunidades por estado</h2>
+          <p class="panel__text">Situación actual de la cartera.</p>
+        </div>
+        <a class="btn btn--sm" href="{% url 'clients:pipeline' %}">Ver pipeline</a>
+      </header>
+      <div class="panel__body">
+        <ul class="status-bars" role="list">
+          {% for row in statuses %}
+          <li class="status-bars__item status-bars__item--{{ row.key }}">
+            <div class="status-bars__head"><span>{{ row.label }}</span><span>{{ row.count }}</span></div>
+            <div class="status-bars__track" aria-hidden="true"><div class="status-bars__fill" style="width: {{ row.pct }}%"></div></div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="grid-three" aria-label="Seguimientos pendientes">
+    {% include "dashboard/followup_card.html" with key="overdue" title="Vencidos" group=followups.overdue empty="No hay seguimientos vencidos." %}
+    {% include "dashboard/followup_card.html" with key="today" title="Para hoy" group=followups.today empty="Sin seguimientos para hoy." %}
+    {% include "dashboard/followup_card.html" with key="upcoming" title="Próximos" group=followups.upcoming empty="Sin seguimientos próximos." %}
+  </section>
+
+  <section class="panel" aria-labelledby="activity-title">
+    <header class="panel__header">
+      <div>
+        <h2 class="panel__title" id="activity-title">Actividad reciente</h2>
+        <p class="panel__text">Las cinco últimas interacciones registradas.</p>
+      </div>
+    </header>
+    <div class="panel__body">
+      {% if activity %}
+      <ul class="activity" role="list">
+        {% for interaction in activity %}
+        <li class="activity__item">
+          <span class="activity__icon" aria-hidden="true">{% icon interaction.icon %}</span>
+          <div>
+            <p class="activity__text">{{ interaction.created_by.get_full_name }} registró {{ interaction.get_type_display|lower }} con <a href="{% url 'clients:detail' interaction.client_id %}">{{ interaction.client.full_name }}</a></p>
+            <p class="activity__when"><time datetime="{{ interaction.occurred_at|date:'c' }}">{{ interaction.occurred_at|date:"d/m/Y H:i" }}</time></p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-muted text-sm">Todavía no hay interacciones. Registra la primera desde la ficha de un cliente.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block page_scripts %}
+<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}" defer></script>
+<script src="{% static 'js/charts.js' %}" defer></script>
+{% endblock %}

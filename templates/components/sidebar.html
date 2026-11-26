@@ -2,7 +2,7 @@
 {% with ns=request.resolver_match.namespace url_name=request.resolver_match.url_name %}
 <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
   <div class="sidebar__top">
-    <a class="brand" href="{% url 'core:home' %}">
+    <a class="brand" href="{% url 'dashboard:index' %}">
       {% include "components/logo.html" %}
       <span class="brand__name">DevLead</span>
     </a>
@@ -11,6 +11,7 @@
   </div>
   <nav class="sidebar__nav" aria-label="Secciones">
     {# Main entries are added by each phase only once their view really exists. #}
+    <a class="nav-link" href="{% url 'dashboard:index' %}" title="Dashboard"{% if ns == "dashboard" and url_name == "index" %} aria-current="page"{% endif %}>{% icon "layout-dashboard" %}<span class="nav-link__label">Dashboard</span></a>
     <a class="nav-link" href="{% url 'clients:list' %}" title="Clientes"{% if ns == "clients" and url_name != "pipeline" %} aria-current="page"{% endif %}>{% icon "users" %}<span class="nav-link__label">Clientes</span></a>
     <a class="nav-link" href="{% url 'companies:list' %}" title="Empresas"{% if ns == "companies" %} aria-current="page"{% endif %}>{% icon "building-2" %}<span class="nav-link__label">Empresas</span></a>
     <a class="nav-link" href="{% url 'clients:pipeline' %}" title="Pipeline comercial"{% if ns == "clients" and url_name == "pipeline" %} aria-current="page"{% endif %}>{% icon "kanban-square" %}<span class="nav-link__label">Pipeline comercial</span></a>

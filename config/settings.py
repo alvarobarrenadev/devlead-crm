@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "apps.clients",
     "apps.interactions",
     "apps.followups",
+    "apps.dashboard",
 ]
 
 MIDDLEWARE = [
@@ -106,7 +107,7 @@ AUTH_USER_MODEL = "accounts.User"
 AUTHENTICATION_BACKENDS = ["apps.accounts.backends.CaseInsensitiveModelBackend"]
 
 LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "core:home"
+LOGIN_REDIRECT_URL = "dashboard:index"
 LOGOUT_REDIRECT_URL = "accounts:login"
 
 # Fast hashing only while running the test suite; never used by runserver or production.

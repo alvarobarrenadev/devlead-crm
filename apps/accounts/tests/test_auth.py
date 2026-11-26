@@ -14,7 +14,7 @@ class LoginTests(TestCase):
 
     def test_auth_02_valid_credentials_log_in(self):
         response = self.client.post(self.url, {"username": "laura", "password": PASSWORD})
-        self.assertRedirects(response, reverse("core:home"), fetch_redirect_response=False)
+        self.assertRedirects(response, reverse("dashboard:index"), fetch_redirect_response=False)
         self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
 
     def test_auth_02_username_is_case_insensitive(self):
@@ -59,7 +59,7 @@ class LoginTests(TestCase):
             f"{self.url}?next=https://evil.example.com/",
             {"username": "laura", "password": PASSWORD},
         )
-        self.assertRedirects(response, reverse("core:home"), fetch_redirect_response=False)
+        self.assertRedirects(response, reverse("dashboard:index"), fetch_redirect_response=False)
 
     def test_authenticated_user_visiting_login_is_redirected(self):
         self.client.force_login(self.user)
@@ -99,7 +99,7 @@ class RegistrationTests(TestCase):
 class AnonymousAccessTests(TestCase):
     def test_auth_07_protected_get_and_post_redirect_to_login(self):
         login = reverse("accounts:login")
-        for name in ("core:home", "accounts:profile", "accounts:password_change"):
+        for name in ("dashboard:index", "accounts:profile", "accounts:password_change"):
             url = reverse(name)
             for method in ("get", "post"):
                 with self.subTest(url=url, method=method):

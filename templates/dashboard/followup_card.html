@@ -1,0 +1,16 @@
+{% load ui %}<article class="followup-card followup-card--{{ key }}">
+  <a class="followup-card__head" href="{% url 'followups:list' %}?category={{ key }}">
+    <h2 class="followup-card__title">{{ title }}</h2>{% icon "chevron-right" %}
+  </a>
+  <p class="followup-card__summary">{{ group.count }} seguimiento{{ group.count|pluralize }} pendiente{{ group.count|pluralize }}</p>
+  {% if group.items %}
+  <ul class="followup-card__list" role="list">
+    {% for followup in group.items %}
+    <li><a class="followup-card__item" href="{% url 'clients:detail' followup.client_id %}"><span class="followup-card__client">{{ followup.client.full_name }}</span><span class="followup-card__date">{{ followup.due_date|date:"d/m/Y" }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% if group.count > group.items|length %}<a class="followup-card__more" href="{% url 'followups:list' %}?category={{ key }}">Ver los {{ group.count }}</a>{% endif %}
+  {% else %}
+  <p class="followup-card__empty">{{ empty }}</p>
+  {% endif %}
+</article>

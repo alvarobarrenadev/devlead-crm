@@ -1,0 +1,208 @@
+/* Dashboard: chart, status bars, follow-up cards and recent activity. */
+
+.chart {
+  position: relative;
+  min-height: 220px;
+}
+
+.chart__canvas {
+  display: none;
+  width: 100%;
+  height: 220px;
+}
+
+.chart--ready {
+  height: 220px;
+}
+
+.chart--ready .chart__canvas {
+  display: block;
+}
+
+/* The table is the accessible alternative; once the chart renders it stays for
+   screen readers only. Without JavaScript it remains visible. */
+.chart--ready .chart__fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.status-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-bars__item {
+  --bar-color: var(--status-new);
+}
+
+.status-bars__item--contacted { --bar-color: var(--status-contacted); }
+.status-bars__item--negotiation { --bar-color: var(--status-negotiation); }
+.status-bars__item--proposal_sent { --bar-color: var(--status-proposal); }
+.status-bars__item--won { --bar-color: var(--status-won); }
+.status-bars__item--lost { --bar-color: var(--status-lost); }
+
+.status-bars__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-1);
+  font-size: var(--text-sm);
+}
+
+.status-bars__head span:first-child {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.status-bars__head span:last-child {
+  color: var(--color-muted);
+}
+
+.status-bars__track {
+  height: 6px;
+  overflow: hidden;
+  background: var(--color-divider);
+  border-radius: var(--radius-xs);
+}
+
+.status-bars__fill {
+  height: 100%;
+  background: var(--bar-color);
+}
+
+.followup-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.followup-card--overdue {
+  --card-accent: var(--color-danger-strong);
+  border-color: var(--color-danger-border);
+}
+
+.followup-card--today {
+  --card-accent: var(--color-primary-deep);
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+}
+
+.followup-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--card-accent, var(--color-heading));
+  text-decoration: none;
+}
+
+.followup-card__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.followup-card__summary {
+  margin: 2px 0 var(--spacing-3);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.followup-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.followup-card__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding: 9px 0;
+  border-top: 1px solid var(--color-divider);
+  text-decoration: none;
+}
+
+.followup-card--today .followup-card__item {
+  border-top-color: var(--color-primary-border);
+}
+
+.followup-card__client {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-table);
+  font-weight: 600;
+  color: var(--color-heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.followup-card__date {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--card-accent, var(--color-muted));
+  font-weight: 600;
+}
+
+.followup-card__empty {
+  margin: 0;
+  padding: var(--spacing-2) 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.followup-card__more {
+  margin-top: var(--spacing-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.activity {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-1) var(--spacing-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity__item {
+  display: flex;
+  gap: var(--spacing-2-5);
+  padding: var(--spacing-2) 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.activity__icon {
+  margin-top: 2px;
+  color: var(--color-muted);
+}
+
+.activity__text,
+.activity__when {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.activity__text {
+  color: var(--color-text);
+}
+
+.activity__when {
+  color: var(--color-muted);
+}
+
+@media (max-width: 768px) {
+  .grid-kpi5 > :last-child {
+    grid-column: 1 / -1;
+  }
+}
