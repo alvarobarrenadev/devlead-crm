@@ -24,31 +24,31 @@ Estado inicial: criterios previstos, ninguna prueba ejecutada. Cada fila enlaza 
 | AUTH-09 | [T-002-03](../specs/002-authentication/tasks.md), [T-002-05](../specs/002-authentication/tasks.md) | GET no cierra sesión; POST válido la cierra; CSRF ausente devuelve 403. | Hecho — `LogoutTests`, E2E-01 |
 | AUTH-10 | [T-003-02](../specs/003-team-management/tasks.md), [T-003-05](../specs/003-team-management/tasks.md) | POST de auto-desactivación rechazado. | Hecho — `test_auth_10_*` |
 | AUTH-11 | [T-003-02](../specs/003-team-management/tasks.md), [T-003-05](../specs/003-team-management/tasks.md) | Operación rechazada; permanece al menos uno. | Hecho — `test_auth_11_*` (servicio) |
-| AUTH-12 | [T-003-03](../specs/003-team-management/tasks.md), [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Con cualquier cliente se rechaza; tras reasignar todos se permite. | Diferido a 005 — bloqueado en 003 (`test_auth_12_sales_deactivation_blocked_*`) |
+| AUTH-12 | [T-003-03](../specs/003-team-management/tasks.md), [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Con cualquier cliente se rechaza; tras reasignar todos se permite. | Hecho — `test_auth_12_*` (servicio y vista) |
 | AUTH-13 | [T-003-02](../specs/003-team-management/tasks.md), [T-003-04](../specs/003-team-management/tasks.md) | No ruta de borrado/rol; reset invalida sesiones previas de la cuenta y autoría se conserva. | Hecho — `TeamEditTests`, `TeamResetPasswordTests`, `test_auth_13_*` |
-| CLI-01 | [T-005-01](../specs/005-clients/tasks.md), [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Admin elige comercial activo; manipular assigned_to como sales no cambia propietario; inactivo/admin rechazado. | Pendiente |
-| CLI-02 | [T-005-01](../specs/005-clients/tasks.md) | Alta sin empresa y alta con empresa existente funcionan; ID inexistente rechazado. | Pendiente |
-| CLI-03 | [T-005-01](../specs/005-clients/tasks.md) | 0 y 12,34 válidos; negativo, exceso de precisión o rango rechazados. | Pendiente |
-| CLI-04 | [T-005-01](../specs/005-clients/tasks.md) | Ambos medios vacíos o email inválido rechazan; solo teléfono válido acepta. | Pendiente |
-| CLI-05 | [T-005-01](../specs/005-clients/tasks.md) | Dos clientes distintos pueden compartir email. | Pendiente |
-| CLI-06 | [T-005-01](../specs/005-clients/tasks.md) | Alta por defecto new sin closed_at; alta won con closed_at. | Pendiente |
-| CLI-07 | [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Comercial no puede reasignar mediante formulario o POST directo. | Pendiente |
-| CLI-08 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | Tras A -> B, A recibe 404, desaparece de listas y métricas. | Pendiente |
-| CLI-09 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | B ve interacciones de A pero no puede editarlas/eliminarlas. | Pendiente |
-| CLI-10 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md), [T-007-01](../specs/007-followups/tasks.md) | No quedan huérfanos; empresa y usuarios se conservan. | Pendiente |
-| CLI-11 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md) | GET no borra; POST autorizado y confirmado borra. | Pendiente |
-| CLI-12 | [T-005-03](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-03](../specs/006-interactions/tasks.md) | Cliente nuevo muestra Sin contactar. | Pendiente |
-| CLI-13 | [T-005-04](../specs/005-clients/tasks.md) | Búsqueda parcial y nombre completo coinciden solo dentro de scope; combinaciones se intersectan. | Pendiente |
-| CLI-14 | [T-005-04](../specs/005-clients/tasks.md) | 9 registros muestran 8+1; filtros persisten y orden estable; query inválida usa default seguro. | Pendiente |
+| CLI-01 | [T-005-01](../specs/005-clients/tasks.md), [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Admin elige comercial activo; manipular assigned_to como sales no cambia propietario; inactivo/admin rechazado. | Hecho — `ClientCreateTests`, `ReassignmentTests`, E2E-02 |
+| CLI-02 | [T-005-01](../specs/005-clients/tasks.md) | Alta sin empresa y alta con empresa existente funcionan; ID inexistente rechazado. | Hecho — `test_cli_02_*` |
+| CLI-03 | [T-005-01](../specs/005-clients/tasks.md) | 0 y 12,34 válidos; negativo, exceso de precisión o rango rechazados. | Hecho — `test_cli_03_decimal_values` |
+| CLI-04 | [T-005-01](../specs/005-clients/tasks.md) | Ambos medios vacíos o email inválido rechazan; solo teléfono válido acepta. | Hecho — `test_cli_04_contact_rules`, constraint |
+| CLI-05 | [T-005-01](../specs/005-clients/tasks.md) | Dos clientes distintos pueden compartir email. | Hecho — `test_cli_05_*` |
+| CLI-06 | [T-005-01](../specs/005-clients/tasks.md) | Alta por defecto new sin closed_at; alta won con closed_at. | Hecho — `test_cli_06_*` |
+| CLI-07 | [T-005-02](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Comercial no puede reasignar mediante formulario o POST directo. | Hecho — `test_cli_07_*`, E2E-07 |
+| CLI-08 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | Tras A -> B, A recibe 404, desaparece de listas y métricas. | Parcial — cliente/listas (`test_cli_08_*`, E2E-07); interacciones 006, seguimientos 007, métricas/CSV 010 |
+| CLI-09 | [T-005-02](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-02](../specs/006-interactions/tasks.md), [T-007-04](../specs/007-followups/tasks.md) | B ve interacciones de A pero no puede editarlas/eliminarlas. | Pendiente 006 — historial de otro autor |
+| CLI-10 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md), [T-007-01](../specs/007-followups/tasks.md) | No quedan huérfanos; empresa y usuarios se conservan. | Parcial — borrado conserva empresa/usuario; cascadas en 006/007 |
+| CLI-11 | [T-005-03](../specs/005-clients/tasks.md), [T-006-04](../specs/006-interactions/tasks.md) | GET no borra; POST autorizado y confirmado borra. | Hecho — `test_cli_11_*` |
+| CLI-12 | [T-005-03](../specs/005-clients/tasks.md), [T-005-06](../specs/005-clients/tasks.md), [T-006-03](../specs/006-interactions/tasks.md) | Cliente nuevo muestra Sin contactar. | Parcial — «Sin contactar» al crear; derivación en 006 |
+| CLI-13 | [T-005-04](../specs/005-clients/tasks.md) | Búsqueda parcial y nombre completo coinciden solo dentro de scope; combinaciones se intersectan. | Hecho — `test_cli_13_*`, E2E-03 |
+| CLI-14 | [T-005-04](../specs/005-clients/tasks.md) | 9 registros muestran 8+1; filtros persisten y orden estable; query inválida usa default seguro. | Parcial — 8/pág, orden nombre/valor/creación; último contacto en 006 |
 | COM-01 | [T-004-01](../specs/004-companies/tasks.md), [T-004-02](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Comercial 403 en acciones de gestión. | Hecho — `test_com_01_*`, `CompanyCrudTests` |
 | COM-02 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | Empresa vacía válida y visible a admin. | Hecho — `test_com_02_*` |
-| COM-03 | [T-004-01](../specs/004-companies/tasks.md) | Cambiar asociación no cambia otros clientes. | Parcial — modelo Company sin relación múltiple; FK única de Client en 005 |
+| COM-03 | [T-004-01](../specs/004-companies/tasks.md) | Cambiar asociación no cambia otros clientes. | Hecho — `test_com_03_*` |
 | COM-04 | [T-004-01](../specs/004-companies/tasks.md), [T-004-05](../specs/004-companies/tasks.md) | No campo owner en modelo/formulario/listado. | Hecho — `test_com_04_*` |
-| COM-05 | [T-005-05](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Empresa ajena da 404; selector mínimo de CLI-02 es excepción explícita. | Pendiente |
-| COM-06 | [T-005-05](../specs/005-clients/tasks.md) | A ve su contacto, no contacto ni actividad de B. | Pendiente |
-| COM-07 | [T-004-02](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | PROTECT y error amable; eliminar después de desvincular permitido. | Parcial — borrado POST y mensaje PROTECT preparados; PROTECT real en 005 |
-| COM-08 | [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Empresa compartida: total de A excluye valor de B. | Pendiente |
-| COM-09 | [T-004-03](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Orden y recuentos respetan scope, filtros y desempate PK. | Parcial — búsqueda/sector/orden nombre/8 por página (`CompanyListingTests`); orden por clientes en 005 |
+| COM-05 | [T-005-05](../specs/005-clients/tasks.md), [T-005-07](../specs/005-clients/tasks.md) | Empresa ajena da 404; selector mínimo de CLI-02 es excepción explícita. | Hecho — `test_com_05_*`, E2E-08 |
+| COM-06 | [T-005-05](../specs/005-clients/tasks.md) | A ve su contacto, no contacto ni actividad de B. | Parcial — contactos autorizados (`test_com_06_*`); actividad en 006 |
+| COM-07 | [T-004-02](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | PROTECT y error amable; eliminar después de desvincular permitido. | Hecho — `test_com_07_*` |
+| COM-08 | [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Empresa compartida: total de A excluye valor de B. | Hecho — `test_com_06_and_com_08_*` |
+| COM-09 | [T-004-03](../specs/004-companies/tasks.md), [T-004-04](../specs/004-companies/tasks.md), [T-005-05](../specs/005-clients/tasks.md) | Orden y recuentos respetan scope, filtros y desempate PK. | Hecho — `CompanyListingTests`, `test_com_09_*` |
 | INT-01 | [T-006-01](../specs/006-interactions/tasks.md), [T-006-05](../specs/006-interactions/tasks.md) | POST con cliente ajeno o inexistente no crea registro. | Pendiente |
 | INT-02 | [T-006-01](../specs/006-interactions/tasks.md) | Manipular autor/cliente no altera relaciones. | Pendiente |
 | INT-03 | [T-006-01](../specs/006-interactions/tasks.md) | Whitespace y tipo inválido rechazados. | Pendiente |
@@ -77,12 +77,12 @@ Estado inicial: criterios previstos, ninguna prueba ejecutada. Cada fila enlaza 
 | FOL-13 | [T-007-01](../specs/007-followups/tasks.md) | Cascada sin huérfanos. | Pendiente |
 | FOL-14 | [T-007-01](../specs/007-followups/tasks.md), [T-007-02](../specs/007-followups/tasks.md), [T-007-05](../specs/007-followups/tasks.md), [T-007-06](../specs/007-followups/tasks.md) | Fecha inválida o conflicto deja ambos modelos sin cambios. | Pendiente |
 | FOL-15 | [T-007-04](../specs/007-followups/tasks.md), [T-007-06](../specs/007-followups/tasks.md) | Fecha local congelada prueba límites; cancelado solo filtro/historial; orden pendientes fecha asc/PK. | Pendiente |
-| PIP-01 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Choice inválido rechazado en formulario y DB. | Pendiente |
-| PIP-02 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Saltar, retroceder y reabrir permitidos con autorización. | Pendiente |
-| PIP-03 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | new -> won fija timestamp. | Pendiente |
-| PIP-04 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | won -> negotiation deja nulo. | Pendiente |
-| PIP-05 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Cambio de resultado fija nuevo timestamp. | Pendiente |
-| PIP-06 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Editar notas de won no altera cierre; POST repetido conserva fecha. | Pendiente |
+| PIP-01 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Choice inválido rechazado en formulario y DB. | Parcial — formulario y BD (`test_pip_01_*`); selector en 008 |
+| PIP-02 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Saltar, retroceder y reabrir permitidos con autorización. | Parcial — servicio (`test_pip_02_*`); pipeline en 008 |
+| PIP-03 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | new -> won fija timestamp. | Parcial — servicio/formulario; pipeline en 008 |
+| PIP-04 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | won -> negotiation deja nulo. | Parcial — servicio/formulario; pipeline en 008 |
+| PIP-05 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Cambio de resultado fija nuevo timestamp. | Parcial — servicio; pipeline en 008 |
+| PIP-06 | [T-005-01](../specs/005-clients/tasks.md), [T-008-01](../specs/008-sales-pipeline/tasks.md) | Editar notas de won no altera cierre; POST repetido conserva fecha. | Parcial — servicio/formulario; pipeline en 008 |
 | PIP-07 | [T-008-02](../specs/008-sales-pipeline/tasks.md), [T-008-03](../specs/008-sales-pipeline/tasks.md) | Totales no incluyen otros responsables ni filas fuera de filtros. | Pendiente |
 | PIP-08 | [T-008-01](../specs/008-sales-pipeline/tasks.md), [T-008-03](../specs/008-sales-pipeline/tasks.md), [T-008-04](../specs/008-sales-pipeline/tasks.md) | No drag and drop; POST de cliente ajeno 404. | Pendiente |
 | PIP-09 | [T-008-02](../specs/008-sales-pipeline/tasks.md), [T-008-03](../specs/008-sales-pipeline/tasks.md), [T-008-04](../specs/008-sales-pipeline/tasks.md) | Pendiente hoy visible; completado no se muestra. | Pendiente |
