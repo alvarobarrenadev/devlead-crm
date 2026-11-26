@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Confirmar seguimiento{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:detail' pending.client_id %}">{{ pending.client.full_name }}</a></li><li>Confirmar seguimiento</li>{% endblock %}
+{% block page_title %}Confirmar seguimiento{% endblock %}
+{% block content %}
+<section class="card confirm-page">
+  <form method="post" action="{{ action }}" class="modal__body">
+    {% csrf_token %}
+    {% for name, value in hidden.items %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <input type="hidden" name="confirm_followup" value="{{ pending.pk }}">
+    <input type="hidden" name="followup_version" value="{{ pending.version }}">
+    <h2 class="modal__title">Ya existe un seguimiento pendiente</h2>
+    <p class="modal__text">{{ pending.client.full_name }} tiene un seguimiento previsto para el <strong>{{ pending.due_date|date:"d/m/Y" }}</strong>{% if pending.source_interaction %}, originado por {{ pending.source_interaction.get_type_display|lower }} del {{ pending.source_interaction.occurred_at|date:"d/m/Y" }}{% endif %}. Si continúas, se reprogramará al <strong>{{ new_date|date:"d/m/Y" }}</strong>{% if with_interaction %} y su origen pasará a ser la nueva interacción{% endif %}.</p>
+    {% if with_interaction %}<p class="modal__text">Todavía no se ha guardado nada: la interacción y el seguimiento se registrarán juntos al confirmar.</p>{% endif %}
+    <div class="modal__actions">
+      <a class="btn btn--secondary" href="{{ cancel_url }}">Volver sin guardar</a>
+      <button type="submit" class="btn btn--primary">Reprogramar al {{ new_date|date:"d/m/Y" }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

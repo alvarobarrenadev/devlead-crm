@@ -4,6 +4,12 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from apps.clients.scopes import visible_clients, visible_interactions
+from apps.followups.forms import ConfirmationFields
+from apps.followups.services import (
+    FollowUpConflict,
+    FollowUpError,
+    create_interaction_with_followup,
+)
 
 from .forms import InteractionCreateForm, InteractionUpdateForm
 
@@ -27,12 +33,47 @@ def interaction_create(request):
     if client_id.isdigit() and visible_clients(request.user).filter(pk=client_id).exists():
         initial["client"] = int(client_id)
     form = InteractionCreateForm(request.POST or None, user=request.user, initial=initial)
-    if request.method == "POST" and form.is_valid():
+    confirmation = ConfirmationFields(request.POST or None)
+    if request.method == "POST" and form.is_valid() and confirmation.is_valid():
         interaction = form.save(commit=False)
-        interaction.created_by = request.user
-        interaction.save()
-        messages.success(request, "Interacción registrada.")
-        return redirect("clients:detail", pk=interaction.client_id)
+        due_date = form.cleaned_data["next_followup"]
+        try:
+            followup = create_interaction_with_followup(
+                actor=request.user,
+                interaction=interaction,
+                due_date=due_date,
+                confirm_followup_id=confirmation.cleaned_data["confirm_followup"],
+                expected_version=confirmation.cleaned_data["followup_version"] or None,
+            )
+        except FollowUpConflict as conflict:
+            hidden = {
+                name: request.POST.get(name, "")
+                for name in ("client", "type", "occurred_at", "description", "next_followup")
+            }
+            return render(
+                request,
+                "followups/followup_conflict.html",
+                {
+                    "pending": conflict.pending,
+                    "new_date": due_date,
+                    "action": request.path,
+                    "hidden": hidden,
+                    "cancel_url": f"{request.path}?client={interaction.client_id}",
+                    "with_interaction": True,
+                },
+            )
+        except FollowUpError as error:
+            form.add_error("next_followup" if due_date else None, str(error))
+        else:
+            if followup is not None:
+                messages.success(
+                    request,
+                    "Interacción registrada y seguimiento programado para el "
+                    f"{followup.due_date:%d/%m/%Y}.",
+                )
+            else:
+                messages.success(request, "Interacción registrada.")
+            return redirect("clients:detail", pk=interaction.client_id)
     return render(
         request, "interactions/interaction_form.html", {"form": form, "interaction": None}
     )

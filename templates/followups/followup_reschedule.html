@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Reprogramar seguimiento{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:detail' followup.client_id %}">{{ followup.client.full_name }}</a></li><li>Reprogramar seguimiento</li>{% endblock %}
+{% block page_title %}Reprogramar seguimiento{% endblock %}
+{% block content %}
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  {{ form.version }}
+  {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+  <header class="panel__header">
+    <div>
+      <h2 class="panel__title">{{ followup.client.full_name }}</h2>
+      <p class="panel__text">Previsto actualmente para el {{ followup.due_date|date:"d/m/Y" }}. Se conserva la interacción de origen.</p>
+    </div>
+  </header>
+  <div class="panel__body">
+    {% include "components/form_errors.html" %}
+    <div class="form-grid form-grid--3">
+      {% include "components/field.html" with field=form.due_date %}
+    </div>
+  </div>
+  <footer class="panel__footer">
+    <a class="btn btn--secondary" href="{% url 'clients:detail' followup.client_id %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">Reprogramar</button>
+  </footer>
+</form>
+{% endblock %}

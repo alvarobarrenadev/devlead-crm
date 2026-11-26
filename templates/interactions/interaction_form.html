@@ -18,6 +18,7 @@
       {% if form.client %}{% include "components/field.html" with field=form.client %}{% endif %}
       {% include "components/field.html" with field=form.type %}
       {% include "components/field.html" with field=form.occurred_at %}
+      {% if form.next_followup %}{% include "components/field.html" with field=form.next_followup %}{% endif %}
       {% include "components/field.html" with field=form.description full=True %}
     </div>
   </div>

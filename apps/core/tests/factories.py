@@ -57,3 +57,15 @@ def make_interaction(client, author, type="call", occurred_at=None, **extra):
         occurred_at=occurred_at or timezone.now(),
         **extra,
     )
+
+
+def make_followup(client, due_date=None, status="pending", **extra):
+    from django.utils import timezone
+
+    from apps.followups.models import FollowUp
+
+    if status == "completed":
+        extra.setdefault("completed_at", timezone.now())
+    return FollowUp.objects.create(
+        client=client, due_date=due_date or timezone.localdate(), status=status, **extra
+    )

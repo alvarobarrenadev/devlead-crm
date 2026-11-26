@@ -40,6 +40,13 @@ class InteractionCreateForm(InteractionFormMixin, forms.ModelForm):
     """Author comes from the request; the client must be authorised (INT-01/02)."""
 
     occurred_at = occurred_at_field()
+    next_followup = forms.DateField(
+        label="Próximo seguimiento",
+        required=False,
+        input_formats=["%Y-%m-%d"],
+        widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+        help_text="Opcional. Programa o reprograma el próximo contacto con este cliente.",
+    )
 
     class Meta:
         model = Interaction

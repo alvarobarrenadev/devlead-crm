@@ -37,13 +37,20 @@ def client_detail(request, pk):
     interactions = list(
         client.interactions.select_related("created_by").order_by("-occurred_at", "-pk")
     )
+    followups = list(client.followups.order_by("-created_at", "-pk"))
+    originated = {}
+    for followup in followups:
+        if followup.source_interaction_id:
+            originated.setdefault(followup.source_interaction_id, []).append(followup)
     for interaction in interactions:
         interaction.client = client
         interaction.editable = interaction.can_be_modified_by(request.user)
+        interaction.originated = originated.get(interaction.pk, [])
+    pending = next((f for f in followups if f.is_pending), None)
     return render(
         request,
         "clients/client_detail.html",
-        {"client": client, "interactions": interactions},
+        {"client": client, "interactions": interactions, "pending_followup": pending},
     )
 
 

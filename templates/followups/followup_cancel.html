@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Cancelar seguimiento{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'clients:detail' followup.client_id %}">{{ followup.client.full_name }}</a></li><li>Cancelar seguimiento</li>{% endblock %}
+{% block page_title %}Cancelar seguimiento{% endblock %}
+{% block content %}
+<section class="card confirm-page">
+  <form method="post" class="modal__body">
+    {% csrf_token %}
+    {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+    <h2 class="modal__title">¿Cancelar el seguimiento de {{ followup.client.full_name }}?</h2>
+    <p class="modal__text">Previsto para el {{ followup.due_date|date:"d/m/Y" }}. Quedará en el historial como cancelado y no se podrá reactivar.</p>
+    <div class="modal__actions">
+      <a class="btn btn--secondary" href="{% url 'clients:detail' followup.client_id %}">Volver</a>
+      <button type="submit" class="btn btn--danger">Cancelar seguimiento</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

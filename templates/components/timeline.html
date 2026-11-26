@@ -21,6 +21,9 @@
         {% endif %}
       </div>
       <p class="timeline__text">{{ interaction.description|linebreaksbr }}</p>
+      {% for followup in interaction.originated %}
+      <p class="timeline__followup">{% icon "calendar-clock" %}{% if followup.is_pending %}Próximo seguimiento: {% else %}Seguimiento {{ followup.get_status_display|lower }} · previsto el {% endif %}<time datetime="{{ followup.due_date|date:'Y-m-d' }}">{{ followup.due_date|date:"d/m/Y" }}</time></p>
+      {% endfor %}
     </div>
   </li>
   {% endfor %}

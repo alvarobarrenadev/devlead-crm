@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static ui %}
 {% block title %}{{ client.full_name }}{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/clients.css' %}">{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/clients.css' %}"><link rel="stylesheet" href="{% static 'css/pages/followups.css' %}">{% endblock %}
 {% block breadcrumb %}<li><a href="{% url 'clients:list' %}">Clientes</a></li><li>Ficha</li>{% endblock %}
 {% block page_title %}{{ client.full_name }}{% endblock %}
 {% block content %}
@@ -25,6 +25,35 @@
          data-confirm data-confirm-title="¿Eliminar a {{ client.full_name }}?"
          data-confirm-message="Se eliminarán también sus interacciones y seguimientos. Esta acción no se puede deshacer."
          data-confirm-label="Eliminar">{% icon "trash-2" %}Eliminar</a>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="followup-title">
+    <div class="panel__body followup-summary">
+      <div class="followup-summary__info">
+        <h2 class="panel__subtitle" id="followup-title">Próximo seguimiento</h2>
+        {% if pending_followup %}
+        <span class="followup-summary__date">{% icon "calendar-clock" %} <time datetime="{{ pending_followup.due_date|date:'Y-m-d' }}">{{ pending_followup.due_date|date:"d/m/Y" }}</time></span>
+        <span class="badge badge--{{ pending_followup.category }}"><span class="badge__dot"></span>{{ pending_followup.category_label }}</span>
+        {% else %}
+        <span class="text-muted text-sm">Sin seguimiento pendiente.</span>
+        {% endif %}
+      </div>
+      <div class="followup-summary__actions">
+        {% if pending_followup %}
+        <form method="post" action="{% url 'followups:complete' pending_followup.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--sm btn--secondary">{% icon "check" %}Completar</button>
+        </form>
+        <a class="btn btn--sm btn--secondary" href="{% url 'followups:reschedule' pending_followup.pk %}">{% icon "calendar-clock" %}Reprogramar</a>
+        <a class="btn btn--sm btn--danger-outline" href="{% url 'followups:cancel' pending_followup.pk %}"
+           data-confirm data-confirm-title="¿Cancelar el seguimiento de {{ client.full_name }}?"
+           data-confirm-message="Quedará en el historial como cancelado y no se podrá reactivar."
+           data-confirm-label="Cancelar seguimiento">{% icon "x" %}Cancelar</a>
+        {% else %}
+        <a class="btn btn--sm btn--secondary" href="{% url 'followups:create' %}?client={{ client.pk }}">{% icon "calendar-plus" %}Programar seguimiento</a>
+        {% endif %}
+      </div>
     </div>
   </section>
 

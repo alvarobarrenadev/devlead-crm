@@ -13,6 +13,7 @@
     {# Main entries are added by each phase only once their view really exists. #}
     <a class="nav-link" href="{% url 'clients:list' %}" title="Clientes"{% if ns == "clients" %} aria-current="page"{% endif %}>{% icon "users" %}<span class="nav-link__label">Clientes</span></a>
     <a class="nav-link" href="{% url 'companies:list' %}" title="Empresas"{% if ns == "companies" %} aria-current="page"{% endif %}>{% icon "building-2" %}<span class="nav-link__label">Empresas</span></a>
+    <a class="nav-link" href="{% url 'followups:list' %}" title="Seguimientos"{% if ns == "followups" %} aria-current="page"{% endif %}>{% icon "clock" %}<span class="nav-link__label">Seguimientos</span></a>
     {% if user.is_admin %}
     <div class="section-label sidebar__section">Administración</div>
     <a class="nav-link" href="{% url 'accounts:team_list' %}" title="Equipo comercial"{% if ns == "accounts" and url_name|slice:":5" == "team_" %} aria-current="page"{% endif %}>{% icon "shield-check" %}<span class="nav-link__label">Equipo comercial</span></a>

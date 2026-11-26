@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "apps.companies",
     "apps.clients",
     "apps.interactions",
+    "apps.followups",
 ]
 
 MIDDLEWARE = [

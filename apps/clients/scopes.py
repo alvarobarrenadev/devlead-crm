@@ -38,3 +38,9 @@ def visible_interactions(user):
     from apps.interactions.models import Interaction
 
     return Interaction.objects.filter(client__in=visible_clients(user))
+
+
+def visible_followups(user):
+    from apps.followups.models import FollowUp
+
+    return FollowUp.objects.filter(client__in=visible_clients(user))

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Programar seguimiento{% endblock %}
+{% block breadcrumb %}<li><a href="{% url 'followups:list' %}">Seguimientos</a></li><li>Programar</li>{% endblock %}
+{% block page_title %}Programar seguimiento{% endblock %}
+{% block content %}
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <header class="panel__header">
+    <div>
+      <h2 class="panel__title">Nuevo seguimiento</h2>
+      <p class="panel__text">Cada cliente tiene como máximo un seguimiento pendiente. Si ya existe uno, te pediremos confirmación antes de reprogramarlo.</p>
+    </div>
+  </header>
+  <div class="panel__body">
+    {% include "components/form_errors.html" %}
+    <div class="form-grid form-grid--3">
+      {% include "components/field.html" with field=form.client %}
+      {% include "components/field.html" with field=form.due_date %}
+    </div>
+  </div>
+  <footer class="panel__footer">
+    <a class="btn btn--secondary" href="{% if form.initial.client %}{% url 'clients:detail' form.initial.client %}{% else %}{% url 'followups:list' %}{% endif %}">Cancelar</a>
+    <button type="submit" class="btn btn--primary">Programar seguimiento</button>
+  </footer>
+</form>
+{% endblock %}
