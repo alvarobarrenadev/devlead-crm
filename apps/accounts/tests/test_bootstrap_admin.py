@@ -4,11 +4,14 @@ import os
 from io import StringIO
 from unittest import mock
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 
+from apps.accounts import throttle
 from apps.core.tests.factories import make_admin, make_sales
 
 User = get_user_model()
@@ -32,6 +35,10 @@ def run(env):
 
 
 class BootstrapAdminTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+
     def test_creates_admin_with_role_hashed_password_and_normalized_email(self):
         output = run(ENV)
         user = User.objects.get(username="Alvaro")
@@ -56,12 +63,37 @@ class BootstrapAdminTests(TestCase):
         existing.refresh_from_db()
         self.assertEqual(existing.password, password_hash)
 
-    def test_second_run_after_creation_does_nothing(self):
+    def test_new_password_for_the_configured_admin_is_applied_on_redeploy(self):
         run(ENV)
-        run({**ENV, "DJANGO_ADMIN_PASSWORD": "Otra-Clave-2026!"})
+        output = run(
+            {**ENV, "DJANGO_ADMIN_USERNAME": "ALVARO", "DJANGO_ADMIN_PASSWORD": "Otra-Clave-2026!"}
+        )
         self.assertEqual(User.objects.count(), 1)
         user = User.objects.get()
-        self.assertTrue(user.check_password(ENV["DJANGO_ADMIN_PASSWORD"]))
+        self.assertTrue(user.check_password("Otra-Clave-2026!"))
+        self.assertEqual(user.role, User.Role.ADMIN)
+        self.assertIn("Contraseña actualizada", output)
+        self.assertIn("Alvaro", output)
+
+    def test_redeploy_lifts_the_login_block_of_the_configured_admin(self):
+        run(ENV)
+        for _ in range(settings.LOGIN_FAILURE_LIMIT):
+            throttle.register_failure("alvaro")
+        self.assertTrue(throttle.is_blocked("alvaro"))
+        run(ENV)
+        self.assertFalse(throttle.is_blocked("alvaro"))
+
+    def test_surrounding_spaces_and_newlines_are_ignored(self):
+        run(
+            {
+                **ENV,
+                "DJANGO_ADMIN_PASSWORD": "  Render-Admin-2026!\n",
+                "DJANGO_ADMIN_USERNAME": " Alvaro\n",
+            }
+        )
+        user = User.objects.get()
+        self.assertEqual(user.username, "Alvaro")
+        self.assertTrue(user.check_password("Render-Admin-2026!"))
 
     def test_weak_password_is_rejected(self):
         with self.assertRaisesMessage(CommandError, "contraseña"):

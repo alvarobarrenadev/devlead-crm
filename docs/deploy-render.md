@@ -49,7 +49,7 @@ Abre el servicio `devlead-crm` y mira la pestaña **Logs**. Tarda unos minutos. 
 ... static files copied ...
 Applying accounts.0001_initial... OK
 ...
-Administrador creado: alvaro.
+Administrador creado. Entra con el usuario: alvaro
 ...
 Your service is live 🎉
 ```
@@ -61,14 +61,22 @@ Si el build falla, el log dice en qué paso. Los más habituales:
 
 ## 4. Entrar
 
-La dirección aparece arriba en la página del servicio, algo como `https://devlead-crm.onrender.com` (si el nombre está cogido, Render añade unas letras). Entra con tu usuario y contraseña de administrador.
+La dirección aparece arriba en la página del servicio, algo como `https://devlead-crm.onrender.com` (si el nombre está cogido, Render añade unas letras). Entra con el **usuario** (no el email) que indica el log y tu contraseña de administrador.
 
 Desde **Equipo comercial** puedes crear las cuentas de los comerciales.
 
 ## 5. Después del primer despliegue
 
-1. **Borra la contraseña de la plataforma.** En el servicio → **Environment**, elimina `DJANGO_ADMIN_PASSWORD` y guarda. El administrador ya existe; el comando no vuelve a crear ni a modificar nada.
+1. **Borra la contraseña de la plataforma.** En el servicio → **Environment**, elimina `DJANGO_ADMIN_PASSWORD` y guarda. Mientras esté puesta, cada despliegue vuelve a poner esa contraseña a tu administrador (aunque la hayas cambiado desde tu perfil).
 2. **Activa HSTS** (obliga al navegador a usar siempre https). Cuando hayas comprobado que la web carga bien con https, cambia `DJANGO_HSTS_SECONDS` a `3600` (una hora). Si tras unos días todo va bien, súbelo a `31536000` (un año). Cada cambio de variable redespliega solo.
+
+## No puedo entrar
+
+1. Comprueba que escribes el **usuario**, no el email. En **Logs** del último despliegue aparece `Entra con el usuario: ...`.
+2. Si no recuerdas la contraseña: en **Environment**, pon (o cambia) `DJANGO_ADMIN_PASSWORD` con una nueva y `DJANGO_ADMIN_USERNAME` con tu usuario, guarda y espera a que termine el despliegue. En el log verás `Contraseña actualizada. Entra con el usuario: ...`. Esto también quita el bloqueo por intentos fallidos.
+3. Cuando entres, vuelve a borrar `DJANGO_ADMIN_PASSWORD`.
+
+Los espacios o saltos de línea al principio o al final de los valores se ignoran, así que pegar con un Enter de más no rompe nada.
 
 ## Actualizar la aplicación
 
