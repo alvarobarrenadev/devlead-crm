@@ -269,12 +269,13 @@ class FollowUpServiceTests(TestCase):
     def test_fol_05_stale_confirmation_rolls_back_interaction(self):
         existing = make_followup(self.target, due_date=TODAY + timedelta(days=2))
         stale_version = existing.version
-        reschedule(
-            actor=self.ana,
-            followup=existing,
-            due_date=TODAY + timedelta(days=4),
-            expected_version=stale_version,
-        )
+        with frozen():
+            reschedule(
+                actor=self.ana,
+                followup=existing,
+                due_date=TODAY + timedelta(days=4),
+                expected_version=stale_version,
+            )
         interaction = Interaction(
             client=self.target, type="call", description="Llamada", occurred_at=FROZEN_NOW
         )
